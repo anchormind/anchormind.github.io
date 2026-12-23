@@ -283,280 +283,241 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. CAPABILITIES INTERACTIVE 3D MORPHING GEOMETRY CANVAS
+     3. HERO KINETIC CAPABILITY SLOT & INTERACTIVE 3D ISOMETRIC STACK EXPLORER
      ------------------------------------------------------------------------ */
-  function decodeText(el, finalText) {
-    if (!el) return;
-    if (reducedMotion) {
-      el.textContent = finalText;
-      return;
-    }
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-';
-    let frame = 0;
-    const total = 14;
-    const interval = setInterval(() => {
-      const progress = frame / total;
-      const revealCount = Math.floor(progress * finalText.length);
-      let out = '';
-      for (let i = 0; i < finalText.length; i++) {
-        if (finalText[i] === ' ') {
-          out += ' ';
-        } else if (i < revealCount) {
-          out += finalText[i];
-        } else {
-          out += chars[Math.floor(Math.random() * chars.length)];
-        }
-      }
-      el.textContent = out;
-      frame++;
-      if (frame > total) {
-        clearInterval(interval);
-        el.textContent = finalText;
-      }
-    }, 24);
+  function initKineticSlot() {
+    const slot = document.getElementById('kineticSlot');
+    if (!slot || reducedMotion) return;
+    const phrases = Array.from(slot.querySelectorAll('em'));
+    if (phrases.length < 2) return;
+
+    let current = 0;
+    setInterval(() => {
+      const prev = phrases[current];
+      current = (current + 1) % phrases.length;
+      const next = phrases[current];
+
+      prev.classList.remove('is-active');
+      prev.classList.add('is-exit');
+
+      setTimeout(() => {
+        prev.classList.remove('is-exit');
+        next.classList.add('is-active');
+      }, 250);
+    }, 3400);
   }
 
-  function initCapabilitiesMorph() {
-    const canvas = document.getElementById('morphCanvas');
-    const items = document.querySelectorAll('.cap-item');
-    if (!canvas || !items.length) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  function initIsometricStack() {
+    const explorer = document.getElementById('isoExplorer');
+    if (!explorer) return;
 
-    const indexEl = document.getElementById('morphIndex');
-    const nameEl = document.getElementById('morphName');
+    const modeBtns = document.querySelectorAll('[data-stack-mode]');
+    const slabs = explorer.querySelectorAll('.iso-slab');
+    const stepBtns = explorer.querySelectorAll('.iso-dot-btn');
+    const codeEl = document.getElementById('isoLayerCode');
+    const groupEl = document.getElementById('isoLayerGroup');
+    const titleEl = document.getElementById('isoLayerTitle');
+    const descEl = document.getElementById('isoLayerDesc');
+    const listEl = document.getElementById('isoLayerList');
 
-    const meta = [
-      { idx: 'SYSTEM // 01', name: 'PRIVATE AGENT TOPOLOGY' },
-      { idx: 'SYSTEM // 02', name: 'WORKFLOW ORCHESTRATION' },
-      { idx: 'SYSTEM // 03', name: 'SEMANTIC WEB MATRIX' },
-      { idx: 'SYSTEM // 04', name: 'SECURITY & EVAL LATTICE' },
-    ];
+    const stacks = {
+      ai: [
+        {
+          code: 'LAYER 01 / 05',
+          group: 'STRATEGY & ARCHITECTURE',
+          name: 'Agent Strategy & Architecture',
+          desc: 'Map where autonomous agents and workflows deliver measurable leverage before writing boilerplate—defining clear human-agent boundaries, data readiness, and evaluation criteria.',
+          items: [
+            'Workflow & Opportunity Audits',
+            'Human-Agent Operating Model Design',
+            'Multi-Model Selection & Cost Architecture',
+            'Evaluation & Success Benchmarking',
+          ],
+        },
+        {
+          code: 'LAYER 02 / 05',
+          group: 'AUTONOMOUS SYSTEMS',
+          name: 'AI Agents & Multi-Agent Teams',
+          desc: 'Build reliable autonomous agents and coordinated subagent systems that plan multi-step work, query live context, self-verify results, and handle ambiguity without breaking.',
+          items: [
+            'Single & Multi-Agent Orchestration',
+            'Private Company AI Assistants',
+            'Reasoning Loops with Self-Verification',
+            'Scoped Memory & Context Management',
+          ],
+        },
+        {
+          code: 'LAYER 03 / 05',
+          group: 'REUSABLE CAPABILITIES',
+          name: 'Modular Agent Skills & MCP',
+          desc: 'Encode your organization\'s playbooks, domain rules, and APIs into portable, version-controlled skill packages and MCP servers that agents invoke with deterministic precision.',
+          items: [
+            'Custom Domain Skill Libraries & Playbooks',
+            'Typed Model Context Protocol (MCP) Servers',
+            'Validated Tool Wrappers & Schema Contracts',
+            'Portable Skills Across Claude, OpenAI & Gemini',
+          ],
+        },
+        {
+          code: 'LAYER 04 / 05',
+          group: 'DURABLE EXECUTION',
+          name: 'Production Agentic Workflows',
+          desc: 'Connect agents and skills into durable, event-driven business workflows—automating intake, research, ERP sync, and operations with human approval gates and zero silent drops.',
+          items: [
+            'Temporal & Event-Driven Agent Pipelines',
+            'Unstructured Document & Ticket Automation',
+            'Human-in-the-Loop Approval & Escalation',
+            'Two-Way CRM, ERP & Codebase Integration',
+          ],
+        },
+        {
+          code: 'LAYER 05 / 05',
+          group: 'TRUST & OPERATIONS',
+          name: 'RAG, Evals, Security & Ops',
+          desc: 'Keep every agent grounded, auditable, and private. Hybrid permission-aware retrieval, automated golden-set evals, prompt-injection defense, and full OpenTelemetry trace replay.',
+          items: [
+            'Permission-Aware Hybrid RAG (BM25 + Vector)',
+            'Automated Golden-Set Regression Evals',
+            'Zero-Training Privacy & Prompt-Injection Guards',
+            'OpenTelemetry Trace Replay & Ongoing Care',
+          ],
+        },
+      ],
+      web: [
+        {
+          code: 'LAYER 01 / 05',
+          group: 'BRAND & POSITIONING',
+          name: 'Strategy, Brand & Copy',
+          desc: 'Clarify what sets your company apart before pixels or code are touched. Messaging, visual identity, and conversion structure crafted alongside the engineering team.',
+          items: [
+            'Product & Brand Positioning',
+            'Visual Identity & Design Systems',
+            'Conversion-Focused Website Copywriting',
+            'Information Architecture & User Flows',
+          ],
+        },
+        {
+          code: 'LAYER 02 / 05',
+          group: 'INTERFACE CRAFT',
+          name: 'Custom Web & Product Design',
+          desc: 'Distinctive, responsive interfaces designed from scratch around how your customers evaluate and buy—never recycled themes or sluggish templates.',
+          items: [
+            'Custom Marketing & Corporate Websites',
+            'SEO-Safe Website Redesigns',
+            'Interactive Product & SaaS UI/UX',
+            'Accessible Component Libraries',
+          ],
+        },
+        {
+          code: 'LAYER 03 / 05',
+          group: 'APPLICATION ENGINEERING',
+          name: 'Full-Stack Web & eCommerce',
+          desc: 'Fast, maintainable software engineered in modern TypeScript, Python, Rust, headless CMS, or custom eCommerce stacks—owned 100% by your business.',
+          items: [
+            'Custom Web Applications & Portals',
+            'Headless Sites & Custom eCommerce',
+            'AI-Integrated Customer Features',
+            'Core Web Vitals & Speed Engineering',
+          ],
+        },
+        {
+          code: 'LAYER 04 / 05',
+          group: 'CONNECTED BACKBONE',
+          name: 'APIs, CRM & ERP Integrations',
+          desc: 'Make your website and internal software work as one. Clean APIs linking lead capture, inventory, checkout, booking, and internal reporting in real time.',
+          items: [
+            'CRM, HubSpot & Salesforce Pipelines',
+            'Live ERP Inventory & Catalog Sync',
+            'Custom Calculators, Directories & APIs',
+            'Automated Billing & Auth Flows',
+          ],
+        },
+        {
+          code: 'LAYER 05 / 05',
+          group: 'VISIBILITY & CARE',
+          name: 'SEO, AI Search & Hosting Care',
+          desc: 'Stay fast, visible, and secure long after launch. Technical SEO, AI Search Optimization (GEO), and direct post-launch engineering care with zero ticket queues.',
+          items: [
+            'Technical SEO & Migration Protection',
+            'AI Search Optimization (GEO / AEO)',
+            'Managed Cloud Hosting, Backups & Security',
+            'Direct Ongoing Engineering Support',
+          ],
+        },
+      ],
+    };
 
-    const COUNT = 216; // 6^3 clean for lattice + sphere + torus + layers
-    let width = 0;
-    let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let visible = true;
-    let rafId = null;
+    let currentMode = 'ai';
+    let currentLayer = 0;
 
-    // Generate 4 deterministic 3D target shapes
-    const shapes = [0, 1, 2, 3].map(() => new Array(COUNT));
+    function render() {
+      const layers = stacks[currentMode];
+      const active = layers[currentLayer];
 
-    // Shape 0: Multi-Orbital Torus Swarm
-    for (let i = 0; i < COUNT; i++) {
-      const u = (i / COUNT) * Math.PI * 2 * 6;
-      const v = (i / COUNT) * Math.PI * 2;
-      const R = 1.05;
-      const r = 0.42;
-      shapes[0][i] = {
-        x: (R + r * Math.cos(u)) * Math.cos(v),
-        y: r * Math.sin(u) * 1.15,
-        z: (R + r * Math.cos(u)) * Math.sin(v),
-        accent: i % 19 === 0,
-      };
-    }
-
-    // Shape 1: 4-Layer Architectural Plane Stack (6x9 per 4 layers = 216)
-    for (let i = 0; i < COUNT; i++) {
-      const layer = Math.floor(i / 54); // 0..3
-      const rem = i % 54;
-      const gx = rem % 9;
-      const gz = Math.floor(rem / 9);
-      shapes[1][i] = {
-        x: (gx / 8 - 0.5) * 2.2,
-        y: (layer / 3 - 0.5) * 1.45,
-        z: (gz / 5 - 0.5) * 1.65,
-        accent: layer === 1 && gx % 4 === 0,
-      };
-    }
-
-    // Shape 2: Fibonacci Vector Hypersphere
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < COUNT; i++) {
-      const y = 1 - (i / (COUNT - 1)) * 2;
-      const rad = Math.sqrt(1 - y * y);
-      const theta = golden * i;
-      const r = 1.25;
-      shapes[2][i] = {
-        x: Math.cos(theta) * rad * r,
-        y: y * r,
-        z: Math.sin(theta) * rad * r,
-        accent: i % 17 === 0,
-      };
-    }
-
-    // Shape 3: Precision 6x6x6 Distributed Cubic Lattice
-    for (let i = 0; i < COUNT; i++) {
-      const ix = i % 6;
-      const iy = Math.floor(i / 6) % 6;
-      const iz = Math.floor(i / 36);
-      shapes[3][i] = {
-        x: (ix / 5 - 0.5) * 1.85,
-        y: (iy / 5 - 0.5) * 1.85,
-        z: (iz / 5 - 0.5) * 1.85,
-        accent: (ix === 0 || ix === 5) && (iy === 0 || iy === 5) && (iz === 0 || iz === 5),
-      };
-    }
-
-    let mode = 0;
-    const pts = shapes[0].map((p) => ({ x: p.x, y: p.y, z: p.z, accent: p.accent }));
-
-    // Interactive orbit rotation
-    let rotY = 0.4;
-    let rotX = 0.34;
-    let velY = 0.0032;
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function selectMode(idx) {
-      mode = idx;
-      items.forEach((btn, i) => {
-        const active = i === idx;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-expanded', String(active));
+      // Update slab labels for current mode
+      layers.forEach((layer, idx) => {
+        const label = explorer.querySelector(`[data-slab-name="${idx}"]`);
+        if (label) label.textContent = layer.name;
       });
-      if (indexEl) indexEl.textContent = meta[idx].idx;
-      decodeText(nameEl, meta[idx].name);
+
+      slabs.forEach((slab, idx) => {
+        slab.classList.toggle('is-active', idx === currentLayer);
+      });
+
+      stepBtns.forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === currentLayer);
+      });
+
+      if (codeEl) codeEl.textContent = currentMode === 'ai' ? 'AI STACK' : 'WEB STACK';
+      if (groupEl) groupEl.textContent = active.group;
+      if (titleEl) titleEl.textContent = active.name;
+      if (descEl) descEl.textContent = active.desc;
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        active.items.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          listEl.appendChild(li);
+        });
+      }
     }
 
-    items.forEach((btn) => {
+    modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.morph || '0', 10);
-        selectMode(idx);
+        const mode = btn.dataset.stackMode;
+        if (!stacks[mode]) return;
+        currentMode = mode;
+        currentLayer = 0;
+        modeBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        render();
       });
     });
 
-    canvas.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      rotY += dx * 0.008;
-      rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.008));
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    canvas.addEventListener('pointerup', () => { dragging = false; });
-    canvas.addEventListener('pointercancel', () => { dragging = false; });
-
-    function draw() {
-      if (!visible) return;
-      ctx.clearRect(0, 0, width, height);
-
-      const target = shapes[mode];
-      const lerp = reducedMotion ? 1 : 0.075;
-      if (!dragging && !reducedMotion) {
-        rotY += velY;
-      }
-
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
-
-      const scaleBase = Math.min(width, height) * 0.34;
-      const projected = new Array(COUNT);
-
-      for (let i = 0; i < COUNT; i++) {
-        const p = pts[i];
-        const tp = target[i];
-        p.x += (tp.x - p.x) * lerp;
-        p.y += (tp.y - p.y) * lerp;
-        p.z += (tp.z - p.z) * lerp;
-        p.accent = tp.accent;
-
-        // Rotate Y then X
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-
-        const persp = 4.2 / (4.2 - z2);
-        projected[i] = {
-          sx: width * 0.5 + x1 * scaleBase * persp,
-          sy: height * 0.5 + y2 * scaleBase * persp,
-          z: z2,
-          persp,
-          accent: p.accent,
-        };
-      }
-
-      // Draw crisp structural edges between nearby topological neighbors
-      ctx.lineWidth = 0.7;
-      for (let i = 0; i < COUNT; i++) {
-        const a = projected[i];
-        // Sample local sequence neighbors + stride neighbors for clean mathematical wireframes
-        const checks = [i + 1, i + 6, i + 9, i + 36];
-        for (let k = 0; k < checks.length; k++) {
-          const j = checks[k];
-          if (j >= COUNT) continue;
-          const b = projected[j];
-          const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-          if (d < scaleBase * 0.48) {
-            const alpha = Math.max(0.03, (1 - d / (scaleBase * 0.48)) * 0.22);
-            ctx.strokeStyle = `rgba(244, 243, 238, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.sx, a.sy);
-            ctx.lineTo(b.sx, b.sy);
-            ctx.stroke();
-          }
-        }
-      }
-
-      // Depth-sorted nodes
-      projected.sort((a, b) => a.z - b.z);
-      for (let i = 0; i < COUNT; i++) {
-        const p = projected[i];
-        const depthNorm = Math.max(0, Math.min(1, (p.z + 1.6) / 3.2));
-        const r = (p.accent ? 2.5 : 1.45) * p.persp;
-        ctx.fillStyle = p.accent
-          ? `rgba(255, 77, 46, ${(0.55 + depthNorm * 0.45).toFixed(2)})`
-          : `rgba(244, 243, 238, ${(0.18 + depthNorm * 0.72).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(draw);
-      }
-    }
-
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible && !reducedMotion && !rafId) {
-          rafId = requestAnimationFrame(draw);
-        } else if (!visible && rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
+    slabs.forEach((slab) => {
+      const idx = parseInt(slab.dataset.layer || '0', 10);
+      slab.addEventListener('click', () => {
+        currentLayer = idx;
+        render();
       });
-      obs.observe(canvas);
-    }
+      slab.addEventListener('mouseenter', () => {
+        currentLayer = idx;
+        render();
+      });
+    });
 
-    window.addEventListener('resize', resize);
-    resize();
-    rafId = requestAnimationFrame(draw);
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLayer = parseInt(btn.dataset.layer || '0', 10);
+        render();
+      });
+    });
+
+    render();
   }
 
   /* ------------------------------------------------------------------------
@@ -592,7 +553,7 @@
 
     function openSpec(entry) {
       titleEl.textContent = entry.dataset.title || '';
-      tagEl.textContent = `${entry.dataset.num || ''} // ${entry.dataset.tag || ''}`;
+      tagEl.textContent = entry.dataset.tag || 'ARCHITECTURE SPEC';
       chalEl.textContent = entry.dataset.challenge || '';
       archEl.textContent = entry.dataset.architecture || '';
 
@@ -762,7 +723,8 @@
     initReveals();
     initMobileNav();
     initWaveField();
-    initCapabilitiesMorph();
+    initKineticSlot();
+    initIsometricStack();
     initFaq();
     initWorkPage();
     initContactPage();
