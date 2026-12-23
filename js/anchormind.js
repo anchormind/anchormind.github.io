@@ -631,47 +631,94 @@
     const form = document.getElementById('contactForm');
     const feedback = document.getElementById('formFeedback');
     const submitBtn = document.getElementById('contactSubmitBtn');
+    const successPanel = document.getElementById('formSuccessPanel');
+    const successDesc = document.getElementById('successDesc');
+    const sendAnotherBtn = document.getElementById('sendAnotherBtn');
     if (!form || !feedback || !submitBtn) return;
+
+    function showSuccess(senderName, senderEmail) {
+      if (successPanel) {
+        if (successDesc) {
+          const first = (senderName || '').trim().split(/\s+/)[0];
+          const emailNote = senderEmail ? ` at <strong>${senderEmail.replace(/[<>&"]/g, '')}</strong>` : '';
+          successDesc.innerHTML = first
+            ? `Thanks, ${first.replace(/[<>&"]/g, '')} — a senior Anchormind engineer will follow up${emailNote} within one business day.`
+            : `Thanks for reaching out — a senior Anchormind engineer will follow up${emailNote} within one business day.`;
+        }
+        form.hidden = true;
+        successPanel.hidden = false;
+        successPanel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      } else {
+        feedback.className = 'form-feedback is-success';
+        feedback.textContent = 'Message received. An Anchormind engineer will follow up within one business day.';
+      }
+    }
+
+    if (sendAnotherBtn && successPanel) {
+      sendAnotherBtn.addEventListener('click', () => {
+        successPanel.hidden = true;
+        form.hidden = false;
+        form.reset();
+        if (scopeWrap && focusInput) {
+          scopeWrap.querySelectorAll('.scope-btn').forEach((b) => b.classList.remove('is-selected'));
+          focusInput.value = 'General Inquiry';
+        }
+        feedback.className = 'form-feedback';
+        feedback.textContent = '';
+      });
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const label = submitBtn.querySelector('.btn-label');
-      const prev = label ? label.textContent : 'Send inquiry';
+      const prev = label ? label.textContent : 'Send message';
       if (label) label.textContent = 'Sending...';
+      submitBtn.classList.add('is-loading');
       submitBtn.disabled = true;
       feedback.className = 'form-feedback';
       feedback.textContent = '';
 
       const fd = new FormData(form);
-      const payload = {};
-      fd.forEach((value, key) => { payload[key] = value; });
+      const senderName = String(fd.get('name') || '');
+      const senderEmail = String(fd.get('email') || '');
+      const focusAreas = String(fd.get('focus_areas') || '');
+      const message = String(fd.get('message') || '');
 
       try {
+        // Use FormData without custom Content-Type so browsers treat it as a CORS simple request (no OPTIONS preflight timeout)
         const res = await fetch(form.action, {
           method: 'POST',
-          body: JSON.stringify(payload),
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
+          body: fd,
+          headers: { Accept: 'application/json' },
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === 'false' || data.success === false) {
-          throw new Error(data.message || 'Delivery failed');
+        const msg = String(data.message || '');
+
+        if (res.ok && (data.success === 'true' || data.success === true || data.ok === true)) {
+          form.reset();
+          showSuccess(senderName, senderEmail);
+          return;
         }
-        form.reset();
-        feedback.className = 'form-feedback is-success';
-        feedback.textContent = 'Inquiry received. An Anchormind engineer will follow up within one business day.';
+
+        // FormSubmit first-time activation notice
+        if (/activat/i.test(msg)) {
+          feedback.className = 'form-feedback is-info';
+          feedback.innerHTML = '<strong>One-time setup needed:</strong> FormSubmit just emailed an activation link to <strong>info@anchormind.com</strong>. Click <em>Activate Form</em> in that email and all future submissions will deliver automatically.';
+          return;
+        }
+
+        throw new Error(msg || 'Delivery failed');
       } catch {
-        const subj = encodeURIComponent(payload.subject ? `Anchormind Inquiry: ${payload.subject}` : 'Anchormind Project Inquiry');
+        const subj = encodeURIComponent(focusAreas && focusAreas !== 'General Inquiry' ? `Anchormind: ${focusAreas}` : 'Anchormind Project Inquiry');
         const body = encodeURIComponent(
-          `Name: ${payload.name || ''}\nEmail: ${payload.email || ''}\nScope: ${payload.focus_areas || ''}\n\n${payload.message || ''}`
+          `Name: ${senderName}\nEmail: ${senderEmail}\nTopic: ${focusAreas}\n\n${message}`
         );
         const mailto = `mailto:info@anchormind.com?subject=${subj}&body=${body}`;
         feedback.className = 'form-feedback is-error';
         feedback.innerHTML = `Form delivery could not complete right now. <a href="${mailto}" style="text-decoration:underline;font-weight:600;">Click here to send this pre-filled inquiry via your email app</a> or write directly to <a href="mailto:info@anchormind.com" style="text-decoration:underline;">info@anchormind.com</a>.`;
       } finally {
         if (label) label.textContent = prev;
+        submitBtn.classList.remove('is-loading');
         submitBtn.disabled = false;
       }
     });
