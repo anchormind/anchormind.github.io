@@ -1,4 +1,3 @@
-
 exclude:
   - "/vendor/"
   - "Gemfile"
@@ -6,32 +5,30 @@ exclude:
   - "README.md"
   - "LICENSE.md"
   - "*.gemspec"
+  - ".idea"
+  - ".jekyll-cache"
+  - "screenshots"
 
 keep_files:
   - "CNAME"
   - ".git"
   - ".gitignore"
 
-
 # Site settings
 title: Anchormind
-subtitle: "Software Development Shop based off the Silicon Slopes"
-url: "https://anchormind.github.io" # the base hostname & protocol for your site
-# baseurl: "/the/subpath/of/your/site" # Set this value to "" if you want your site to be root
+subtitle: "Software Engineering, Custom Web Design & AI Integration"
+description: "Anchormind is a software engineering, custom web design, and AI integration company in Salt Lake City. Senior engineers building custom websites, web applications, private AI assistants, and workflow automation."
+keywords: "Anchormind, software company Salt Lake City, custom web design Utah, web development, AI integration, private AI assistant, workflow automation, AI SEO, eCommerce development"
+url: "https://www.anchormind.com"
 baseurl: ""
-cover: "/assets/cover.png"
-logo: "/assets/logo.png"
+email: "info@anchormind.com"
+form_endpoint: "https://formsubmit.co/ajax/info@anchormind.com"
+cover: "/img/logo.png"
+logo: "/img/logo.png"
 
 # Build settings
 markdown: kramdown
-
-# Google analytics
-# ga_tracking_id: "UA-XXXX-1"
-
-# Category descriptions (for archive pages)
-descriptions:
-  - cat: jekyll
-    desc: "Posts describing Jekyll setup techniques."
-
-  - cat: dummy
-    desc: "Just some placeholder posts, lorem ipsum and the rest."
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
