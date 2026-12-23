@@ -1,27 +1,47 @@
 ---
-layout: page
-title: Blog
+layout: default
+title: Writing
+description: "Engineering notes, architecture guides, and practical lessons from Anchormind on web platforms, software engineering, and production AI."
+keywords: "Anchormind writing, software engineering blog, AI agents, web architecture"
 permalink: /blog/
+body_class: page-blog
 ---
-<!-- Slider Start -->
-<section id="global-header">
+
+<section class="sub-hero">
   <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="block">
-          <h1>Get the latest on what we're doing</h1>
-          <p>Catch up with us, anytime and anywhere</p>
-        </div>
-      </div>
-    </div>
+    <div class="section-tag mono">WRITING / NOTES</div>
+    <h1 class="sub-title">
+      Notes from <em class="serif-italic">the build.</em>
+    </h1>
+    <p class="sub-lead">
+      Practical guides, architectural patterns, and lessons learned shipping custom software, web platforms, and production AI systems.
+    </p>
   </div>
 </section>
-{% for post in site.posts %}
-<div class="post-area">
-  <a href="{{ post.url | prepend: site.baseurl }}" class="bold">{{ post.title }}</a>
-  <p class="post-date">{{ post.date | date_to_long_string }}</p>
-  <p>
-    {{ post.content | strip_html | truncatewords: 50 }}
-  </p>
-</div>
-{% endfor %}
+
+<section class="section-pad section-tight-top">
+  <div class="container">
+    {% if site.posts.size > 0 %}
+    <div class="writing-list">
+      {% for post in site.posts %}
+      {% assign words = post.content | number_of_words %}
+      {% assign read_time = words | divided_by: 200 %}
+      {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+      <a href="{{ post.url | prepend: site.baseurl }}" class="writing-row reveal">
+        <span class="mono writing-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+        <div class="writing-main">
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 36 }}</p>
+        </div>
+        <span class="mono writing-read">{{ read_time }} MIN &#8599;</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-note">
+      <div class="mono">FORTHCOMING</div>
+      <p>New engineering notes are currently being prepared for publication.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
