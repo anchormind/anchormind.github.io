@@ -6,7 +6,7 @@
 <title>{% if page.title and page.url != "/" %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}</title>
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 
 <!-- Open Graph -->
@@ -16,7 +16,13 @@
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ site.cover | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anchormind — AI Agents, Modular Skills, Workflows &amp; Custom Software">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}">
+<meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+<meta name="twitter:image" content="{{ site.cover | absolute_url }}">
 
 <!-- Favicons -->
 <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/img/favicon.svg">
@@ -33,25 +39,116 @@
 <!-- Motion & Interaction Engine -->
 <script src="{{ site.baseurl }}/js/anchormind.js" defer></script>
 
-<!-- Structured Data -->
+<!-- Structured Data: Organization & ProfessionalService -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
+  "@id": "{{ site.url }}/#organization",
   "name": "{{ site.title }}",
-  "url": "{{ site.url }}",
+  "url": "{{ site.url }}/",
   "logo": "{{ site.url }}{{ site.logo }}",
+  "image": "{{ site.url }}{{ site.cover }}",
   "description": "{{ site.description }}",
+  "email": "{{ site.email }}",
+  "founder": {
+    "@type": "Person",
+    "name": "Smitha Shetty",
+    "jobTitle": "Chief Executive Officer"
+  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Salt Lake City",
     "addressRegion": "UT",
     "addressCountry": "US"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.7608,
+    "longitude": -111.8910
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Salt Lake City" },
+    { "@type": "State", "name": "Utah" },
+    { "@type": "Country", "name": "United States" }
+  ],
+  "knowsAbout": [
+    "AI Agent Development",
+    "Modular Agent Skills",
+    "Model Context Protocol (MCP)",
+    "Agentic Workflow Automation",
+    "Retrieval-Augmented Generation (RAG)",
+    "Custom Web Design and Development",
+    "Headless eCommerce",
+    "Technical SEO and AI Search Optimization (GEO)"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Anchormind Engineering Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AI Agents, Modular Skills & MCP Servers",
+          "url": "{{ site.url }}/services/ai-agents-and-skills/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Agentic Workflow Automation & Orchestration",
+          "url": "{{ site.url }}/services/workflow-automation/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom Web Design, Redesign & Software Development",
+          "url": "{{ site.url }}/services/web-design-and-development/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Technical SEO, AI Search (GEO) & Ongoing Care",
+          "url": "{{ site.url }}/services/ai-seo-and-geo/"
+        }
+      }
+    ]
+  },
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "Engineering & Partnerships",
-    "email": "{{ site.email }}"
+    "email": "{{ site.email }}",
+    "areaServed": "US",
+    "availableLanguage": "English"
   }
 }
 </script>
+
+{% if page.url != "/" and page.layout != "post" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site.url }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ page.title | escape }}",
+      "item": "{{ page.url | absolute_url }}"
+    }
+  ]
+}
+</script>
+{% endif %}

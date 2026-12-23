@@ -17,14 +17,14 @@ keep_files:
 
 # Site settings
 title: Anchormind
-subtitle: "Software Engineering, Custom Web Design & AI Integration"
-description: "Anchormind is a software engineering, custom web design, and AI integration company in Salt Lake City. Senior engineers building custom websites, web applications, private AI assistants, and workflow automation."
-keywords: "Anchormind, software company Salt Lake City, custom web design Utah, web development, AI integration, private AI assistant, workflow automation, AI SEO, eCommerce development"
+subtitle: "AI Agents, Modular Skills, Workflows & Custom Software | Salt Lake City"
+description: "Anchormind is a Salt Lake City software engineering company led by CEO Smitha Shetty. We build production AI agents, modular agent skills & MCP servers, durable agentic workflows, and custom websites."
+keywords: "Anchormind, AI agent development Salt Lake City, modular agent skills, MCP server engineering, agentic workflows, workflow automation Utah, custom web design Utah, AI SEO, GEO"
 url: "https://www.anchormind.com"
 baseurl: ""
 email: "info@anchormind.com"
 form_endpoint: "https://anchormind-contact.anchormind.workers.dev"
-cover: "/img/logo.png"
+cover: "/img/og-card.png"
 logo: "/img/logo.png"
 
 # Build settings
