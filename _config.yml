@@ -23,7 +23,7 @@ keywords: "Anchormind, software company Salt Lake City, custom web design Utah, 
 url: "https://www.anchormind.com"
 baseurl: ""
 email: "info@anchormind.com"
-form_endpoint: "https://formsubmit.co/ajax/info@anchormind.com"
+form_endpoint: "https://anchormind-contact.anchormind.workers.dev"
 cover: "/img/logo.png"
 logo: "/img/logo.png"
 

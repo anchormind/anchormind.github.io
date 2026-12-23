@@ -926,22 +926,13 @@
           await new Promise((r) => setTimeout(r, 1500 - elapsed));
         }
 
-        if (res.ok && (data.success === 'true' || data.success === true || data.ok === true)) {
+        if (res.ok && (data.ok === true || data.success === 'true' || data.success === true)) {
           form.reset();
           showSuccess(senderName, senderEmail);
           return;
         }
 
-        stopTransit();
-        form.hidden = false;
-
-        if (/activat/i.test(msg)) {
-          feedback.className = 'form-feedback is-info';
-          feedback.innerHTML = '<strong>One-time setup needed:</strong> FormSubmit just emailed an activation link to <strong>info@anchormind.com</strong>. Click <em>Activate Form</em> in that email and all future submissions will deliver automatically.';
-          return;
-        }
-
-        throw new Error(msg || 'Delivery failed');
+        throw new Error(data.error || msg || 'Delivery failed');
       } catch {
         clearTimeout(timeoutId);
         stopTransit();
