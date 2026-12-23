@@ -12,12 +12,12 @@
   --obsidian-2: #12151c;
 
   --ink: #111215;
-  --ink-muted: #52555f;
-  --ink-dim: #777a86;
+  --ink-muted: #4b4e58;
+  --ink-dim: #575b66;
 
   --chalk: #f5f3ec;
-  --chalk-muted: #9da1ad;
-  --chalk-dim: #686d7b;
+  --chalk-muted: #b4b8c4;
+  --chalk-dim: #969ba9;
 
   --line-light: rgba(17, 18, 21, 0.12);
   --line-light-strong: rgba(17, 18, 21, 0.28);
@@ -561,7 +561,7 @@ p {
 .hero-stage {
   position: relative;
   width: 100%;
-  height: clamp(360px, 48vh, 510px);
+  height: clamp(290px, 37vh, 380px);
   border-radius: 22px;
   background: var(--obsidian);
   color: var(--chalk);
@@ -687,6 +687,7 @@ p {
 }
 
 .service-cell {
+  display: block;
   padding: 40px 36px;
   border-right: 1px solid var(--line-light);
   border-bottom: 1px solid var(--line-light);
@@ -701,8 +702,20 @@ p {
 .service-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   color: var(--ink-dim);
   margin-bottom: 20px;
+}
+
+.service-arrow {
+  font-size: 1.05rem;
+  color: var(--ink-dim);
+  transition: transform 0.28s var(--ease), color 0.2s ease;
+}
+
+.service-cell:hover .service-arrow {
+  color: var(--accent);
+  transform: translate(3px, -3px);
 }
 
 .service-cat {
@@ -1416,6 +1429,203 @@ p {
 }
 
 /* ==========================================================================
+   LEADERSHIP & STUDIO ABOUT SECTION
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-copy .section-title {
+  margin-bottom: 24px;
+}
+
+.about-lead {
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 16px;
+  max-width: 620px;
+}
+
+.about-body {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  margin-bottom: 32px;
+  max-width: 620px;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-light-strong);
+}
+
+.about-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-facts span {
+  color: var(--ink-dim);
+  font-size: 0.68rem;
+}
+
+.about-facts strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+
+.leader-card {
+  border: 1px solid var(--line-light);
+  border-radius: 20px;
+  background: var(--paper-card);
+  padding: 16px;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 35%, rgba(232, 69, 44, 0.14), transparent 72%),
+    var(--obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.portrait-frame.has-photo .portrait-img {
+  opacity: 1;
+}
+
+.portrait-frame.has-photo .portrait-fallback {
+  display: none;
+}
+
+.portrait-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+.portrait-monogram {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.2rem;
+  line-height: 1;
+  color: var(--chalk);
+}
+
+.portrait-note {
+  font-size: 0.66rem;
+  color: var(--chalk-dim);
+  padding: 5px 12px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+}
+
+.leader-meta {
+  padding: 18px 6px 6px;
+}
+
+.leader-name {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.leader-role {
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+/* ==========================================================================
+   DEDICATED SERVICE LANDING PAGES
+   ========================================================================== */
+.service-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pillar-card {
+  padding: 36px 34px;
+  border-radius: 18px;
+  border: 1px solid var(--line-dark);
+  background: #0f121a;
+}
+
+.pillar-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--chalk-dim);
+  margin-bottom: 18px;
+}
+
+.pillar-card h2 {
+  font-size: 1.55rem;
+  color: var(--chalk);
+  margin-bottom: 12px;
+}
+
+.pillar-card p {
+  font-size: 0.96rem;
+  color: var(--chalk-muted);
+}
+
+.related-links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line-light-strong);
+}
+
+.related-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6px;
+  border-bottom: 1px solid var(--line-light);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  transition: color 0.2s ease, padding-left 0.25s var(--ease);
+}
+
+.related-row:hover {
+  color: var(--accent);
+  padding-left: 12px;
+}
+
+/* ==========================================================================
    FAQ ACCORDION
    ========================================================================== */
 .faq-layout {
@@ -1746,11 +1956,33 @@ p {
 
 .case-entry {
   display: grid;
-  grid-template-columns: 1fr 180px;
+  grid-template-columns: 240px 1fr 165px;
   gap: 32px;
-  align-items: start;
-  padding: 40px 0;
+  align-items: center;
+  padding: 38px 0;
   border-bottom: 1px solid var(--line-light);
+}
+
+.case-thumb {
+  width: 240px;
+  height: 144px;
+  border-radius: 14px;
+  background: var(--obsidian);
+  border: 1px solid var(--line-light);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--ease);
+}
+
+.case-entry:hover .case-thumb {
+  transform: translateY(-2px);
+}
+
+.case-thumb svg {
+  width: 100%;
+  height: 100%;
 }
 
 .case-entry.is-hidden {
@@ -2354,11 +2586,28 @@ p {
 @media (max-width: 1024px) {
   .section-head-split,
   .iso-explorer,
-  .triad-grid,
+  .about-grid,
+  .service-pillars,
   .faq-layout,
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .case-entry {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .case-thumb {
+    width: 100%;
+    max-width: 320px;
+    height: 164px;
+  }
+
+  .about-facts {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .schematic-grid {

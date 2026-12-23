@@ -122,8 +122,8 @@
       const cols = width < 700 ? 28 : 48;
       const rows = width < 700 ? 18 : 26;
       const fov = Math.max(width, height) * 0.72;
-      const camY = 95;
-      const camZ = 500;
+      const camY = 38;
+      const camZ = 480;
 
       // Clean up expired ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
@@ -170,7 +170,7 @@
           const depth = camZ - worldZ;
           const scale = fov / Math.max(120, depth);
           const sx = width * 0.5 + worldX * scale;
-          const sy = height * 0.44 - (worldY - camY) * scale;
+          const sy = height * 0.50 - (worldY - camY) * scale;
 
           rowPts[c] = { sx, sy, h, nz, scale };
         }
