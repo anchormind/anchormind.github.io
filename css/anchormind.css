@@ -2023,6 +2023,128 @@ p {
   to { transform: rotate(360deg); }
 }
 
+/* Message Transit Through Realms Stage */
+.form-transit-panel {
+  border-radius: 22px;
+  background: var(--obsidian);
+  color: var(--chalk);
+  border: 1px solid var(--line-dark);
+  overflow: hidden;
+  box-shadow: 0 28px 60px -28px rgba(11, 13, 17, 0.55);
+  animation: successFadeIn 0.45s var(--ease) both;
+}
+
+.form-transit-panel[hidden] {
+  display: none;
+}
+
+.transit-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(245, 243, 236, 0.08);
+  color: var(--chalk-muted);
+  font-size: 0.7rem;
+}
+
+.transit-topbar span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.transit-viewport {
+  position: relative;
+  height: 300px;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 65% at 50% 48%, rgba(232, 69, 44, 0.14), transparent 72%),
+    #090b10;
+}
+
+.transit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.transit-center-status {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.transit-realm-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--chalk);
+  margin-bottom: 5px;
+}
+
+.transit-realm-sub {
+  font-size: 0.68rem;
+  color: var(--accent);
+}
+
+.transit-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 24px;
+  border-top: 1px solid rgba(245, 243, 236, 0.08);
+  font-size: 0.68rem;
+  color: var(--chalk-dim);
+}
+
+.transit-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.transit-node i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(245, 243, 236, 0.2);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.transit-node.is-active {
+  color: var(--chalk);
+}
+
+.transit-node.is-active i {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.transit-node.is-passed {
+  color: var(--chalk-muted);
+}
+
+.transit-node.is-passed i {
+  background: var(--chalk);
+}
+
+.transit-wire {
+  flex: 1;
+  height: 1px;
+  background: rgba(245, 243, 236, 0.12);
+}
+
 /* Contact Form Success Panel & Animated Checkmark */
 .form-success-panel {
   padding: 48px 36px;
@@ -2421,6 +2543,16 @@ p {
   }
 
   .hero-actions .btn { width: 100%; }
+
+  .transit-rail {
+    gap: 6px;
+    padding: 14px 16px;
+    font-size: 0.62rem;
+  }
+
+  .transit-wire {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
