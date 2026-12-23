@@ -26,6 +26,7 @@ body_class: page-contact
         <form id="contactForm" name="contact" method="POST" action="{{ site.form_endpoint }}">
           <input type="hidden" name="_subject" value="New Message — Anchormind">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
           <div class="form-field">
@@ -58,6 +59,7 @@ body_class: page-contact
 
           <div class="form-actions">
             <button type="submit" class="btn btn-dark btn-lg" id="contactSubmitBtn">
+              <span class="btn-spinner" aria-hidden="true"></span>
               <span class="btn-label">Send message</span>
               <span class="arrow" aria-hidden="true">&#8594;</span>
             </button>
@@ -66,6 +68,25 @@ body_class: page-contact
 
           <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
         </form>
+
+        <!-- Animated Success State -->
+        <div class="form-success-panel" id="formSuccessPanel" hidden aria-live="polite">
+          <div class="success-badge" aria-hidden="true">
+            <span class="success-ring"></span>
+            <svg class="success-svg" viewBox="0 0 64 64" fill="none">
+              <circle class="success-circle" cx="32" cy="32" r="28" stroke-width="2.2"/>
+              <path class="success-check" d="M20 33.5L28.5 42L45 24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="mono success-kicker">TRANSMISSION CONFIRMED</div>
+          <h2 class="success-title">Message <em class="serif-italic">received.</em></h2>
+          <p class="success-desc" id="successDesc">
+            Thanks for reaching out — a senior Anchormind engineer will follow up within one business day.
+          </p>
+          <button type="button" class="btn btn-outline" id="sendAnotherBtn">
+            <span>Send another message</span>
+          </button>
+        </div>
       </div>
 
       <aside class="contact-info-col reveal">

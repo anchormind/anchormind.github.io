@@ -1986,11 +1986,138 @@ p {
   background: var(--obsidian);
   color: var(--chalk);
 }
+.form-feedback.is-info {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--paper-sand);
+  border: 1px solid var(--line-light-strong);
+  color: var(--ink);
+}
 .form-feedback.is-error {
   padding: 14px 18px;
   border-radius: 12px;
   border: 1px solid var(--accent);
   color: var(--ink);
+}
+
+/* Loading Spinner inside Submit Button */
+.btn-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 243, 236, 0.3);
+  border-top-color: var(--paper);
+  animation: btnSpin 0.65s linear infinite;
+}
+
+.btn.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+.btn.is-loading .arrow {
+  display: none;
+}
+
+@keyframes btnSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Contact Form Success Panel & Animated Checkmark */
+.form-success-panel {
+  padding: 48px 36px;
+  border-radius: 20px;
+  background: var(--paper-card);
+  border: 1px solid var(--line-light);
+  animation: successFadeIn 0.55s var(--ease) both;
+}
+
+.form-success-panel[hidden] {
+  display: none;
+}
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.success-badge {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 24px;
+}
+
+.success-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: successPulse 0.9s var(--ease) 0.25s forwards;
+}
+
+@keyframes successPulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.success-svg {
+  width: 68px;
+  height: 68px;
+}
+
+.success-circle {
+  stroke: var(--accent);
+  stroke-dasharray: 176;
+  stroke-dashoffset: 176;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  animation: drawStroke 0.65s var(--ease) 0.08s forwards;
+}
+
+.success-check {
+  stroke: var(--ink);
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: drawStroke 0.42s var(--ease) 0.45s forwards;
+}
+
+@keyframes drawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+.success-kicker {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.success-title {
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  margin-bottom: 14px;
+}
+
+.success-title .serif-italic {
+  color: var(--accent);
+}
+
+.success-desc {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 480px;
+  margin-bottom: 28px;
 }
 
 .contact-info-col { border-top: 1px solid var(--line-light-strong); }
@@ -2301,9 +2428,13 @@ p {
   .line-inner,
   .reveal-up,
   .reveal,
-  .schem-pulse {
+  .schem-pulse,
+  .success-circle,
+  .success-check,
+  .form-success-panel {
     opacity: 1 !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
     animation: none !important;
     transition: none !important;
   }
