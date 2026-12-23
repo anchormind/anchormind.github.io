@@ -1,27 +1,15 @@
 <!DOCTYPE html>
-<html class="no-js">
+<html lang="en">
   <head>
-
     {% include head.html %}
-
   </head>
-  <body>
-
-
+  <body class="{% if page.body_class %}{{ page.body_class }}{% endif %}">
     {% include header.html %}
 
-
-    {{ content }}
-
-
-
-
-
-
-
-
+    <main id="main-content">
+      {{ content }}
+    </main>
 
     {% include footer.html %}
-
-    </body>
+  </body>
 </html>

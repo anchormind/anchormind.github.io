@@ -1,20 +1,54 @@
-<!-- footer Start -->
-<footer>
+<footer class="site-footer">
   <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="footer-manu">
-          <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="{{ site.baseurl }}/contact">Contact us</a></li>
-            <li><a href="#">How it works</a></li>
-            <li><a href="{{ site.baseurl }}/blog">Blog</a></li>
-            <li><a href="#">Terms</a></li>
-          </ul>
-        </div>
-        <p>Copyright &copy; Design &amp; Developed by <a href="http://www.themefisher.com">Themefisher</a>. All rights reserved.</p>
-        Anchor graphic by <a href="http://www.flaticon.com/authors/freepik">Freepik</a> from <a href="http://www.flaticon.com/">Flaticon</a> is licensed under <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0">CC BY 3.0</a>. Made with <a href="http://logomakr.com" title="Logo Maker">Logo Maker</a>
+    <div class="footer-top">
+      <div class="footer-col-brand">
+        <a class="brand brand-light" href="{{ site.baseurl }}/" aria-label="Anchormind Home">
+          <svg class="brand-mark" width="22" height="20" viewBox="0 0 42 38" fill="none" aria-hidden="true">
+            <path d="M2 36 L11.5 21 L18 36 Z" fill="#e8452c"/>
+            <path d="M18.5 2 L24 2 L40 36 L31.2 36 L20.8 13.8 L16.2 22.8 L12 15.2 Z" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">ANCHORMIND</span>
+        </a>
+        <p class="footer-desc">
+          Senior software engineers, designers, and AI architects in Salt Lake City. Custom websites, software products, and AI integrations built in-house for teams across Utah and beyond.
+        </p>
       </div>
+
+      <div class="footer-col">
+        <div class="footer-label mono">Design &amp; Build</div>
+        <ul>
+          <li><a href="{{ site.baseurl }}/#services">Website Design &amp; Redesign</a></li>
+          <li><a href="{{ site.baseurl }}/#services">Custom Web &amp; App Development</a></li>
+          <li><a href="{{ site.baseurl }}/#services">eCommerce &amp; Headless Platforms</a></li>
+          <li><a href="{{ site.baseurl }}/#services">Brand Systems, SEO &amp; AI SEO</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-label mono">AI Integration</div>
+        <ul>
+          <li><a href="{{ site.baseurl }}/#ai-integration">AI Consulting &amp; Strategy</a></li>
+          <li><a href="{{ site.baseurl }}/#ai-integration">Private AI Assistants &amp; Agents</a></li>
+          <li><a href="{{ site.baseurl }}/#ai-integration">Workflow &amp; Systems Automation</a></li>
+          <li><a href="{{ site.baseurl }}/#ai-integration">AI Security &amp; Ongoing Care</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-label mono">Company</div>
+        <ul>
+          <li><a href="{{ site.baseurl }}/work/">Selected Work</a></li>
+          <li><a href="{{ site.baseurl }}/blog/">Writing</a></li>
+          <li><a href="{{ site.baseurl }}/contact/">Contact Us</a></li>
+          <li><a href="mailto:info@anchormind.com">info@anchormind.com</a></li>
+          <li><a href="https://github.com/anchormind" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {{ 'now' | date: "%Y" }} Anchormind. Engineered in Salt Lake City, Utah.</span>
+      <span class="mono">40.7608° N, 111.8910° W</span>
     </div>
   </div>
 </footer>

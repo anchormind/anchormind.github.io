@@ -1,26 +1,45 @@
 ---
-layout: page
+layout: default
+body_class: page-post
 ---
+{% assign words = content | number_of_words %}
+{% assign read_time = words | divided_by: 200 %}
+{% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
 
-<div class="post">
-  <!-- Wrapper Start -->
-  <section id="intro" style="border: 1px dotted #ddd;">
-    <div class="container">
-      <div class="row">
+<article class="post-article">
+  <header class="post-header">
+    <div class="container container-editorial">
+      <a href="{{ site.baseurl }}/blog/" class="back-link mono">&#8592; All writing</a>
+      <div class="post-kicker mono">
+        <span>{{ page.date | date: "%B %-d, %Y" }}</span>
+        <span>/</span>
+        <span>{{ read_time }} min read</span>
+        <span>/</span>
+        <span>{{ page.author | default: "Anchormind" }}</span>
+      </div>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.description %}
+      <p class="post-deck">{{ page.description }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="post-content">
+    <div class="container container-editorial">
+      <div class="prose">
+        {{ content }}
+      </div>
+
+      <div class="post-end">
         <div>
-          <div class="block">
-            <h1>{{ page.title }}</h1>
-            <div class="post-info-wrapper">
-              <p class="italic">By <span class="bold">{{ page.author }}</span> on <span class="bold">{{ page.date | date: "%B %-d, %Y" }}</span></p>
-            </div>
-            <hr />
-            <p>{{ content }}</p>
-          </div>
-        </div><!-- .col-md-7 close -->
+          <div class="mono kicker">READY TO BUILD</div>
+          <h3>Have a website, software product, or AI workflow in mind?</h3>
+        </div>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-dark">
+          <span>Talk to our team</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
       </div>
     </div>
   </section>
-</div>
-<p class="center-text" style="padding: 30px;">
-  <a href="{{ site.baseurl }}/blog">Back to blog</a>
-</p>
+</article>
