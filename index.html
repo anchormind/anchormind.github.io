@@ -84,21 +84,25 @@ body_class: page-home
       </div>
     </div>
 
-    <!-- FRAMED INTERACTIVE 3D KINETIC STAGE -->
-    <div class="hero-stage">
-      <canvas id="waveFieldCanvas" class="hero-stage-canvas" aria-hidden="true"></canvas>
+    <!-- FRAMED INTERACTIVE LIVE AGENT → SKILLS → WORKFLOW GRAPH -->
+    <div class="hero-stage" id="heroGraphStage">
+      <div class="stage-overlay-top">
+        <span class="mono stage-brand"><i class="accent-dot"></i> LIVE ARCHITECTURE</span>
+        <div class="stage-tabs mono" role="tablist" aria-label="Architecture flow scenarios">
+          <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-graph-mode="skills">Agent + Skills</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-graph-mode="workflow">Workflow Ops</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" data-graph-mode="web">Web + Private AI</button>
+        </div>
+      </div>
 
-      <div class="stage-overlay-top mono">
-        <span><i class="accent-dot"></i> ANCHORMIND // INTERACTIVE FIELD</span>
-        <span class="stage-coords" id="cursorCoords">MOVE OR CLICK TO INTERACT</span>
+      <div class="stage-canvas-wrap">
+        <canvas id="agentGraphCanvas" class="hero-stage-canvas" aria-label="Interactive diagram showing how Anchormind agents invoke modular skills and durable workflows"></canvas>
       </div>
 
       <div class="stage-overlay-bottom">
-        <div class="stage-pillars mono">
-          <span>AI AGENTS &amp; SUBAGENTS</span>
-          <span>MODULAR AGENT SKILLS</span>
-          <span>AGENTIC WORKFLOWS</span>
-          <span>CUSTOM SOFTWARE &amp; WEB</span>
+        <div class="stage-caption" id="graphCaption">
+          <span class="mono caption-tag" id="graphCaptionTag">ORCHESTRATOR</span>
+          <span id="graphCaptionText">Selects the matching domain skill, validates tool inputs, and routes verified outputs. Hover or click any node to inspect.</span>
         </div>
         <a href="#services" class="stage-scroll mono">EXPLORE &#8595;</a>
       </div>
@@ -334,9 +338,9 @@ body_class: page-home
         <div class="schem-col">
           <div class="mono schem-col-label">MODELS &amp; CLOUD</div>
           <div class="schem-box">Anthropic Claude</div>
-          <div class="schem-box">OpenAI Reasoning</div>
           <div class="schem-box">Google Gemini</div>
-          <div class="schem-box">Self-Hosted &amp; Open Weights</div>
+          <div class="schem-box">Open-Weights &amp; vLLM</div>
+          <div class="schem-box">AWS, GCP &amp; Cloudflare</div>
         </div>
       </div>
     </div>

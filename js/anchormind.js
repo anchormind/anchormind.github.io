@@ -81,23 +81,122 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. HERO 3D PERSPECTIVE TOPOGRAPHIC WAVE FIELD CANVAS
+     2. HERO LIVE INTERACTIVE AGENT → SKILLS → WORKFLOW EXECUTION GRAPH
      ------------------------------------------------------------------------ */
-  function initWaveField() {
-    const canvas = document.getElementById('waveFieldCanvas');
+  function initAgentGraph() {
+    const canvas = document.getElementById('agentGraphCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const coordsEl = document.getElementById('cursorCoords');
+    const tabs = document.querySelectorAll('[data-graph-mode]');
+    const tagEl = document.getElementById('graphCaptionTag');
+    const textEl = document.getElementById('graphCaptionText');
+
+    const scenarios = {
+      skills: {
+        defaultNode: 1,
+        nodes: [
+          { id: 0, rx: 0.11, ry: 0.50, tag: 'TRIGGER', title: 'Task / Event', sub: 'API · Webhook', desc: 'Incoming request from a user, webhook, or scheduled job triggers the orchestrator with scoped auth context.' },
+          { id: 1, rx: 0.34, ry: 0.50, tag: 'AGENT', title: 'Orchestrator', sub: 'Plans & Routes', accent: true, desc: 'Reads the available skill catalog, loads only the matching SKILL.md playbook, and plans tool calls.' },
+          { id: 2, rx: 0.60, ry: 0.22, tag: 'SKILL', title: 'Domain Skill', sub: 'SKILL.md + Rules', desc: 'Version-controlled company playbook encoding decision criteria, tone, and escalation policies.' },
+          { id: 3, rx: 0.60, ry: 0.50, tag: 'MCP TOOL', title: 'Typed MCP API', sub: 'Schema + RBAC', desc: 'Deterministic MCP tool server enforcing JSON schema validation, RBAC permissions, and idempotency keys.' },
+          { id: 4, rx: 0.60, ry: 0.78, tag: 'KNOWLEDGE', title: 'Private RAG', sub: 'BM25 + Vector', desc: 'Permission-aware hybrid retrieval grounding every agent claim in live internal docs with source citations.' },
+          { id: 5, rx: 0.87, ry: 0.50, tag: 'VERIFIED', title: 'Eval & Action', sub: 'Trace + Output', desc: 'Structured output passes deterministic guardrails and emits an audited production action with full trace replay.' },
+        ],
+        edges: [
+          [0, 1],
+          [1, 2], [1, 3], [1, 4],
+          [2, 5], [3, 5], [4, 5],
+        ],
+      },
+      workflow: {
+        defaultNode: 3,
+        nodes: [
+          { id: 0, rx: 0.11, ry: 0.50, tag: 'INGEST', title: 'PDF / Ticket', sub: 'Unstructured', desc: 'Messy emails, PDFs, or CRM events enter a durable Temporal queue so zero items are ever silently dropped.' },
+          { id: 1, rx: 0.34, ry: 0.34, tag: 'AGENT', title: 'Extractor Agent', sub: 'Typed JSON', accent: true, desc: 'Extracts structured fields with confidence scores and links every value back to the original document span.' },
+          { id: 2, rx: 0.34, ry: 0.70, tag: 'POLICY', title: 'Schema Guard', sub: 'Deterministic', desc: 'Code-level validator checks totals, account IDs, and business policies before any write action is allowed.' },
+          { id: 3, rx: 0.61, ry: 0.50, tag: 'CHECKPOINT', title: 'Human Gate', sub: 'Approve / Flag', accent: true, desc: 'High-value or low-confidence items pause cleanly for a one-click human approval, then resume automatically.' },
+          { id: 4, rx: 0.87, ry: 0.50, tag: 'SYNC', title: 'CRM & ERP Sync', sub: 'Idempotent', desc: 'Updates billing, ERP, and CRM systems safely with retry protection and full OpenTelemetry audit traces.' },
+        ],
+        edges: [
+          [0, 1], [0, 2],
+          [1, 3], [2, 3],
+          [3, 4],
+        ],
+      },
+      web: {
+        defaultNode: 2,
+        nodes: [
+          { id: 0, rx: 0.11, ry: 0.50, tag: 'VISITOR', title: 'Web & Mobile', sub: 'Custom UI', desc: 'Fast, custom-designed frontend engineered for Core Web Vitals, technical SEO, and AI search discoverability.' },
+          { id: 1, rx: 0.35, ry: 0.30, tag: 'EDGE API', title: 'Cloud Worker', sub: 'Sub-100ms', desc: 'Edge routing handles auth, rate limiting, caching, and clean API orchestration under your own domain.' },
+          { id: 2, rx: 0.35, ry: 0.72, tag: 'AI FEATURE', title: 'Semantic Advisor', sub: 'Streaming UX', accent: true, desc: 'Embedded intelligent product finder or private assistant streaming grounded answers directly in the interface.' },
+          { id: 3, rx: 0.63, ry: 0.50, tag: 'DATA LAYER', title: 'Catalog & RAG', sub: 'SQL + Vector', desc: 'Live inventory, CMS content, and hybrid semantic indexes kept synchronized in real time.' },
+          { id: 4, rx: 0.87, ry: 0.50, tag: 'OUTCOME', title: 'CRM & Growth', sub: 'Lead + Analytics', desc: 'Qualified inquiries and orders flow straight into your sales pipeline with zero manual re-entry.' },
+        ],
+        edges: [
+          [0, 1], [0, 2],
+          [1, 3], [2, 3],
+          [3, 4],
+        ],
+      },
+    };
+
+    let mode = 'skills';
+    let selectedNode = scenarios[mode].defaultNode;
+    let hoveredNode = -1;
     let width = 0;
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let visible = true;
     let rafId = null;
+    let pulses = [];
+    let rings = [];
+    let lastSpawn = 0;
 
-    const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false };
-    const ripples = [];
+    function updateCaption(nodeIdx) {
+      const sc = scenarios[mode];
+      const n = sc.nodes[nodeIdx] || sc.nodes[sc.defaultNode];
+      if (tagEl) tagEl.textContent = n.tag;
+      if (textEl) textEl.textContent = n.desc;
+    }
+
+    function isVertical() {
+      return width < 640;
+    }
+
+    function getNodeBox(n) {
+      if (isVertical()) {
+        // Flip horizontal flow (rx -> y, ry -> x) with guaranteed 8px horizontal gap across 3-column rows
+        const bw = Math.min(132, Math.floor((width - 40) / 3));
+        const bh = 46;
+        const padX = bw * 0.5 + 12;
+        const padY = bh * 0.5 + 16;
+        const colNorm = n.ry < 0.35 ? 0 : n.ry > 0.65 ? 1 : 0.5;
+        const x = padX + colNorm * (width - padX * 2);
+        const y = padY + n.rx * (height - padY * 2);
+        return { x, y, w: bw, h: bh, left: x - bw / 2, top: y - bh / 2 };
+      }
+      const bw = Math.min(150, Math.max(122, width * 0.125));
+      const bh = 52;
+      const padX = bw * 0.5 + 26;
+      const x = padX + n.rx * (width - padX * 2);
+      const y = 24 + n.ry * (height - 48);
+      return { x, y, w: bw, h: bh, left: x - bw / 2, top: y - bh / 2 };
+    }
+
+    function spawnBurst(fromIdx) {
+      const sc = scenarios[mode];
+      sc.edges.forEach(([a, b], edgeIdx) => {
+        if (fromIdx === undefined || a === fromIdx) {
+          pulses.push({
+            edgeIdx,
+            t: 0,
+            speed: 0.012 + Math.random() * 0.005,
+          });
+        }
+      });
+    }
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
@@ -109,160 +208,250 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    function bezierPoint(p0, p1, p2, p3, t) {
+      const mt = 1 - t;
+      return {
+        x: mt * mt * mt * p0.x + 3 * mt * mt * t * p1.x + 3 * mt * t * t * p2.x + t * t * t * p3.x,
+        y: mt * mt * mt * p0.y + 3 * mt * mt * t * p1.y + 3 * mt * t * t * p2.y + t * t * t * p3.y,
+      };
+    }
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
     function draw(now) {
       if (!visible) return;
-      const t = reducedMotion ? 1.2 : now * 0.00065;
-
-      // Smooth pointer inertia
-      pointer.x += (pointer.tx - pointer.x) * 0.06;
-      pointer.y += (pointer.ty - pointer.y) * 0.06;
-
       ctx.clearRect(0, 0, width, height);
 
-      const cols = width < 700 ? 28 : 48;
-      const rows = width < 700 ? 18 : 26;
-      const fov = Math.max(width, height) * 0.72;
-      const camY = 38;
-      const camZ = 480;
-
-      // Clean up expired ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        ripples[i].age += 0.025;
-        if (ripples[i].age > 1.8) ripples.splice(i, 1);
-      }
-
-      const grid = new Array(rows);
-
-      for (let r = 0; r < rows; r++) {
-        const rowPts = new Array(cols);
-        const nz = r / (rows - 1); // 0 (far) -> 1 (near)
-        const worldZ = -320 + nz * 620;
-
-        for (let c = 0; c < cols; c++) {
-          const nx = c / (cols - 1) - 0.5;
-          const worldX = nx * 1340;
-
-          // Multi-harmonic organic wave height
-          let h =
-            Math.sin(nx * 5.2 + t * 1.4) * Math.cos(nz * 4.4 - t * 0.9) * 52 +
-            Math.sin(nx * 10.5 - nz * 6.2 + t * 1.9) * 18 +
-            Math.cos((nx + nz) * 7.0 + t) * 14;
-
-          // Interactive cursor elevation well/crest
-          if (pointer.active) {
-            const dx = (c / (cols - 1)) - pointer.x;
-            const dy = nz - pointer.y;
-            const d2 = dx * dx + dy * dy;
-            h += Math.exp(-d2 * 18) * 68;
-          }
-
-          // Click ripples
-          for (let k = 0; k < ripples.length; k++) {
-            const rp = ripples[k];
-            const dx = (c / (cols - 1)) - rp.x;
-            const dy = nz - rp.y;
-            const dist = Math.hypot(dx, dy);
-            const wave = Math.sin((dist - rp.age * 0.75) * 24) * Math.exp(-Math.abs(dist - rp.age * 0.75) * 8);
-            h += wave * 46 * Math.max(0, 1 - rp.age / 1.8);
-          }
-
-          const worldY = h + 12;
-          const depth = camZ - worldZ;
-          const scale = fov / Math.max(120, depth);
-          const sx = width * 0.5 + worldX * scale;
-          const sy = height * 0.50 - (worldY - camY) * scale;
-
-          rowPts[c] = { sx, sy, h, nz, scale };
+      // Subtle architectural dot grid
+      ctx.fillStyle = 'rgba(245, 243, 236, 0.06)';
+      const step = 28;
+      for (let gx = step; gx < width; gx += step) {
+        for (let gy = step; gy < height; gy += step) {
+          ctx.fillRect(gx, gy, 1, 1);
         }
-        grid[r] = rowPts;
       }
 
-      // Draw crisp topographic contour lines along rows
-      for (let r = 0; r < rows; r++) {
-        const rowPts = grid[r];
-        const depthFade = 0.12 + (r / rows) * 0.36;
+      const sc = scenarios[mode];
+      const boxes = sc.nodes.map(getNodeBox);
+      const focusIdx = hoveredNode >= 0 ? hoveredNode : selectedNode;
+
+      // Spawn steady signal waves
+      if (!reducedMotion && now - lastSpawn > 950) {
+        lastSpawn = now;
+        const edgeIdx = Math.floor(Math.random() * sc.edges.length);
+        pulses.push({ edgeIdx, t: 0, speed: 0.0115 });
+        if (pulses.length < 4) {
+          pulses.push({ edgeIdx: 0, t: 0, speed: 0.012 });
+        }
+      }
+
+      // Compute edge curves & draw tracks (horizontal on desktop, vertical on mobile)
+      const vertical = isVertical();
+      const curves = sc.edges.map(([a, b]) => {
+        const ba = boxes[a];
+        const bb = boxes[b];
+        let p0, p1, p2, p3;
+        if (vertical) {
+          p0 = { x: ba.x, y: ba.y + ba.h / 2 };
+          p3 = { x: bb.x, y: bb.y - bb.h / 2 };
+          const dy = Math.max(18, (p3.y - p0.y) * 0.5);
+          p1 = { x: p0.x, y: p0.y + dy };
+          p2 = { x: p3.x, y: p3.y - dy };
+        } else {
+          p0 = { x: ba.x + ba.w / 2, y: ba.y };
+          p3 = { x: bb.x - bb.w / 2, y: bb.y };
+          const dx = Math.max(24, (p3.x - p0.x) * 0.5);
+          p1 = { x: p0.x + dx, y: p0.y };
+          p2 = { x: p3.x - dx, y: p3.y };
+        }
+        const isConnected = a === focusIdx || b === focusIdx;
+
         ctx.beginPath();
-        for (let c = 0; c < cols; c++) {
-          const p = rowPts[c];
-          if (c === 0) ctx.moveTo(p.sx, p.sy);
-          else ctx.lineTo(p.sx, p.sy);
+        ctx.moveTo(p0.x, p0.y);
+        ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+        ctx.strokeStyle = isConnected ? 'rgba(232, 69, 44, 0.52)' : 'rgba(245, 243, 236, 0.16)';
+        ctx.lineWidth = isConnected ? 1.6 : 1.1;
+        ctx.stroke();
+
+        return { a, b, p0, p1, p2, p3 };
+      });
+
+      // Animate signal pulses along Bezier paths
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        const curve = curves[p.edgeIdx];
+        if (!curve) {
+          pulses.splice(i, 1);
+          continue;
         }
-        ctx.strokeStyle = `rgba(245, 243, 236, ${depthFade.toFixed(3)})`;
-        ctx.lineWidth = r % 4 === 0 ? 1.25 : 0.8;
+        p.t += p.speed;
+        if (p.t >= 1) {
+          const destBox = boxes[curve.b];
+          rings.push({ x: destBox.x, y: destBox.y, r: destBox.h * 0.45, alpha: 0.55 });
+          // Cascade pulse onward from destination node
+          sc.edges.forEach(([na], nextIdx) => {
+            if (na === curve.b && pulses.length < 14 && Math.random() < 0.72) {
+              pulses.push({ edgeIdx: nextIdx, t: 0, speed: 0.012 });
+            }
+          });
+          pulses.splice(i, 1);
+          continue;
+        }
+
+        const pos = bezierPoint(curve.p0, curve.p1, curve.p2, curve.p3, p.t);
+        const tail = bezierPoint(curve.p0, curve.p1, curve.p2, curve.p3, Math.max(0, p.t - 0.1));
+
+        const grad = ctx.createLinearGradient(tail.x, tail.y, pos.x, pos.y);
+        grad.addColorStop(0, 'rgba(232, 69, 44, 0)');
+        grad.addColorStop(1, 'rgba(232, 69, 44, 0.95)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(tail.x, tail.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.fillStyle = '#f5f3ec';
+        ctx.shadowColor = '#e8452c';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw subtle arrival pulse rings
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const rg = rings[i];
+        rg.r += 1.4;
+        rg.alpha *= 0.92;
+        if (rg.alpha < 0.02) {
+          rings.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(232, 69, 44, ${rg.alpha.toFixed(2)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Subtle cross-meridians every 4th column for architectural precision
-      for (let c = 0; c < cols; c += 4) {
-        ctx.beginPath();
-        for (let r = 0; r < rows; r++) {
-          const p = grid[r][c];
-          if (r === 0) ctx.moveTo(p.sx, p.sy);
-          else ctx.lineTo(p.sx, p.sy);
-        }
-        ctx.strokeStyle = 'rgba(245, 243, 236, 0.11)';
-        ctx.lineWidth = 0.8;
+      // Draw architectural node cards
+      const compact = isVertical();
+      sc.nodes.forEach((n, idx) => {
+        const b = boxes[idx];
+        const isFocus = idx === focusIdx;
+        const isHot = isFocus || n.accent;
+
+        roundRect(b.left, b.top, b.w, b.h, 11);
+        ctx.fillStyle = isFocus ? '#181c27' : '#11141c';
+        ctx.fill();
+        ctx.strokeStyle = isFocus
+          ? '#e8452c'
+          : isHot
+            ? 'rgba(232, 69, 44, 0.5)'
+            : 'rgba(245, 243, 236, 0.2)';
+        ctx.lineWidth = isFocus ? 1.7 : 1.1;
         ctx.stroke();
-      }
 
-      // Crisp vertex nodes with surgical vermilion crest highlights
-      for (let r = 0; r < rows; r += 2) {
-        const rowPts = grid[r];
-        for (let c = 0; c < cols; c += 2) {
-          const p = rowPts[c];
-          const isCrest = p.h > 30;
-          const radius = isCrest ? Math.min(3.0, p.scale * 1.4) : Math.min(1.8, p.scale * 0.85);
-          ctx.fillStyle = isCrest
-            ? `rgba(232, 69, 44, ${(0.65 + p.nz * 0.35).toFixed(2)})`
-            : `rgba(245, 243, 236, ${(0.22 + p.nz * 0.42).toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(p.sx, p.sy, radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+        // Status dot
+        ctx.fillStyle = isFocus || n.accent ? '#e8452c' : 'rgba(245, 243, 236, 0.45)';
+        ctx.beginPath();
+        ctx.arc(b.left + 11, b.top + 15, 2.8, 0, Math.PI * 2);
+        ctx.fill();
 
-      // Subtle edge vignette inside the obsidian stage
-      const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, 'rgba(11, 13, 17, 0.55)');
-      grad.addColorStop(0.22, 'rgba(11, 13, 17, 0.05)');
-      grad.addColorStop(0.82, 'rgba(11, 13, 17, 0.08)');
-      grad.addColorStop(1, 'rgba(11, 13, 17, 0.65)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
+        // Title (clamped cleanly inside box)
+        ctx.fillStyle = '#f5f3ec';
+        ctx.font = `600 ${compact ? 10.5 : 12.5}px "Space Grotesk", sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.title, b.left + 19, b.top + (compact ? 16 : 19), b.w - 26);
+
+        // Subtitle
+        ctx.fillStyle = '#969ba9';
+        ctx.font = `400 ${compact ? 8.5 : 10}px "IBM Plex Mono", monospace`;
+        ctx.fillText(n.sub, b.left + 11, b.top + b.h - (compact ? 12 : 14), b.w - 20);
+      });
 
       if (!reducedMotion) {
         rafId = requestAnimationFrame(draw);
       }
     }
 
-    const hero = canvas.closest('.hero-stage') || canvas.closest('.hero');
-    if (hero) {
-      hero.addEventListener('pointermove', (e) => {
-        const rect = hero.getBoundingClientRect();
-        pointer.tx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        pointer.ty = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-        pointer.active = true;
-        if (coordsEl) {
-          const cx = String(Math.round(e.clientX - rect.left)).padStart(4, '0');
-          const cy = String(Math.round(e.clientY - rect.top)).padStart(4, '0');
-          coordsEl.textContent = `X ${cx} · Y ${cy}`;
+    function hitTest(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      const boxes = scenarios[mode].nodes.map(getNodeBox);
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i];
+        if (mx >= b.left && mx <= b.left + b.w && my >= b.top && my <= b.top + b.h) {
+          return i;
         }
-      });
-
-      hero.addEventListener('pointerleave', () => {
-        pointer.active = false;
-      });
-
-      hero.addEventListener('click', (e) => {
-        if (e.target.closest('a, button')) return;
-        const rect = hero.getBoundingClientRect();
-        ripples.push({
-          x: (e.clientX - rect.left) / rect.width,
-          y: (e.clientY - rect.top) / rect.height,
-          age: 0,
-        });
-      });
+      }
+      return -1;
     }
+
+    canvas.addEventListener('pointermove', (e) => {
+      const hit = hitTest(e.clientX, e.clientY);
+      if (hit !== hoveredNode) {
+        hoveredNode = hit;
+        canvas.style.cursor = hit >= 0 ? 'pointer' : 'default';
+        updateCaption(hit >= 0 ? hit : selectedNode);
+        if (reducedMotion) draw(performance.now());
+      }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      hoveredNode = -1;
+      updateCaption(selectedNode);
+      if (reducedMotion) draw(performance.now());
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const hit = hitTest(e.clientX, e.clientY);
+      if (hit >= 0) {
+        selectedNode = hit;
+        updateCaption(hit);
+        spawnBurst(hit);
+      } else {
+        spawnBurst(0);
+      }
+      if (reducedMotion) draw(performance.now());
+    });
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.graphMode;
+        if (!scenarios[nextMode]) return;
+        mode = nextMode;
+        selectedNode = scenarios[mode].defaultNode;
+        hoveredNode = -1;
+        pulses = [];
+        rings = [];
+        tabs.forEach((t) => {
+          const act = t === btn;
+          t.classList.toggle('is-active', act);
+          t.setAttribute('aria-selected', String(act));
+        });
+        updateCaption(selectedNode);
+        spawnBurst(0);
+        if (reducedMotion) draw(performance.now());
+      });
+    });
 
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver((entries) => {
@@ -277,8 +466,14 @@
       obs.observe(canvas);
     }
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', () => {
+      resize();
+      if (reducedMotion) draw(performance.now());
+    });
+
     resize();
+    updateCaption(selectedNode);
+    spawnBurst(0);
     rafId = requestAnimationFrame(draw);
   }
 
@@ -997,7 +1192,7 @@
     initScrollChrome();
     initReveals();
     initMobileNav();
-    initWaveField();
+    initAgentGraph();
     initKineticSlot();
     initIsometricStack();
     initFaq();
