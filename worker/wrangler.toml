@@ -1,0 +1,11 @@
+name = "anchormind-contact"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+TO_EMAIL = "info@anchormind.com"
+FROM_EMAIL = "Anchormind Website <website@anchormind.com>"
+ALLOWED_ORIGINS = "https://www.anchormind.com,https://anchormind.com,https://anchormind.github.io,http://localhost:4000,http://127.0.0.1:4000"
+
+# Set your Resend API key as an encrypted Cloudflare secret (never commit it):
+#   npx wrangler secret put RESEND_API_KEY

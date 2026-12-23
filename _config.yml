@@ -8,6 +8,7 @@ exclude:
   - ".idea"
   - ".jekyll-cache"
   - "screenshots"
+  - "worker"
 
 keep_files:
   - "CNAME"
