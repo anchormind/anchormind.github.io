@@ -635,8 +635,6 @@
     const transitCanvas = document.getElementById('transitCanvas');
     const transitTitle = document.getElementById('transitTitle');
     const transitSub = document.getElementById('transitSub');
-    const transitCode = document.getElementById('transitStageCode');
-    const transitNodes = document.querySelectorAll('.transit-node');
     const successPanel = document.getElementById('formSuccessPanel');
     const successDesc = document.getElementById('successDesc');
     const sendAnotherBtn = document.getElementById('sendAnotherBtn');
@@ -644,10 +642,10 @@
 
     /* 3D Dimensional Realms Transit Animator */
     const realms = [
-      { code: 'REALM 1 / 4', title: 'Encoding your message', sub: 'SEALING BRIEF · OPENING ORIGIN GATE', sides: 6 },
-      { code: 'REALM 2 / 4', title: 'Crossing the Edge Realm', sub: 'TRAVERSING ENCRYPTED RELAY NODES', sides: 8 },
-      { code: 'REALM 3 / 4', title: 'Navigating Signal Mesh', sub: 'ROUTING TOWARD SALT LAKE CITY', sides: 5 },
-      { code: 'REALM 4 / 4', title: 'Approaching Anchormind', sub: 'DELIVERING TO ENGINEERING DESK', sides: 12 },
+      { title: 'Encoding your message', sub: 'SEALING BRIEF · OPENING ORIGIN GATE', sides: 6 },
+      { title: 'Crossing the Edge Realm', sub: 'TRAVERSING ENCRYPTED RELAY NODES', sides: 8 },
+      { title: 'Navigating Signal Mesh', sub: 'ROUTING TOWARD SALT LAKE CITY', sides: 5 },
+      { title: 'Approaching Anchormind', sub: 'DELIVERING TO ENGINEERING DESK', sides: 12 },
     ];
 
     let transitRaf = null;
@@ -675,13 +673,8 @@
       let realmIdx = 0;
       function updateRealmUI(idx) {
         const r = realms[idx];
-        if (transitCode) transitCode.textContent = r.code;
         if (transitTitle) transitTitle.textContent = r.title;
         if (transitSub) transitSub.textContent = r.sub;
-        transitNodes.forEach((n, i) => {
-          n.classList.toggle('is-active', i === idx);
-          n.classList.toggle('is-passed', i < idx);
-        });
       }
       updateRealmUI(0);
 
