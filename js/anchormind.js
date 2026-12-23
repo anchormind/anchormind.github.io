@@ -631,12 +631,237 @@
     const form = document.getElementById('contactForm');
     const feedback = document.getElementById('formFeedback');
     const submitBtn = document.getElementById('contactSubmitBtn');
+    const transitPanel = document.getElementById('formTransitPanel');
+    const transitCanvas = document.getElementById('transitCanvas');
+    const transitTitle = document.getElementById('transitTitle');
+    const transitSub = document.getElementById('transitSub');
+    const transitCode = document.getElementById('transitStageCode');
+    const transitNodes = document.querySelectorAll('.transit-node');
     const successPanel = document.getElementById('formSuccessPanel');
     const successDesc = document.getElementById('successDesc');
     const sendAnotherBtn = document.getElementById('sendAnotherBtn');
     if (!form || !feedback || !submitBtn) return;
 
+    /* 3D Dimensional Realms Transit Animator */
+    const realms = [
+      { code: 'REALM 1 / 4', title: 'Encoding your message', sub: 'SEALING BRIEF · OPENING ORIGIN GATE', sides: 6 },
+      { code: 'REALM 2 / 4', title: 'Crossing the Edge Realm', sub: 'TRAVERSING ENCRYPTED RELAY NODES', sides: 8 },
+      { code: 'REALM 3 / 4', title: 'Navigating Signal Mesh', sub: 'ROUTING TOWARD SALT LAKE CITY', sides: 5 },
+      { code: 'REALM 4 / 4', title: 'Approaching Anchormind', sub: 'DELIVERING TO ENGINEERING DESK', sides: 12 },
+    ];
+
+    let transitRaf = null;
+    let transitTimer = null;
+
+    function stopTransit() {
+      if (transitRaf) {
+        cancelAnimationFrame(transitRaf);
+        transitRaf = null;
+      }
+      if (transitTimer) {
+        clearInterval(transitTimer);
+        transitTimer = null;
+      }
+      if (transitPanel) transitPanel.hidden = true;
+    }
+
+    function startTransit() {
+      if (!transitPanel || !transitCanvas) return;
+      form.hidden = true;
+      if (successPanel) successPanel.hidden = true;
+      transitPanel.hidden = false;
+      transitPanel.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+
+      let realmIdx = 0;
+      function updateRealmUI(idx) {
+        const r = realms[idx];
+        if (transitCode) transitCode.textContent = r.code;
+        if (transitTitle) transitTitle.textContent = r.title;
+        if (transitSub) transitSub.textContent = r.sub;
+        transitNodes.forEach((n, i) => {
+          n.classList.toggle('is-active', i === idx);
+          n.classList.toggle('is-passed', i < idx);
+        });
+      }
+      updateRealmUI(0);
+
+      transitTimer = setInterval(() => {
+        if (realmIdx < realms.length - 1) {
+          realmIdx++;
+          updateRealmUI(realmIdx);
+        }
+      }, 1500);
+
+      const ctx = transitCanvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = transitCanvas.getBoundingClientRect();
+      const w = rect.width || 560;
+      const h = rect.height || 300;
+      transitCanvas.width = Math.floor(w * dpr);
+      transitCanvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cx = w * 0.5;
+      const cy = h * 0.42;
+
+      // Starlight / realm dust flying past the message packet
+      const stars = Array.from({ length: 76 }, () => ({
+        angle: Math.random() * Math.PI * 2,
+        dist: 0.14 + Math.random() * 0.95,
+        z: Math.random(),
+        speed: 0.008 + Math.random() * 0.014,
+        accent: Math.random() < 0.22,
+      }));
+
+      // Dimensional portal rings rushing toward camera
+      const portals = Array.from({ length: 7 }, (_, i) => ({
+        z: i / 7,
+        rot: i * 0.35,
+      }));
+
+      // Shockwaves triggered when packet pierces a portal
+      const waves = [];
+
+      function drawPolygon(x, y, radius, sides, rotation) {
+        ctx.beginPath();
+        for (let i = 0; i <= sides; i++) {
+          const a = rotation + (i / sides) * Math.PI * 2;
+          const px = x + Math.cos(a) * radius;
+          const py = y + Math.sin(a) * radius * 0.82;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+      }
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, w, h);
+
+        const activeSides = realms[realmIdx].sides;
+        const speedBoost = 1 + realmIdx * 0.18;
+
+        // Subtle vanishing-point glow
+        const coreGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(w, h) * 0.42);
+        coreGlow.addColorStop(0, 'rgba(232, 69, 44, 0.28)');
+        coreGlow.addColorStop(0.45, 'rgba(232, 69, 44, 0.06)');
+        coreGlow.addColorStop(1, 'rgba(9, 11, 16, 0)');
+        ctx.fillStyle = coreGlow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Starlight streaks rushing outward from realm tunnel
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if (!reducedMotion) {
+            s.z -= s.speed * speedBoost;
+            if (s.z <= 0.04) {
+              s.z = 1;
+              s.angle = Math.random() * Math.PI * 2;
+              s.dist = 0.14 + Math.random() * 0.95;
+            }
+          }
+          const persp1 = 0.18 / s.z;
+          const persp2 = 0.18 / Math.min(1, s.z + s.speed * 3.4);
+          const x1 = cx + Math.cos(s.angle) * s.dist * w * 0.48 * persp1;
+          const y1 = cy + Math.sin(s.angle) * s.dist * h * 0.56 * persp1;
+          const x2 = cx + Math.cos(s.angle) * s.dist * w * 0.48 * persp2;
+          const y2 = cy + Math.sin(s.angle) * s.dist * h * 0.56 * persp2;
+
+          const alpha = Math.min(0.85, (1 - s.z) * 0.9);
+          ctx.strokeStyle = s.accent
+            ? `rgba(232, 69, 44, ${alpha.toFixed(2)})`
+            : `rgba(245, 243, 236, ${(alpha * 0.55).toFixed(2)})`;
+          ctx.lineWidth = s.accent ? 1.5 : 1;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+
+        // Dimensional portal gates rushing forward
+        portals.sort((a, b) => b.z - a.z);
+        for (let i = 0; i < portals.length; i++) {
+          const p = portals[i];
+          if (!reducedMotion) {
+            p.z -= 0.0085 * speedBoost;
+            p.rot += 0.004 * (i % 2 === 0 ? 1 : -1);
+            if (p.z <= 0.05) {
+              p.z = 1.0;
+              waves.push({ r: 16, alpha: 0.72 });
+            }
+          }
+          const radius = (1 / (p.z + 0.14)) * 34;
+          const alpha = Math.max(0.05, Math.min(0.85, (1 - p.z) * 0.95 * (p.z < 0.18 ? p.z / 0.18 : 1)));
+          const isNear = p.z < 0.34;
+          drawPolygon(cx, cy, radius, activeSides, p.rot);
+          ctx.strokeStyle = isNear
+            ? `rgba(232, 69, 44, ${(alpha * 0.95).toFixed(2)})`
+            : `rgba(245, 243, 236, ${(alpha * 0.32).toFixed(2)})`;
+          ctx.lineWidth = isNear ? 1.8 : 1;
+          ctx.stroke();
+        }
+
+        // Portal-pierce shockwaves
+        for (let i = waves.length - 1; i >= 0; i--) {
+          const wv = waves[i];
+          wv.r += 3.6;
+          wv.alpha *= 0.93;
+          if (wv.alpha < 0.02) {
+            waves.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(232, 69, 44, ${wv.alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, wv.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Luminous Message Comet hovering & pulsing at the focal trajectory
+        const bobX = reducedMotion ? 0 : Math.sin(frame * 0.055) * 6;
+        const bobY = reducedMotion ? 0 : Math.cos(frame * 0.075) * 4;
+        const mx = cx + bobX;
+        const my = cy + bobY;
+
+        // Trailing light ribbon behind the message packet
+        const tailGrad = ctx.createLinearGradient(mx, my, mx, my + 74);
+        tailGrad.addColorStop(0, 'rgba(232, 69, 44, 0.85)');
+        tailGrad.addColorStop(0.5, 'rgba(245, 243, 236, 0.25)');
+        tailGrad.addColorStop(1, 'rgba(232, 69, 44, 0)');
+        ctx.strokeStyle = tailGrad;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(mx, my);
+        ctx.lineTo(mx - bobX * 1.4, my + 74);
+        ctx.stroke();
+
+        // Outer halo + crisp diamond packet core
+        ctx.save();
+        ctx.shadowColor = '#e8452c';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = '#f5f3ec';
+        ctx.beginPath();
+        ctx.moveTo(mx, my - 9);
+        ctx.lineTo(mx + 7, my);
+        ctx.lineTo(mx, my + 9);
+        ctx.lineTo(mx - 7, my);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        if (!reducedMotion) {
+          transitRaf = requestAnimationFrame(tick);
+        }
+      }
+
+      tick();
+    }
+
     function showSuccess(senderName, senderEmail) {
+      stopTransit();
       if (successPanel) {
         if (successDesc) {
           const first = (senderName || '').trim().split(/\s+/)[0];
@@ -656,6 +881,7 @@
 
     if (sendAnotherBtn && successPanel) {
       sendAnotherBtn.addEventListener('click', () => {
+        stopTransit();
         successPanel.hidden = true;
         form.hidden = false;
         form.reset();
@@ -684,15 +910,28 @@
       const focusAreas = String(fd.get('focus_areas') || '');
       const message = String(fd.get('message') || '');
 
+      const startedAt = performance.now();
+      startTransit();
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 24000);
+
       try {
-        // Use FormData without custom Content-Type so browsers treat it as a CORS simple request (no OPTIONS preflight timeout)
         const res = await fetch(form.action, {
           method: 'POST',
           body: fd,
           headers: { Accept: 'application/json' },
+          signal: controller.signal,
         });
+        clearTimeout(timeoutId);
         const data = await res.json().catch(() => ({}));
         const msg = String(data.message || '');
+
+        // Let the realm transit glide for at least 1.5s so the animation feels smooth and intentional
+        const elapsed = performance.now() - startedAt;
+        if (!reducedMotion && elapsed < 1500) {
+          await new Promise((r) => setTimeout(r, 1500 - elapsed));
+        }
 
         if (res.ok && (data.success === 'true' || data.success === true || data.ok === true)) {
           form.reset();
@@ -700,7 +939,9 @@
           return;
         }
 
-        // FormSubmit first-time activation notice
+        stopTransit();
+        form.hidden = false;
+
         if (/activat/i.test(msg)) {
           feedback.className = 'form-feedback is-info';
           feedback.innerHTML = '<strong>One-time setup needed:</strong> FormSubmit just emailed an activation link to <strong>info@anchormind.com</strong>. Click <em>Activate Form</em> in that email and all future submissions will deliver automatically.';
@@ -709,13 +950,16 @@
 
         throw new Error(msg || 'Delivery failed');
       } catch {
+        clearTimeout(timeoutId);
+        stopTransit();
+        form.hidden = false;
         const subj = encodeURIComponent(focusAreas && focusAreas !== 'General Inquiry' ? `Anchormind: ${focusAreas}` : 'Anchormind Project Inquiry');
         const body = encodeURIComponent(
           `Name: ${senderName}\nEmail: ${senderEmail}\nTopic: ${focusAreas}\n\n${message}`
         );
         const mailto = `mailto:info@anchormind.com?subject=${subj}&body=${body}`;
         feedback.className = 'form-feedback is-error';
-        feedback.innerHTML = `Form delivery could not complete right now. <a href="${mailto}" style="text-decoration:underline;font-weight:600;">Click here to send this pre-filled inquiry via your email app</a> or write directly to <a href="mailto:info@anchormind.com" style="text-decoration:underline;">info@anchormind.com</a>.`;
+        feedback.innerHTML = `Form delivery took too long or could not complete. <a href="${mailto}" style="text-decoration:underline;font-weight:600;">Click here to send this pre-filled inquiry via your email app</a> or write directly to <a href="mailto:info@anchormind.com" style="text-decoration:underline;">info@anchormind.com</a>.`;
       } finally {
         if (label) label.textContent = prev;
         submitBtn.classList.remove('is-loading');
