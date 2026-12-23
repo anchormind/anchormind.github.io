@@ -1,144 +1,439 @@
 ---
-layout: page
-title: Anchormind
+layout: default
+title: Software Engineering, Custom Web Design & AI Integration
+description: "Anchormind is a software engineering, custom web design, and AI integration company in Salt Lake City. Senior engineers building custom websites, software products, private AI assistants, and workflow automation."
+keywords: "Anchormind, software company Salt Lake City, custom web design Utah, web development, AI integration, private AI assistant, workflow automation, AI SEO, eCommerce"
 permalink: /
+body_class: page-home
 ---
 
-<!-- Slider Start -->
-<section id="slider">
+<!-- 01. WARM ALABASTER HERO + FRAMED INTERACTIVE 3D STAGE -->
+<section class="hero">
   <div class="container">
-    <div class="row">
-      <div class="col-md-10">
-        <div class="block">
-          <h1>Providing the wings of Innovation to your Imagination.</h1>
-          <p class="animated fadeInUp">
-              Giving you an edge in today's extraordinarily competitive business environment.
-              No company, no matter its size or what industry it is in is safe from disruption.
-              We are committed to your project and want to help you bring your ideas to life.
-          </p>
+    <div class="hero-kicker mono reveal-up" style="--d:0s">
+      <i class="accent-dot" aria-hidden="true"></i>
+      <span>SALT LAKE CITY, UTAH · SOFTWARE, WEB &amp; AI ENGINEERING</span>
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="line-mask"><span class="line-inner" style="--d:0s">Software &amp; AI built</span></span>
+      <span class="line-mask"><span class="line-inner" style="--d:0.06s">for what comes <em class="serif-italic">next.</em></span></span>
+    </h1>
+
+    <div class="hero-meta-row">
+      <p class="hero-lead">
+        We design, engineer, and maintain custom websites, software platforms, and AI integrations for ambitious teams across Utah and beyond. One senior in-house team—from strategy and design through launch and ongoing care.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-dark btn-lg">
+          <span>Start your project</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
+        <a href="{{ site.baseurl }}/work/" class="btn btn-outline btn-lg">
+          <span>See our work</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FRAMED INTERACTIVE 3D KINETIC STAGE -->
+    <div class="hero-stage">
+      <canvas id="waveFieldCanvas" class="hero-stage-canvas" aria-hidden="true"></canvas>
+
+      <div class="stage-overlay-top mono">
+        <span><i class="accent-dot"></i> ANCHORMIND // INTERACTIVE FIELD</span>
+        <span class="stage-coords" id="cursorCoords">MOVE OR CLICK TO INTERACT</span>
+      </div>
+
+      <div class="stage-overlay-bottom">
+        <div class="stage-pillars mono">
+          <span>CUSTOM SOFTWARE</span>
+          <span>WEB DESIGN &amp; ECOMMERCE</span>
+          <span>PRIVATE AI &amp; AGENTS</span>
+          <span>WORKFLOW AUTOMATION</span>
         </div>
+        <a href="#services" class="stage-scroll mono">EXPLORE &#8595;</a>
       </div>
     </div>
   </div>
 </section>
-<!-- Wrapper Start -->
-<section id="intro">
+
+<!-- 02. FULL-SPECTRUM SERVICES (WARM ALABASTER) -->
+<section class="section-pad" id="services">
   <div class="container">
-    <div class="row">
-      <div class="col-md-7 col-sm-12">
-        <div class="block">
-          <div class="section-title">
-            <h2>About Us</h2>
-            <p>We are a bunch of creative, passionate and experienced software engineers.
-            We are conveniently headquartered in the Silicon slopes (Salt Lake City) with telecommuters around the country.
-            We build complex algorithms, workflows and help deliver great user experiences every day.
-            We are committed to your project and want to help you bring your ideas to life.
-            </p>
+    <div class="section-head-split reveal">
+      <div>
+        <div class="section-tag mono">WHAT WE DO</div>
+        <h2 class="section-title">Everything your digital<br>stack needs, <em class="serif-italic">in-house.</em></h2>
+      </div>
+      <p class="section-intro">
+        Design, engineering, brand, search visibility, and AI come from the same senior team. Nothing is outsourced, nothing is built from bloated templates, and the engineers who build your system stay with you after launch.
+      </p>
+    </div>
+
+    <div class="services-grid reveal">
+      <article class="service-cell">
+        <div class="service-top mono">
+          <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> DESIGN &amp; REDESIGN</span>
+        </div>
+        <h3>Website Design &amp; Redesign</h3>
+        <p>Custom websites architected around how your customers decide—fast, distinctive, and responsive. Redesigning an existing site? We migrate cleanly while protecting the search equity you've earned.</p>
+        <ul class="service-list mono">
+          <li>Custom UI/UX Design</li>
+          <li>SEO-Safe Redesigns</li>
+          <li>Conversion Architecture</li>
+        </ul>
+      </article>
+
+      <article class="service-cell">
+        <div class="service-top mono">
+          <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> ENGINEERING</span>
+        </div>
+        <h3>Custom Software &amp; Web Dev</h3>
+        <p>From headless marketing sites and custom eCommerce stores to full-stack web applications and internal portals—engineered in modern TypeScript, Python, Rust, Shopify, or headless stacks.</p>
+        <ul class="service-list mono">
+          <li>Full-Stack Web Apps</li>
+          <li>Headless &amp; eCommerce</li>
+          <li>API &amp; ERP Integrations</li>
+        </ul>
+      </article>
+
+      <article class="service-cell">
+        <div class="service-top mono">
+          <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> IDENTITY &amp; GROWTH</span>
+        </div>
+        <h3>Brand, Copy &amp; AI Search</h3>
+        <p>Sharp positioning, scalable design systems, technical SEO, and AI Search Optimization (GEO) so your business shows up clearly across both Google and modern AI answer engines.</p>
+        <ul class="service-list mono">
+          <li>Brand &amp; Design Systems</li>
+          <li>Technical SEO &amp; AI SEO</li>
+          <li>Messaging &amp; Copywriting</li>
+        </ul>
+      </article>
+
+      <article class="service-cell">
+        <div class="service-top mono">
+          <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> PARTNERSHIP</span>
+        </div>
+        <h3>Hosting, Security &amp; Care</h3>
+        <p>Launch is day one, not the finish line. Ongoing updates, performance monitoring, backups, and security hardening handled directly by the engineers who know your codebase.</p>
+        <ul class="service-list mono">
+          <li>Direct Engineer Support</li>
+          <li>Performance &amp; Uptime Care</li>
+          <li>Continuous Iteration</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03. AI INTEGRATION & BLEEDING-EDGE LAB (OBSIDIAN CONTRAST BAND) -->
+<section class="band-obsidian section-pad" id="ai-integration">
+  <div class="container">
+    <div class="band-index mono">
+      <span>AI INTEGRATION</span>
+      <span>BUILT FOR THE INTELLIGENCE ERA</span>
+    </div>
+
+    <div class="ai-split">
+      <div class="ai-copy-col">
+        <h2 class="section-title reveal">
+          Practical AI connected<br>
+          to the tools <em class="serif-italic">you already use.</em>
+        </h2>
+        <p class="ai-lead reveal">
+          Hype is cheap; reliable software is hard. We help companies cut through the noise—identifying where AI delivers real leverage, then engineering private assistants, autonomous workflows, and AI-powered web experiences that run safely in production.
+        </p>
+
+        <div class="cap-accordion reveal" id="capList">
+          <button type="button" class="cap-item is-active" data-morph="0" aria-expanded="true">
+            <div class="cap-item-head">
+              <span class="mono cap-idx">01</span>
+              <span class="cap-title">Private AI Assistants &amp; Agents</span>
+              <span class="cap-plus" aria-hidden="true"></span>
+            </div>
+            <div class="cap-item-body">
+              <p>A private AI assistant custom-built for your business—connected securely to your documents, CRM, ERP, and internal tools via MCP and permission-aware retrieval.</p>
+              <div class="cap-specs mono">
+                <span>YOUR DATA &amp; TOOLS</span>
+                <span>ZERO TRAINING LEAK</span>
+                <span>RBAC PERMISSIONS</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="cap-item" data-morph="1" aria-expanded="false">
+            <div class="cap-item-head">
+              <span class="mono cap-idx">02</span>
+              <span class="cap-title">Workflow Automation &amp; Integration</span>
+              <span class="cap-plus" aria-hidden="true"></span>
+            </div>
+            <div class="cap-item-body">
+              <p>Connect frontier models directly into intake forms, quoting, document triage, billing, and customer operations with durable retries and human approval checkpoints.</p>
+              <div class="cap-specs mono">
+                <span>CRM &amp; ERP SYNC</span>
+                <span>DURABLE PIPELINES</span>
+                <span>HUMAN CHECKPOINTS</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="cap-item" data-morph="2" aria-expanded="false">
+            <div class="cap-item-head">
+              <span class="mono cap-idx">03</span>
+              <span class="cap-title">AI-Integrated Websites &amp; Products</span>
+              <span class="cap-plus" aria-hidden="true"></span>
+            </div>
+            <div class="cap-item-body">
+              <p>Build intelligent customer-facing features straight into your site or SaaS product—semantic product discovery, interactive calculators, smart onboarding, and live streaming UX.</p>
+              <div class="cap-specs mono">
+                <span>SEMANTIC SEARCH</span>
+                <span>STREAMING UX</span>
+                <span>CUSTOM AI FEATURES</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="cap-item" data-morph="3" aria-expanded="false">
+            <div class="cap-item-head">
+              <span class="mono cap-idx">04</span>
+              <span class="cap-title">AI Consulting, Security &amp; Evals</span>
+              <span class="cap-plus" aria-hidden="true"></span>
+            </div>
+            <div class="cap-item-body">
+              <p>Find where AI pays off first before investing heavily. We establish model-agnostic gateways, automated evaluation suites, audit trails, and strict security boundaries.</p>
+              <div class="cap-specs mono">
+                <span>ROI ROADMAPPING</span>
+                <span>MODEL-AGNOSTIC</span>
+                <span>EVALS &amp; GUARDRAILS</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="cap-stage-wrap reveal">
+        <div class="cap-stage">
+          <div class="stage-hud-top mono">
+            <span id="morphIndex">SYSTEM // 01</span>
+            <span id="morphName">PRIVATE AGENT TOPOLOGY</span>
+          </div>
+          <canvas id="morphCanvas" class="morph-canvas" aria-hidden="true"></canvas>
+          <div class="stage-hud-bottom mono">
+            <span>3D INTERACTIVE MODEL</span>
+            <span>DRAG TO ORBIT · CLICK ITEMS</span>
           </div>
         </div>
-      </div><!-- .col-md-7 close -->
-      <div class="col-md-5 col-sm-12">
-        <div class="block">
-          <img src="img/wrapper-img.png" alt="Img">
-        </div>
-      </div><!-- .col-md-5 close -->
+      </div>
     </div>
   </div>
 </section>
 
-<section id="feature">
-<div class="container">
-  <div class="row">
-    <div class="col-md-6 col-md-offset-6">
-      <h2>WE BELIEVE IN GREAT IDEAS</h2>
-      <p>Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-      <p>Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-      <p>Maecenas faucibus mollis interdum. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-      <a href="#" class="btn btn-view-works">View Works</a>
+<!-- 04. SELECTED WORK (WARM ALABASTER) -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head-split reveal">
+      <div>
+        <div class="section-tag mono">SELECTED WORK</div>
+        <h2 class="section-title">Work built to <em class="serif-italic">perform.</em></h2>
+      </div>
+      <div class="head-right-cta">
+        <p class="section-intro">Custom web platforms, software applications, and production AI architectures designed and shipped by our team.</p>
+        <a href="{{ site.baseurl }}/work/" class="inline-link mono">BROWSE ALL SYSTEMS &#8594;</a>
+      </div>
+    </div>
+
+    <div class="work-rows reveal">
+      <a href="{{ site.baseurl }}/work/#research-swarm" class="work-row">
+        <span class="mono work-num">01</span>
+        <span class="work-name">Private Research &amp; Knowledge Engine</span>
+        <span class="work-summary">Permission-aware AI assistant synthesizing internal documents and live feeds with source citations.</span>
+        <span class="mono work-cat">PRIVATE AI / RAG</span>
+        <span class="work-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a href="{{ site.baseurl }}/work/#commerce-platform" class="work-row">
+        <span class="mono work-num">02</span>
+        <span class="work-name">Headless eCommerce &amp; Configurator</span>
+        <span class="work-summary">High-speed custom storefront with interactive product fitment search and live ERP inventory sync.</span>
+        <span class="mono work-cat">WEB / ECOMMERCE</span>
+        <span class="work-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a href="{{ site.baseurl }}/work/#workflow-orchestrator" class="work-row">
+        <span class="mono work-num">03</span>
+        <span class="work-name">Operations Workflow Orchestrator</span>
+        <span class="work-summary">Automated document intake, validation, and billing reconciliation connecting AI directly to ERP APIs.</span>
+        <span class="mono work-cat">AUTOMATION</span>
+        <span class="work-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
+      <a href="{{ site.baseurl }}/work/#llm-gateway" class="work-row">
+        <span class="mono work-num">04</span>
+        <span class="work-name">Multi-Model Inference Gateway</span>
+        <span class="work-summary">Vendor-agnostic routing layer with semantic caching and automatic failover across Claude, OpenAI, and Gemini.</span>
+        <span class="mono work-cat">AI INFRASTRUCTURE</span>
+        <span class="work-arrow" aria-hidden="true">&#8599;</span>
+      </a>
     </div>
   </div>
-</div>
 </section>
 
-<!-- Service Start -->
-<section id="service">
+<!-- 05. HOW WE WORK (WARM SAND TONAL BAND) -->
+<section class="band-sand section-pad" id="process">
   <div class="container">
-    <div class="row">
-      <div class="section-title">
-        <h2>Our Services</h2>
-        <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics</p>
+    <div class="section-head-split reveal">
+      <div>
+        <div class="section-tag mono">HOW WE WORK</div>
+        <h2 class="section-title">Clear stages. <em class="serif-italic">Zero surprises.</em></h2>
+      </div>
+      <p class="section-intro">
+        Every engagement is led directly by senior engineers and designers. You review and approve working progress at every milestone—with transparent scope and full ownership of your code.
+      </p>
+    </div>
+
+    <div class="process-grid reveal">
+      <div class="process-col">
+        <div class="mono process-step-num">01</div>
+        <h3>Discovery &amp; Strategy</h3>
+        <p>We map your goals, users, existing software stack, and where custom engineering or AI creates the highest measurable return.</p>
+      </div>
+      <div class="process-col">
+        <div class="mono process-step-num">02</div>
+        <h3>Design &amp; Architecture</h3>
+        <p>Visual design, UX flows, and technical architecture are crafted together—so great design never fights engineering reality.</p>
+      </div>
+      <div class="process-col">
+        <div class="mono process-step-num">03</div>
+        <h3>Build &amp; AI Integration</h3>
+        <p>Clean, modern code shipped in visible weekly increments, backed by automated testing, evaluations, and real-data verification.</p>
+      </div>
+      <div class="process-col">
+        <div class="mono process-step-num">04</div>
+        <h3>Launch &amp; Ongoing Care</h3>
+        <p>Zero-downtime deployment, search-equity protection, and direct post-launch support from the exact team that built your system.</p>
       </div>
     </div>
-    <div class="row ">
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="icon ion-coffee"></i>
-          <h4>Branding</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
-        </div>
+  </div>
+</section>
+
+<!-- 06. FREQUENTLY ASKED QUESTIONS (WARM ALABASTER) -->
+<section class="section-pad" id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-left reveal">
+        <div class="section-tag mono">QUESTIONS</div>
+        <h2 class="section-title">Straight answers,<br><em class="serif-italic">up front.</em></h2>
+        <p class="section-intro">Have a specific technical question or timeline in mind? Reach out directly and we'll give you an honest assessment.</p>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-dark" style="margin-top: 24px;">
+          <span>Ask us directly</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
       </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-compass"></i>
-          <h4>Web Design</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
+
+      <div class="faq-list reveal">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>What services does Anchormind offer?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>We handle custom website design and redesign, full-stack software and eCommerce development, brand systems, technical SEO and AI search optimization, plus full AI integration—including private AI assistants, autonomous agents, workflow automation, and AI security.</p>
+          </div>
         </div>
-      </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-image"></i>
-          <h4>App Design</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Do you use prebuilt website templates?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Never. Every website and software product is designed and engineered around your specific business, audience, and workflow—whether that means a fast headless storefront, a custom web application, or an easy-to-edit CMS setup for your marketing team.</p>
+          </div>
         </div>
-      </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-bug"></i>
-          <h4>Start Up</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does AI integration work with our existing tools and data?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>We connect AI directly to the systems you already run—your CRM, ERP, knowledge base, email, or custom databases—using strict role-based permissions and zero-data-retention model endpoints so your proprietary business data stays private and never trains public models.</p>
+          </div>
         </div>
-      </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-headphone"></i>
-          <h4>Logo Design</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Who actually builds our project?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Our senior in-house team based in Salt Lake City. You work directly with the engineers and designers writing your code—no offshore handoffs, no account-manager telephone game, and full code ownership from day one.</p>
+          </div>
         </div>
-      </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-leaf"></i>
-          <h4>Development</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-planet"></i>
-          <h4>Brand Identity</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-md-3">
-        <div class="service-item">
-          <i class="ion-earth"></i>
-          <h4>Brand Identity</h4>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut </p>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What happens after we launch?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>We offer flexible post-launch care and embedded engineering plans covering updates, monitoring, backups, AI model upgrades, and new feature work—or we can hand everything cleanly to your internal engineering team with complete documentation.</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
-<!-- Call to action Start -->
-<section id="call-to-action">
+
+<!-- 07. WRITING (TONAL SAND IF POSTS EXIST) -->
+{% if site.posts.size > 0 %}
+<section class="band-sand section-pad-sm">
   <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="block">
-          <h2>We design delightful digital experiences.</h2>
-          <p>Read more about what we do and our philosophy of design. Judge for yourself The work and results we’ve achieved for other clients, and meet our highly experienced Team who just love to design.</p>
-          <a class="btn btn-default btn-call-to-action" href="#" >Tell Us Your Story</a>
+    <div class="section-head-split reveal" style="margin-bottom: 40px;">
+      <div>
+        <div class="section-tag mono">WRITING</div>
+        <h2 class="section-title" style="margin-bottom: 0;">Engineering notes.</h2>
+      </div>
+      <a href="{{ site.baseurl }}/blog/" class="inline-link mono">ALL WRITING &#8594;</a>
+    </div>
+
+    <div class="writing-list reveal">
+      {% for post in site.posts limit:3 %}
+      {% assign p_words = post.content | number_of_words %}
+      {% assign p_time = p_words | divided_by: 200 %}{% if p_time < 1 %}{% assign p_time = 1 %}{% endif %}
+      <a href="{{ post.url | prepend: site.baseurl }}" class="writing-row">
+        <span class="mono writing-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+        <div class="writing-main">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 26 }}</p>
         </div>
+        <span class="mono writing-read">{{ p_time }} MIN &#8599;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- 08. CLOSING CTA BAND (DEEP OBSIDIAN) -->
+<section class="band-obsidian cta-band">
+  <div class="container">
+    <div class="cta-layout reveal">
+      <div class="mono cta-kicker"><i class="accent-dot"></i> START A CONVERSATION</div>
+      <h2 class="cta-headline">
+        Let's build something <em class="serif-italic">extraordinary.</em>
+      </h2>
+      <p class="cta-sub">
+        Whether you need a custom website, a flagship software platform, or private AI wired into your operations—talk directly with our team in Salt Lake City.
+      </p>
+      <div class="cta-actions">
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-light btn-lg">
+          <span>Start your project</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
+        <a href="mailto:info@anchormind.com" class="btn btn-outline-light btn-lg mono">
+          info@anchormind.com
+        </a>
       </div>
     </div>
   </div>
