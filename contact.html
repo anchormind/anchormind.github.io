@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Contact
-description: "Start a conversation with Anchormind in Salt Lake City. Custom websites, software engineering, and practical AI integration."
-keywords: "contact Anchormind, web design Salt Lake City, AI integration Utah, software engineering"
+description: "Start a conversation with Anchormind in Salt Lake City. AI agents, modular skills, workflows, custom websites, and software engineering."
+keywords: "contact Anchormind, AI agents Salt Lake City, custom web design Utah, software engineering"
 permalink: /contact/
 body_class: page-contact
 ---
@@ -14,7 +14,7 @@ body_class: page-contact
       Start a <em class="serif-italic">conversation.</em>
     </h1>
     <p class="sub-lead">
-      Tell us what you're building, redesigning, or automating. You'll hear back directly from a senior engineer in Salt Lake City within one business day.
+      No long intake forms or sales scripts. Drop us a quick note and you'll hear directly from a senior engineer in Salt Lake City within one business day.
     </p>
   </div>
 </section>
@@ -24,48 +24,44 @@ body_class: page-contact
     <div class="contact-layout">
       <div class="contact-form-col reveal">
         <form id="contactForm" name="contact" method="POST" action="{{ site.form_endpoint }}">
-          <input type="hidden" name="_subject" value="New Project Inquiry — Anchormind">
+          <input type="hidden" name="_subject" value="New Message — Anchormind">
           <input type="hidden" name="_template" value="table">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
           <div class="form-field">
-            <label class="field-label mono">01 / HOW CAN WE HELP? (SELECT ANY)</label>
+            <label class="field-label">What can we help with? <span class="field-opt">(optional)</span></label>
             <div class="scope-row" id="scopeChips">
-              <button type="button" class="scope-btn is-selected" data-value="AI Integration & Private Assistant">AI Integration &amp; Agents</button>
-              <button type="button" class="scope-btn" data-value="Website Design & Redesign">Website Design &amp; Redesign</button>
-              <button type="button" class="scope-btn" data-value="Custom Software & Web App">Custom Software &amp; Web App</button>
-              <button type="button" class="scope-btn" data-value="eCommerce & Headless">eCommerce &amp; Headless</button>
-              <button type="button" class="scope-btn" data-value="Workflow Automation">Workflow Automation</button>
-              <button type="button" class="scope-btn" data-value="Brand, SEO & AI Search">Brand, SEO &amp; AI Search</button>
+              <button type="button" class="scope-btn" data-value="AI Agents & Skills">AI Agents &amp; Skills</button>
+              <button type="button" class="scope-btn" data-value="Workflow Automation">Workflows</button>
+              <button type="button" class="scope-btn" data-value="Website Design & Build">Website</button>
+              <button type="button" class="scope-btn" data-value="Custom Software">Custom Software</button>
+              <button type="button" class="scope-btn" data-value="Just Exploring">Just exploring</button>
             </div>
-            <input type="hidden" name="focus_areas" id="focusAreasInput" value="AI Integration & Private Assistant">
+            <input type="hidden" name="focus_areas" id="focusAreasInput" value="General Inquiry">
           </div>
 
           <div class="form-grid-2">
             <div class="form-field">
-              <label for="nameInput" class="field-label mono">02 / YOUR NAME</label>
-              <input id="nameInput" type="text" name="name" class="line-input" placeholder="Alex Morgan" required>
+              <label for="nameInput" class="field-label">Name</label>
+              <input id="nameInput" type="text" name="name" class="line-input" placeholder="Your name" required>
             </div>
             <div class="form-field">
-              <label for="emailInput" class="field-label mono">03 / WORK EMAIL</label>
-              <input id="emailInput" type="email" name="email" class="line-input" placeholder="alex@company.com" required>
+              <label for="emailInput" class="field-label">Email</label>
+              <input id="emailInput" type="email" name="email" class="line-input" placeholder="you@company.com" required>
             </div>
           </div>
 
           <div class="form-field">
-            <label for="subjectInput" class="field-label mono">04 / COMPANY OR WEBSITE</label>
-            <input id="subjectInput" type="text" name="subject" class="line-input" placeholder="Optional">
-          </div>
-
-          <div class="form-field">
-            <label for="messageInput" class="field-label mono">05 / PROJECT CONTEXT &amp; GOALS</label>
-            <textarea id="messageInput" name="message" class="line-input line-textarea" rows="5" placeholder="Tell us about your project, goals, timeline, or current tools..." required></textarea>
+            <label for="messageInput" class="field-label">Tell us a little about what you're working on</label>
+            <textarea id="messageInput" name="message" class="line-input line-textarea" rows="4" placeholder="A sentence or two is plenty—we'll follow up to chat." required></textarea>
           </div>
 
           <div class="form-actions">
             <button type="submit" class="btn btn-dark btn-lg" id="contactSubmitBtn">
-              <span class="btn-label">Send inquiry</span>
+              <span class="btn-label">Send message</span>
               <span class="arrow" aria-hidden="true">&#8594;</span>
             </button>
+            <span class="form-reassure">We reply within one business day.</span>
           </div>
 
           <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
@@ -74,7 +70,7 @@ body_class: page-contact
 
       <aside class="contact-info-col reveal">
         <div class="info-block">
-          <div class="mono info-label">EMAIL DIRECTLY</div>
+          <div class="mono info-label">PREFER EMAIL?</div>
           <div class="info-email-row">
             <a href="mailto:info@anchormind.com" class="info-value-link">info@anchormind.com</a>
             <button type="button" class="copy-tag mono" data-copy="info@anchormind.com">COPY</button>
@@ -82,23 +78,9 @@ body_class: page-contact
         </div>
 
         <div class="info-block">
-          <div class="mono info-label">LOCATION</div>
+          <div class="mono info-label">BASED IN</div>
           <div class="info-value">Salt Lake City, Utah</div>
-          <div class="mono info-sub">Serving Utah &amp; teams worldwide</div>
-        </div>
-
-        <div class="info-block">
-          <div class="mono info-label">OPEN SOURCE &amp; CODE</div>
-          <div class="info-links">
-            <a href="https://github.com/anchormind" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-          </div>
-        </div>
-
-        <div class="info-block">
-          <div class="mono info-label">HOW WE PARTNER</div>
-          <p class="info-note">
-            One senior in-house team—nothing outsourced. We work on custom websites, full-stack software products, and practical AI integrations with clear scope and full ownership of your code.
-          </p>
+          <div class="info-sub">Working with teams across Utah and worldwide</div>
         </div>
       </aside>
     </div>

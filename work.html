@@ -17,11 +17,11 @@ body_class: page-work
       Representative platforms, custom storefronts, and production AI architectures designed and shipped by our team. Select any system to inspect its full technical specification.
     </p>
 
-    <div class="filter-tabs mono" role="tablist" aria-label="Filter projects by category">
-      <button type="button" class="filter-tab is-active" data-filter="all">ALL [06]</button>
-      <button type="button" class="filter-tab" data-filter="ai">PRIVATE AI &amp; AGENTS [02]</button>
-      <button type="button" class="filter-tab" data-filter="web">WEB &amp; ECOMMERCE [02]</button>
-      <button type="button" class="filter-tab" data-filter="automation">AUTOMATION &amp; INFRA [02]</button>
+    <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+      <button type="button" class="filter-tab is-active" data-filter="all">All</button>
+      <button type="button" class="filter-tab" data-filter="ai">Agents &amp; Skills</button>
+      <button type="button" class="filter-tab" data-filter="web">Web &amp; eCommerce</button>
+      <button type="button" class="filter-tab" data-filter="automation">Workflows &amp; Infra</button>
     </div>
   </div>
 </section>
@@ -30,19 +30,35 @@ body_class: page-work
   <div class="container">
     <div class="case-index" id="caseGrid">
 
+      <article class="case-entry reveal" id="agent-skills-platform" data-category="ai"
+        data-title="Enterprise Agent Skills & MCP Platform"
+        data-tag="AGENTS / SKILLS"
+        data-challenge="Engineering and operations teams were rewriting fragmented prompts across tools, causing inconsistent outputs, duplicated logic, and unvalidated tool calls across internal APIs."
+        data-architecture="Architected a version-controlled repository of modular domain skills (structured instruction specs, typed MCP tool servers, deterministic validators, and automated regression evals) consumable across Claude, OpenAI, Gemini, and custom internal agents."
+        data-outcomes="Single versioned skill catalog shared across engineering and ops agents|Strict JSON schema & RBAC validation on every MCP tool invocation|Automated CI eval suite verifying skill accuracy before every release"
+        data-stack="Agent Skills,MCP Servers,TypeScript,Python,Eval Harness,OpenTelemetry">
+        <div class="case-col-main">
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> AGENTS / SKILLS</div>
+          <h2>Enterprise Agent Skills &amp; MCP Platform</h2>
+          <p>Modular library of reusable domain skills, typed MCP tool servers, and CI-backed evaluation harnesses powering reliable internal agents.</p>
+          <div class="case-stack mono"><span>Agent Skills</span><span>MCP</span><span>TypeScript</span><span>Evals</span></div>
+        </div>
+        <div class="case-col-action">
+          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
+        </div>
+      </article>
+
       <article class="case-entry reveal" id="research-swarm" data-category="ai"
-        data-num="01"
-        data-title="Private Research & Knowledge Engine"
-        data-tag="PRIVATE AI / RAG"
+        data-title="Autonomous Research & Knowledge Agents"
+        data-tag="MULTI-AGENT / RAG"
         data-challenge="Teams spent hours manually reconciling internal documents, live market feeds, and legacy databases—with inconsistent citation accuracy and strict confidentiality requirements."
-        data-architecture="Engineered a private multi-agent research assistant combining hybrid lexical + vector retrieval, document-level RBAC access controls enforced prior to scoring, and strict claim-to-source provenance verification."
+        data-architecture="Engineered a private multi-agent research system combining hybrid lexical + vector retrieval, document-level RBAC access controls enforced prior to scoring, and strict claim-to-source provenance verification."
         data-outcomes="Zero-data-retention private deployment grounded in company data|Document-level access permissions enforced before retrieval|Verifiable inline citations linked directly to source passages"
         data-stack="Claude,MCP,Python,pgvector,Hybrid BM25,OpenTelemetry">
-        <div class="case-col-num mono">01</div>
         <div class="case-col-main">
-          <div class="mono case-meta">PRIVATE AI / RAG</div>
-          <h2>Private Research &amp; Knowledge Engine</h2>
-          <p>Permission-aware private AI assistant synthesizing internal documents, knowledge bases, and live feeds with verifiable source citations.</p>
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> MULTI-AGENT / RAG</div>
+          <h2>Autonomous Research &amp; Knowledge Agents</h2>
+          <p>Permission-aware multi-agent system synthesizing internal documents, knowledge bases, and live feeds with verifiable source citations.</p>
           <div class="case-stack mono"><span>MCP</span><span>pgvector</span><span>BM25</span><span>Python</span></div>
         </div>
         <div class="case-col-action">
@@ -51,16 +67,14 @@ body_class: page-work
       </article>
 
       <article class="case-entry reveal" id="commerce-platform" data-category="web"
-        data-num="02"
         data-title="Headless eCommerce & Fitment Storefront"
         data-tag="WEB / ECOMMERCE"
         data-challenge="A growing specialty manufacturer outgrew a sluggish template store that couldn't handle complex compatibility filtering, live warehouse inventory, or fast mobile checkout."
         data-architecture="Designed and engineered a custom headless storefront paired with structured catalog search, real-time ERP inventory synchronization, interactive fitment navigation, and SEO-preserved URL migration."
         data-outcomes="Sub-second page transitions and mobile-first checkout flow|Live two-way catalog and inventory sync with ERP|Zero search ranking loss across thousands of product URLs"
         data-stack="TypeScript,Next.js,Headless Commerce,PostgreSQL,Technical SEO">
-        <div class="case-col-num mono">02</div>
         <div class="case-col-main">
-          <div class="mono case-meta">WEB / ECOMMERCE</div>
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> WEB / ECOMMERCE</div>
           <h2>Headless eCommerce &amp; Fitment Storefront</h2>
           <p>Custom high-speed online store featuring interactive product compatibility search, live ERP inventory sync, and seamless SEO-safe migration.</p>
           <div class="case-stack mono"><span>TypeScript</span><span>Headless</span><span>ERP Sync</span><span>SEO</span></div>
@@ -71,16 +85,14 @@ body_class: page-work
       </article>
 
       <article class="case-entry reveal" id="workflow-orchestrator" data-category="automation"
-        data-num="03"
         data-title="Operations Workflow Orchestrator"
         data-tag="WORKFLOW AUTOMATION"
         data-challenge="High-volume intake pipelines stalled on unstructured PDFs, invoice discrepancies, and disconnected CRM/ERP APIs that broke rigid rule-based scripts."
         data-architecture="Built a durable Temporal orchestration layer pairing structured-output LLMs with deterministic validation schemas, automated ERP reconciliation, and human review queues for exceptions."
         data-outcomes="End-to-end unstructured document triage with deterministic validation|Zero silent drops via durable retry and state recovery|Clean escalation workflows for edge cases requiring human approval"
         data-stack="Temporal,TypeScript,Structured Outputs,PostgreSQL,REST & Webhooks">
-        <div class="case-col-num mono">03</div>
         <div class="case-col-main">
-          <div class="mono case-meta">WORKFLOW AUTOMATION</div>
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> WORKFLOW AUTOMATION</div>
           <h2>Operations Workflow Orchestrator</h2>
           <p>Durable event-driven AI pipeline automating unstructured intake, policy verification, and cross-system reconciliation across CRM and ERP tools.</p>
           <div class="case-stack mono"><span>Temporal</span><span>TypeScript</span><span>PostgreSQL</span><span>APIs</span></div>
@@ -91,16 +103,14 @@ body_class: page-work
       </article>
 
       <article class="case-entry reveal" id="web-redesign" data-category="web"
-        data-num="04"
         data-title="AI-Integrated Brand & Web Platform"
         data-tag="WEB DESIGN / AI SEO"
         data-challenge="An established B2B company's outdated website hid its strongest capabilities, underperformed on mobile, and wasn't structured for modern search or AI answer engines."
         data-architecture="Led full brand refresh, conversion copywriting, custom responsive design, structured schema engineering for both Google and AI search engines, and an interactive AI solution finder embedded directly in the site."
         data-outcomes="Complete custom design system with effortless CMS editing|Structured entity & FAQ architecture built for AI Search (GEO)|Interactive on-site solution advisor tied directly into CRM lead routing"
         data-stack="Custom Design System,Headless CMS,AI SEO / GEO,CRM Integration">
-        <div class="case-col-num mono">04</div>
         <div class="case-col-main">
-          <div class="mono case-meta">WEB DESIGN / AI SEO</div>
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> WEB DESIGN / AI SEO</div>
           <h2>AI-Integrated Brand &amp; Web Platform</h2>
           <p>Custom website redesign, cohesive visual system, AI Search (GEO) architecture, and an embedded interactive advisor connected to CRM routing.</p>
           <div class="case-stack mono"><span>Design System</span><span>AI SEO</span><span>Headless CMS</span><span>CRM</span></div>
@@ -111,16 +121,14 @@ body_class: page-work
       </article>
 
       <article class="case-entry reveal" id="llm-gateway" data-category="automation"
-        data-num="05"
         data-title="Multi-Model Inference Gateway"
         data-tag="AI INFRASTRUCTURE"
         data-challenge="Growing inference spend and upstream provider outages exposed production software to latency spikes and single-vendor dependency."
         data-architecture="Engineered a low-overhead Rust API gateway handling complexity-based model routing, Redis semantic caching, streaming normalization, and automatic failover across Claude, OpenAI, Gemini, and self-hosted clusters."
         data-outcomes="Single unified API across frontier and self-hosted models|Semantic caching and tiered routing reducing redundant token spend|Sub-second automatic failover during upstream provider slowdowns"
         data-stack="Rust,Axum,Redis,vLLM,Anthropic,OpenAI,Gemini">
-        <div class="case-col-num mono">05</div>
         <div class="case-col-main">
-          <div class="mono case-meta">AI INFRASTRUCTURE</div>
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> AI INFRASTRUCTURE</div>
           <h2>Multi-Model Inference Gateway</h2>
           <p>High-speed Rust routing plane unifying frontier APIs and self-hosted models with semantic caching, cost controls, and automatic failover.</p>
           <div class="case-stack mono"><span>Rust</span><span>Axum</span><span>vLLM</span><span>Redis</span></div>
@@ -131,16 +139,14 @@ body_class: page-work
       </article>
 
       <article class="case-entry reveal" id="multi-agent-reasoning" data-category="ai"
-        data-num="06"
         data-title="Multi-Agent Verification & Audit Engine"
         data-tag="PRIVATE AI / SECURITY"
         data-challenge="High-stakes compliance and risk reviews required deeper cross-checking and deterministic auditability than single-pass generations could guarantee."
         data-architecture="Constructed a structured deliberation protocol pairing Proposer, Critic, and Policy Auditor agents against explicit deterministic policy rules, emitting signed, traceable audit records."
         data-outcomes="Adversarial self-critique catching edge-case policy conflicts|Deterministic schema validation paired with frontier reasoning|Complete auditable decision history built for regulated workflows"
         data-stack="Multi-Model Consensus,JSON Schema,Temporal,OpenTelemetry">
-        <div class="case-col-num mono">06</div>
         <div class="case-col-main">
-          <div class="mono case-meta">PRIVATE AI / SECURITY</div>
+          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> PRIVATE AI / SECURITY</div>
           <h2>Multi-Agent Verification &amp; Audit Engine</h2>
           <p>Structured Proposer, Critic, and Policy Auditor agents combining frontier reasoning with deterministic checks for high-stakes decisions.</p>
           <div class="case-stack mono"><span>Consensus</span><span>Policy Guard</span><span>Evals</span><span>Audit Trail</span></div>
@@ -164,19 +170,19 @@ body_class: page-work
     <div class="spec-body">
       <h2 id="modalTitle">System</h2>
       <div class="spec-block">
-        <div class="mono spec-label">01 / CHALLENGE</div>
+        <div class="mono spec-label">CHALLENGE</div>
         <p id="modalChallenge"></p>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">02 / ARCHITECTURE</div>
+        <div class="mono spec-label">ARCHITECTURE</div>
         <p id="modalArchitecture"></p>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">03 / KEY PROPERTIES</div>
+        <div class="mono spec-label">KEY PROPERTIES</div>
         <ul class="spec-list" id="modalMetrics"></ul>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">04 / STACK</div>
+        <div class="mono spec-label">STACK</div>
         <div class="case-stack mono" id="modalStack"></div>
       </div>
       <div class="spec-footer">
