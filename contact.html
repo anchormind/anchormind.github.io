@@ -1,115 +1,106 @@
 ---
-layout: page
-title: Contact us!
+layout: default
+title: Contact
+description: "Start a conversation with Anchormind in Salt Lake City. Custom websites, software engineering, and practical AI integration."
+keywords: "contact Anchormind, web design Salt Lake City, AI integration Utah, software engineering"
 permalink: /contact/
+body_class: page-contact
 ---
 
-<!-- Slider Start -->
-<section id="global-header">
+<section class="sub-hero">
   <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="block">
-          <h1>Drop Us A Note</h1>
-          <p>Don’t just take our word for it. Check out some of our latest work.</p>
-        </div>
-      </div>
-    </div>
+    <div class="section-tag mono">CONTACT</div>
+    <h1 class="sub-title">
+      Start a <em class="serif-italic">conversation.</em>
+    </h1>
+    <p class="sub-lead">
+      Tell us what you're building, redesigning, or automating. You'll hear back directly from a senior engineer in Salt Lake City within one business day.
+    </p>
   </div>
 </section>
-<!-- contact form start -->
-<section id="contact-form">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-6 col-sm-12">
-        <div class="block">
-          <form>
-            <div class="form-group">
-              <input type="text" class="form-control" placeholder="Your Name">
-            </div>
-            <div class="form-group">
-              <input type="text" class="form-control" placeholder="Email Address">
-            </div>
-            <div class="form-group">
-              <input type="text" class="form-control" placeholder="Subject">
-            </div>
-          </form>
-        </div>
-      </div>
-      <div class="col-md-6 col-sm-12">
-        <div class="block">
-          <form>
-            <div class="form-group-2">
-              <textarea class="form-control" rows="3" placeholder="Your Message"></textarea>
-            </div>
-            <button class="btn btn-default" type="submit">Send Message</button>
-          </form>
-        </div>
-      </div>
-    </div>
-    <div id="contact-box" class="row">
-      <div class="col-md-6 col-sm-12">
-        <div class="block">
-          <h2>Stop By For A visit</h2>
-          <ul class="address-block">
-            <li>
-              <i class="fa fa-map-marker"></i>Salt Lake City,Utah USA
-            </li>
-            <li>
-              <i class="fa fa-envelope-o"></i>Email: info@anchormind.com
-            </li>
-            <li>
-              <i class="fa fa-phone"></i>Phone:+1 801-000-0000
-            </li>
-          </ul>
 
-          <ul class="social-icons">
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-google"></i></a>
-            </li>
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-linkedin"></i></a>
-            </li>
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-pinterest"></i></a>
-            </li>
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-dribbble"></i></a>
-            </li>
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-behance"></i></a>
-            </li>
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-twitter"></i></a>
-            </li>
-            <li>
-              <a href="https://www.anchormind.com"><i class="fa fa-facebook"></i></a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="col-md-6 col-sm-12">
-        <div class="block">
-          <h2>We Also Count In Google Map</h2>
-            <div class="google-map">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48462.62787180626!2d-111.85413351687197!3d40.60971571167902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x875262da72eb3127%3A0x72295629e1a2240!2sCottonwood+Heights%2C+UT!5e0!3m2!1sen!2sus!4v1489016273545" width="555" height="300" frameborder="0" style="border:0" allowfullscreen></iframe>
-            </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- Call to action Start -->
-<section id="call-to-action">
+<section class="section-pad section-tight-top">
   <div class="container">
-    <div class="row">
-      <div class="col-md-12">
-        <div class="block">
-          <h2>We design delightful digital experiences.</h2>
-          <p>Read more about what we do and our philosophy of design. Judge for yourself The work and results we’ve achieved for other clients, and meet our highly experienced Team who just love to design.</p>
-          <a class="btn btn-default btn-call-to-action" href="#" >Tell Us Your Story</a>
-        </div>
+    <div class="contact-layout">
+      <div class="contact-form-col reveal">
+        <form id="contactForm" name="contact" method="POST" action="{{ site.form_endpoint }}">
+          <input type="hidden" name="_subject" value="New Project Inquiry — Anchormind">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="form-field">
+            <label class="field-label mono">01 / HOW CAN WE HELP? (SELECT ANY)</label>
+            <div class="scope-row" id="scopeChips">
+              <button type="button" class="scope-btn is-selected" data-value="AI Integration & Private Assistant">AI Integration &amp; Agents</button>
+              <button type="button" class="scope-btn" data-value="Website Design & Redesign">Website Design &amp; Redesign</button>
+              <button type="button" class="scope-btn" data-value="Custom Software & Web App">Custom Software &amp; Web App</button>
+              <button type="button" class="scope-btn" data-value="eCommerce & Headless">eCommerce &amp; Headless</button>
+              <button type="button" class="scope-btn" data-value="Workflow Automation">Workflow Automation</button>
+              <button type="button" class="scope-btn" data-value="Brand, SEO & AI Search">Brand, SEO &amp; AI Search</button>
+            </div>
+            <input type="hidden" name="focus_areas" id="focusAreasInput" value="AI Integration & Private Assistant">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="nameInput" class="field-label mono">02 / YOUR NAME</label>
+              <input id="nameInput" type="text" name="name" class="line-input" placeholder="Alex Morgan" required>
+            </div>
+            <div class="form-field">
+              <label for="emailInput" class="field-label mono">03 / WORK EMAIL</label>
+              <input id="emailInput" type="email" name="email" class="line-input" placeholder="alex@company.com" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="subjectInput" class="field-label mono">04 / COMPANY OR WEBSITE</label>
+            <input id="subjectInput" type="text" name="subject" class="line-input" placeholder="Optional">
+          </div>
+
+          <div class="form-field">
+            <label for="messageInput" class="field-label mono">05 / PROJECT CONTEXT &amp; GOALS</label>
+            <textarea id="messageInput" name="message" class="line-input line-textarea" rows="5" placeholder="Tell us about your project, goals, timeline, or current tools..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-dark btn-lg" id="contactSubmitBtn">
+              <span class="btn-label">Send inquiry</span>
+              <span class="arrow" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
       </div>
+
+      <aside class="contact-info-col reveal">
+        <div class="info-block">
+          <div class="mono info-label">EMAIL DIRECTLY</div>
+          <div class="info-email-row">
+            <a href="mailto:info@anchormind.com" class="info-value-link">info@anchormind.com</a>
+            <button type="button" class="copy-tag mono" data-copy="info@anchormind.com">COPY</button>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="mono info-label">LOCATION</div>
+          <div class="info-value">Salt Lake City, Utah</div>
+          <div class="mono info-sub">Serving Utah &amp; teams worldwide</div>
+        </div>
+
+        <div class="info-block">
+          <div class="mono info-label">OPEN SOURCE &amp; CODE</div>
+          <div class="info-links">
+            <a href="https://github.com/anchormind" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <div class="mono info-label">HOW WE PARTNER</div>
+          <p class="info-note">
+            One senior in-house team—nothing outsourced. We work on custom websites, full-stack software products, and practical AI integrations with clear scope and full ownership of your code.
+          </p>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
