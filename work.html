@@ -7,12 +7,12 @@ permalink: /work/
 body_class: page-work
 ---
 
-<section class="sub-hero">
+<section class="sub-hero desk">
   <div class="container sub-hero-inner">
     <h1>Real software we built, and why.</h1>
     <p class="lead">Four systems from our Salt Lake City workshop, with every trade-off intact.</p>
 
-    <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+    <div class="groove" role="tablist" aria-label="Filter projects by category">
       <button type="button" class="filter-tab is-active" data-filter="all">All builds (4)</button>
       <button type="button" class="filter-tab" data-filter="aws-ai">AWS and AI</button>
       <button type="button" class="filter-tab" data-filter="apps">Desktop and mobile</button>
@@ -25,8 +25,8 @@ body_class: page-work
   <div class="container">
     <div class="workshop-feed" id="caseGrid">
 
-      <!-- 01. PRIVATE AWS BEDROCK AGENT (INK PLATE + REAL SCREENSHOT) -->
-      <article class="case-entry ws-entry ws-entry--ink" id="aws-private-bedrock-agent" data-category="aws-ai"
+      <!-- 01. PRIVATE AWS BEDROCK AGENT -->
+      <article class="case-entry stock ws-entry" id="aws-private-bedrock-agent" data-category="aws-ai"
         data-title="Private AWS Document and Ops Triage Agent"
         data-tag="Build 01, AWS Bedrock and Step Functions"
         data-challenge="Finance and operations teams want AI triaging invoices, POs, and vendor emails, until Legal asks where the PDFs go and what happens if a prompt approves a fraudulent payment."
@@ -35,8 +35,8 @@ body_class: page-work
         data-stack="Amazon Bedrock,VPC PrivateLink,Step Functions,AWS Lambda,S3 KMS,DynamoDB,Terraform">
 
         <div class="ws-entry-head">
-          <h2>01 Private AWS Document Triage Agent</h2>
-          <span class="ws-meta-line num">$0.002/doc, VPC PrivateLink, Terraform</span>
+          <h2>Private AWS Document Triage Agent</h2>
+          <span class="ws-meta-line fig">$0.002/doc, VPC PrivateLink, Terraform</span>
         </div>
 
         <div class="ws-split">
@@ -58,8 +58,8 @@ body_class: page-work
             </ul>
 
             <div class="ws-actions">
-              <button type="button" class="btn btn--primary btn-inspect">Inspect architecture</button>
-              <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn--on-ink">Deploy in 2 to 4 weeks</a>
+              <button type="button" class="btn btn--ink btn-inspect">Inspect architecture</button>
+              <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn--card">Deploy in 2 to 4 weeks</a>
             </div>
           </div>
 
@@ -74,7 +74,7 @@ body_class: page-work
 
       <!-- 02 & 03. TWO-COLUMN BUILDER PAIR -->
       <div class="ws-pair">
-        <article class="case-entry ws-entry" id="notetaker-macos" data-category="apps"
+        <article class="case-entry stock ws-entry" id="notetaker-macos" data-category="apps"
           data-title="Notetaker for macOS (Zero-Bot Meeting Transcriber)"
           data-tag="Build 02, Native macOS and local AI"
           data-challenge="Commercial meeting tools drop an awkward AI bot into client Zoom and Teams calls and upload private call audio to third-party servers."
@@ -83,7 +83,7 @@ body_class: page-work
           data-stack="Swift,macOS 15+,Apple Silicon,Parakeet TDT v3,Claude or Gemini,macOS Keychain">
 
           <div class="ws-entry-head">
-            <h3>02 Notetaker for macOS</h3>
+            <h3>Notetaker for macOS</h3>
             <span class="ws-meta-line">Swift, local AI</span>
           </div>
 
@@ -92,10 +92,10 @@ body_class: page-work
               <tr><th scope="col">Swift module</th><th scope="col">Responsibility</th></tr>
             </thead>
             <tbody>
-              <tr><td>Recorder.swift</td><td>Mic and system audio capture</td></tr>
-              <tr><td>EchoFilter.swift</td><td>On-device speaker bleed cancellation</td></tr>
-              <tr><td>ZoomSpeakerDetector.swift</td><td>Active speaker tracking without a bot</td></tr>
-              <tr><td>SlideCapture.swift</td><td>Automatic Zoom and Teams slide snap</td></tr>
+              <tr><td class="fig">Recorder.swift</td><td>Mic and system audio capture</td></tr>
+              <tr><td class="fig">EchoFilter.swift</td><td>On-device speaker bleed cancellation</td></tr>
+              <tr><td class="fig">ZoomSpeakerDetector.swift</td><td>Active speaker tracking without a bot</td></tr>
+              <tr><td class="fig">SlideCapture.swift</td><td>Automatic Zoom and Teams slide snap</td></tr>
             </tbody>
           </table>
 
@@ -108,12 +108,12 @@ body_class: page-work
             </div>
 
             <div class="ws-actions">
-              <button type="button" class="btn btn-inspect">Inspect spec</button>
+              <button type="button" class="btn btn--card btn-inspect">Inspect spec</button>
             </div>
           </div>
         </article>
 
-        <article class="case-entry ws-entry" id="publishing-saas-aws" data-category="saas"
+        <article class="case-entry stock ws-entry" id="publishing-saas-aws" data-category="saas"
           data-title="Publishing and Literary Agent SaaS on Next.js and AWS Lambdas"
           data-tag="Build 03, Full-stack SaaS and AWS Lambda"
           data-challenge="A two-sided publishing platform needed fast interactive discovery, manuscript queries, messaging, and Stripe billing alongside heavy Python AI scoring that did not belong inside the web runtime."
@@ -122,7 +122,7 @@ body_class: page-work
           data-stack="Next.js,TypeScript,Drizzle Postgres,Python AWS Lambda,Amazon Bedrock,Stripe,Clerk">
 
           <div class="ws-entry-head">
-            <h3>03 Publishing and Agent SaaS</h3>
+            <h3>Publishing and Agent SaaS</h3>
             <span class="ws-meta-line">Next.js, AWS Lambda</span>
           </div>
 
@@ -131,10 +131,10 @@ body_class: page-work
               <tr><th scope="col">Runtime</th><th scope="col">Owned workload</th></tr>
             </thead>
             <tbody>
-              <tr><td>Next.js App Router</td><td>Discovery, queries, Clerk auth, Stripe</td></tr>
-              <tr><td>Neon + Drizzle SQL</td><td>Linear committed schema migrations</td></tr>
-              <tr><td>scoreSubmissionAgentMatch</td><td>Isolated Python AWS Bedrock Lambda</td></tr>
-              <tr><td>suggestCompTitles</td><td>Suffixed staging Lambda deploys</td></tr>
+              <tr><td class="fig">Next.js App Router</td><td>Discovery, queries, Clerk auth, Stripe</td></tr>
+              <tr><td class="fig">Neon + Drizzle SQL</td><td>Linear committed schema migrations</td></tr>
+              <tr><td class="fig">scoreSubmissionAgentMatch</td><td>Isolated Python AWS Bedrock Lambda</td></tr>
+              <tr><td class="fig">suggestCompTitles</td><td>Suffixed staging Lambda deploys</td></tr>
             </tbody>
           </table>
 
@@ -147,14 +147,14 @@ body_class: page-work
             </div>
 
             <div class="ws-actions">
-              <button type="button" class="btn btn-inspect">Inspect spec</button>
+              <button type="button" class="btn btn--card btn-inspect">Inspect spec</button>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- 04. KIDS LUNCH BOX PLANNER (REAL MOBILE SCREENS IN SQUARE 2PX BORDERS) -->
-      <article class="case-entry ws-entry" id="kids-lunch-planner" data-category="apps"
+      <!-- 04. KIDS LUNCH BOX PLANNER -->
+      <article class="case-entry stock ws-entry" id="kids-lunch-planner" data-category="apps"
         data-title="Kids Lunch Box Planner (Offline iOS, Android and Web)"
         data-tag="Build 04, Expo mobile and local memory"
         data-challenge="Weekday mornings do not need a cloud account, subscription wall, or recipe chatbot: just a fast weekly lunch grid shared across iPhone and Android that builds a real grocery checklist."
@@ -163,7 +163,7 @@ body_class: page-work
         data-stack="Expo,React Native,TypeScript,EAS Build,Offline Storage">
 
         <div class="ws-entry-head">
-          <h2>04 Kids Lunch Box Planner</h2>
+          <h2>Kids Lunch Box Planner</h2>
           <span class="ws-meta-line">Expo, 100% offline, zero accounts</span>
         </div>
 
@@ -185,8 +185,8 @@ body_class: page-work
             </ul>
 
             <div class="ws-actions">
-              <button type="button" class="btn btn--primary btn-inspect">Inspect architecture</button>
-              <a href="{{ site.baseurl }}/contact/" class="btn">Build a custom app</a>
+              <button type="button" class="btn btn--ink btn-inspect">Inspect architecture</button>
+              <a href="{{ site.baseurl }}/contact/" class="btn btn--card">Build a custom app</a>
             </div>
           </div>
 
@@ -219,24 +219,24 @@ body_class: page-work
       <p class="section-copy">Keep the critical path boring, keep sensitive data inside your own cloud, and ship working software fast.</p>
     </div>
 
-    <div class="steps-grid">
-      <div class="step-plate">
-        <span class="step-num num">01</span>
+    <div class="principles-grid">
+      <div class="principle-item">
+        <span class="principle-num fig">01</span>
         <h3>No LLM where 10 lines of code work</h3>
         <p>Use models for messy emails and PDFs. Use deterministic code for money, permissions, and state.</p>
       </div>
-      <div class="step-plate">
-        <span class="step-num num">02</span>
+      <div class="principle-item">
+        <span class="principle-num fig">02</span>
         <h3>Keep private data in your cloud</h3>
         <p>If you run on AWS, your AI agents belong inside your VPC over Bedrock PrivateLink.</p>
       </div>
-      <div class="step-plate">
-        <span class="step-num num">03</span>
+      <div class="principle-item">
+        <span class="principle-num fig">03</span>
         <h3>Working software beats slide decks</h3>
         <p>A real two-week sprint against your own data teaches ten times more than architecture slides.</p>
       </div>
-      <div class="step-plate">
-        <span class="step-num num">04</span>
+      <div class="principle-item">
+        <span class="principle-num fig">04</span>
         <h3>Full repo ownership on day one</h3>
         <p>Clean Git history, Terraform templates, and plain documentation with zero lock-in to our studio.</p>
       </div>
@@ -270,7 +270,7 @@ body_class: page-work
         <div class="case-stack" id="modalStack"></div>
       </div>
       <div class="spec-footer">
-        <a href="{{ site.baseurl }}/contact/" class="btn btn--primary">Talk to the engineers</a>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn--ink">Talk to the engineers</a>
       </div>
     </div>
   </div>

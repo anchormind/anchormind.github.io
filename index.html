@@ -48,40 +48,69 @@ body_class: page-home
 }
 </script>
 
-<!-- 01. HERO (WAYFIND POSTER · REAL PRODUCT + DEPARTURE PLATE) -->
-<section class="hero">
+<!-- 01. CORAL FELT DESK HERO + COTTON STATIONERY SIGNATURE -->
+<section class="hero desk">
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1>AWS apps and private AI agents.</h1>
       <p class="hero-lead">Salt Lake City engineers shipping cloud apps and private agents in your AWS.</p>
       <div class="hero-actions">
         {% if site.booking_url and site.booking_url != "" %}
-        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Book a 20-minute call</a>
+        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--ink">Book a 20-minute call</a>
         {% else %}
-        <a href="{{ site.baseurl }}/#sprints" class="btn btn--primary">See starter sprints</a>
+        <a href="{{ site.baseurl }}/#sprints" class="btn btn--ink">See starter sprints</a>
         {% endif %}
-        <a href="{{ site.baseurl }}/work/" class="btn">See shipped work</a>
+        <a href="{{ site.baseurl }}/work/" class="btn btn--card">See shipped work</a>
       </div>
+      <p class="hero-note">Fixed 2-week starter sprint, 100% client-owned code and Terraform.</p>
     </div>
 
-    <div class="hero-visual">
-      <figure class="hero-frame">
-        <img src="{{ site.baseurl }}/img/work/aws-agent-demo.png"
-             alt="Anchormind private AWS Bedrock document triage agent paused at the Slack human approval gate on a flagged invoice"
-             width="1440" height="940" fetchpriority="high">
-      </figure>
-      <div class="hero-board" aria-label="Starter sprint summary">
-        <div class="board-cell">
-          <span class="board-label">Starter sprint</span>
-          <span class="board-figure num">2 weeks</span>
+    <!-- Coral signature: real AWS Bedrock triage record laid on the felt desk -->
+    <div class="desk-stage" aria-label="Sample private AWS document triage record">
+      <div class="stock sheet-primary">
+        <div class="sheet-head">
+          <span class="sheet-sender">Mountain West Precision CNC</span>
+          <span class="sheet-meta fig">us-west-2 VPC PrivateLink</span>
         </div>
-        <div class="board-cell">
-          <span class="board-label">Bedrock triage</span>
-          <span class="board-figure num">$0.002/doc</span>
+        <div class="sheet-title-row">
+          <span class="sheet-doc-id">Invoice <span class="fig">INV-8842</span></span>
+          <span class="sheet-status-pill">Human gate</span>
         </div>
-        <div class="board-cell">
-          <span class="board-label">Code ownership</span>
-          <span class="board-figure num">100% yours</span>
+        <table class="sheet-rows">
+          <tbody>
+            <tr>
+              <td>5-axis aluminum housing batch</td>
+              <td class="fig">$14,200.00</td>
+            </tr>
+            <tr>
+              <td>Heat treatment and QA inspection</td>
+              <td class="fig">$2,850.00</td>
+            </tr>
+            <tr>
+              <td>Expedited freight, Salt Lake City</td>
+              <td class="fig">$1,400.00</td>
+            </tr>
+            <tr>
+              <td><strong>Total flagged by policy guard</strong></td>
+              <td class="fig"><strong>$18,450.00</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="sheet-foot">
+          <p class="sheet-subnote">Caught missing PO, spend ceiling, and bank change before touching ERP.</p>
+          <span class="coral-stamp">Verified</span>
+        </div>
+      </div>
+
+      <div class="sheet-reply-row">
+        <div class="stock sheet-reply">
+          <p>&ldquo;Confirmed bank details by phone. Approved and synced to ERP.&rdquo;</p>
+          <div class="sheet-reply-from">Slack #finance-approvals, Step Functions token</div>
+        </div>
+        <div class="stock sheet-cost">
+          <span class="sheet-meta">Bedrock triage cost</span>
+          <span class="sheet-cost-num fig">$0.002/doc</span>
+          <span class="sheet-meta">Zero retention</span>
         </div>
       </div>
     </div>
@@ -89,26 +118,26 @@ body_class: page-home
 </section>
 
 <!-- 02. WHERE IT IS (SALT LAKE CITY STUDIO & LEADERSHIP) -->
-<section class="section band-paper-2" id="about">
+<section class="section" id="about">
   <div class="container studio-grid">
-    <figure class="portrait-plate">
+    <figure class="stock portrait-card">
       <img src="{{ site.baseurl }}/img/smitha-shetty.jpg" alt="Smitha Shetty, Chief Executive Officer of Anchormind in Salt Lake City" width="600" height="600" loading="lazy">
-      <figcaption>Smitha Shetty, Chief Executive Officer, Salt Lake City</figcaption>
+      <figcaption>Smitha Shetty, CEO, Salt Lake City</figcaption>
     </figure>
 
     <div class="studio-body">
       <h2>Senior in-house engineers in Salt Lake City.</h2>
       <p class="section-copy">You work directly with the engineers writing your application code, Terraform modules, and agent workflows. No offshore handoffs, no mystery wrappers, full Git ownership from day one.</p>
       <div class="studio-facts">
-        <div class="studio-fact">
+        <div class="stock studio-fact">
           <span>Office</span>
           <strong>Salt Lake City, UT</strong>
         </div>
-        <div class="studio-fact">
+        <div class="stock studio-fact">
           <span>Leadership</span>
           <strong>Smitha Shetty, CEO</strong>
         </div>
-        <div class="studio-fact">
+        <div class="stock studio-fact">
           <span>Delivery</span>
           <strong>Fixed sprints or embedded</strong>
         </div>
@@ -117,58 +146,53 @@ body_class: page-home
   </div>
 </section>
 
-<!-- 03. DEPARTURE BOARD: SERVICES & FIXED-SCOPE STARTER SPRINTS (INK BAND) -->
-<section class="section band-ink" id="services">
+<!-- 03. THE BOARD BAND (SERVICES + COTTON SPRINT SHEETS ON --color-board) -->
+<section class="section band-board" id="services">
   <div class="container">
     <div class="section-head">
       <h2>Services and starter sprints.</h2>
       <p class="section-copy">Start with a fixed-scope sprint that ships working code inside your own AWS account and Git repositories.</p>
     </div>
 
-    <div class="board-table-wrap" id="ai-integration">
-      <table class="board-table">
+    <div class="services-table-wrap" id="ai-integration">
+      <table class="services-table">
         <thead>
           <tr>
             <th scope="col">Capability</th>
             <th scope="col">What ships inside your stack</th>
             <th scope="col">Timeline</th>
-            <th scope="col">Entry</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="line-swatch" aria-hidden="true"></span><a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="board-service-link">AWS apps and private AI</a></td>
-            <td class="board-desc">VPC-isolated Amazon Bedrock, ECS, Lambda, Step Functions, and Terraform inside your own account.</td>
-            <td class="board-time num">2 to 4 wks</td>
-            <td><span class="board-badge">Sprint 02</span></td>
+            <td><a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="service-link">AWS apps and private AI</a></td>
+            <td class="service-desc">VPC-isolated Amazon Bedrock, ECS, Lambda, Step Functions, and Terraform inside your own account.</td>
+            <td class="service-time fig">2 to 4 wks</td>
           </tr>
           <tr>
-            <td><span class="line-swatch line-swatch--amber" aria-hidden="true"></span><a href="{{ site.baseurl }}/services/ai-agents-and-skills/" class="board-service-link">AI agent setup and MCP</a></td>
-            <td class="board-desc">Production agents, reusable domain skill packs, typed MCP tool servers, and CI evals.</td>
-            <td class="board-time num">2 wks</td>
-            <td><span class="board-badge">Sprint 01</span></td>
+            <td><a href="{{ site.baseurl }}/services/ai-agents-and-skills/" class="service-link">AI agent setup and MCP</a></td>
+            <td class="service-desc">Production agents, reusable domain skill packs, typed MCP tool servers, and CI evals.</td>
+            <td class="service-time fig">2 wks</td>
           </tr>
           <tr>
-            <td><span class="line-swatch line-swatch--paper" aria-hidden="true"></span><a href="{{ site.baseurl }}/services/workflow-automation/" class="board-service-link">Workflow orchestration</a></td>
-            <td class="board-desc">Durable pipelines linking LLMs, deterministic policy validators, Slack approvals, and CRM/ERP APIs.</td>
-            <td class="board-time num">2 to 6 wks</td>
-            <td><a href="{{ site.baseurl }}/contact/" class="btn btn--on-ink">Scope</a></td>
+            <td><a href="{{ site.baseurl }}/services/workflow-automation/" class="service-link">Workflow orchestration</a></td>
+            <td class="service-desc">Durable pipelines linking LLMs, deterministic policy validators, Slack approvals, and CRM/ERP APIs.</td>
+            <td class="service-time fig">2 to 6 wks</td>
           </tr>
           <tr>
-            <td><span class="line-swatch" aria-hidden="true"></span><a href="{{ site.baseurl }}/services/web-design-and-development/" class="board-service-link">Custom apps and web</a></td>
-            <td class="board-desc">Full-stack Next.js, TypeScript, mobile apps, customer portals, and headless storefronts.</td>
-            <td class="board-time num">4 to 8 wks</td>
-            <td><a href="{{ site.baseurl }}/contact/" class="btn btn--on-ink">Scope</a></td>
+            <td><a href="{{ site.baseurl }}/services/web-design-and-development/" class="service-link">Custom apps and web</a></td>
+            <td class="service-desc">Full-stack Next.js, TypeScript, mobile apps, customer portals, and headless storefronts.</td>
+            <td class="service-time fig">4 to 8 wks</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="sprints-grid" id="sprints">
-      <article class="sprint-plate">
-        <div class="sprint-meta">
+      <article class="stock sprint-sheet">
+        <div class="sprint-head">
           <h3>AI Agent Setup Pilot</h3>
-          <span class="sprint-figure num">2 weeks</span>
+          <span class="sprint-time fig">2 weeks</span>
         </div>
         <ul class="sprint-list">
           <li>One working agent wired into Slack, Jira, HubSpot, email, or your database.</li>
@@ -176,14 +200,15 @@ body_class: page-home
           <li>One-hour technical handoff with your team.</li>
         </ul>
         <div class="sprint-foot">
-          <a href="{{ site.baseurl }}/contact/?offer=agent-sprint" class="btn btn--primary">Scope Sprint 01</a>
+          <a href="{{ site.baseurl }}/contact/?offer=agent-sprint" class="btn btn--ink">Scope Sprint 01</a>
+          <span class="sheet-meta">Fixed scope</span>
         </div>
       </article>
 
-      <article class="sprint-plate sprint-plate--amber">
-        <div class="sprint-meta">
+      <article class="stock sprint-sheet">
+        <div class="sprint-head">
           <h3>Private AI and App on Your AWS</h3>
-          <span class="sprint-figure num">2 to 4 weeks</span>
+          <span class="sprint-time fig">2 to 4 weeks</span>
         </div>
         <ul class="sprint-list">
           <li>VPC and IAM-locked Amazon Bedrock runtime inside your own AWS account.</li>
@@ -191,14 +216,15 @@ body_class: page-home
           <li>Deployable Terraform templates, trace logs, and spend limits.</li>
         </ul>
         <div class="sprint-foot">
-          <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn--primary">Scope Sprint 02</a>
+          <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn--ink">Scope Sprint 02</a>
+          <span class="sheet-meta">Fixed scope</span>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 04. ONE CASE OPENED + INDEX OF REAL SHIPPED BUILDS -->
+<!-- 04. REAL SCREENSHOT + INDEX OF SHIPPED BUILDS -->
 <section class="section" id="process">
   <div class="container">
     <div class="section-head">
@@ -209,49 +235,19 @@ body_class: page-home
     <div class="case-opener">
       <div class="case-opener-copy">
         <h3>Private AWS Document and Ops Triage Agent</h3>
-        <p class="section-copy">Invoices land in KMS-encrypted S3, parse through Amazon Bedrock over VPC PrivateLink, and pass six deterministic policy checks in Lambda. Clean bills under $5,000 sync automatically; wire changes and >$10,000 invoices pause Step Functions until Finance clicks Approve in Slack.</p>
+        <p class="section-copy">Invoices land in KMS-encrypted S3, parse through Amazon Bedrock over VPC PrivateLink, and pass six deterministic policy checks in Lambda. Clean bills under $5,000 sync automatically; wire changes pause Step Functions until Finance clicks Approve in Slack.</p>
         <div class="ws-actions">
-          <a href="{{ site.baseurl }}/work/#aws-private-bedrock-agent" class="btn btn--primary">Inspect full build</a>
-          <a href="#services" class="btn">Back to services</a>
+          <a href="{{ site.baseurl }}/work/#aws-private-bedrock-agent" class="btn btn--ink">Inspect full build</a>
+          <a href="#services" class="btn btn--card">Back to services</a>
         </div>
       </div>
 
-      <table class="ws-spec-table" aria-label="Private AWS triage agent policy guardrails">
-        <thead>
-          <tr>
-            <th scope="col">AWS stage</th>
-            <th scope="col">Enforced check</th>
-            <th scope="col">Outcome</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>S3 and KMS</td>
-            <td>Private bucket, zero public access</td>
-            <td>Encrypted</td>
-          </tr>
-          <tr>
-            <td>Bedrock VPCE</td>
-            <td>VPC PrivateLink, zero retention</td>
-            <td>$0.002/doc</td>
-          </tr>
-          <tr>
-            <td>Lambda Guard</td>
-            <td>Spend, PO match, wire-change fraud</td>
-            <td>6 hard checks</td>
-          </tr>
-          <tr>
-            <td>Step Functions</td>
-            <td>WaitForTaskToken to Slack</td>
-            <td>Human gate</td>
-          </tr>
-          <tr>
-            <td>DynamoDB</td>
-            <td>SHA-256 hash-chained audit log</td>
-            <td>Immutable</td>
-          </tr>
-        </tbody>
-      </table>
+      <figure class="stock ws-frame">
+        <img src="{{ site.baseurl }}/img/work/aws-agent-demo.png"
+             alt="Live interface of Anchormind private AWS document triage agent paused at the Slack approval gate"
+             width="1440" height="940" loading="lazy">
+        <figcaption>Live execution paused at Step Functions WaitForTaskToken on a flagged $18,450 wire-change invoice.</figcaption>
+      </figure>
     </div>
 
     <div class="work-index">
@@ -279,13 +275,13 @@ body_class: page-home
   </div>
 </section>
 
-<!-- 05. WRITING + FAQ + OFFICE CLOSE -->
+<!-- 05. WRITING + FAQ + PLAIN OFFICE CLOSE -->
 {% if site.posts.size > 0 %}
 <section class="section band-paper-2">
   <div class="container">
     <div class="section-head">
       <h2>Engineering notes.</h2>
-      <div><a href="{{ site.baseurl }}/blog/" class="btn">Read all writing</a></div>
+      <div><a href="{{ site.baseurl }}/blog/" class="btn btn--card">Read all writing</a></div>
     </div>
 
     <div class="writing-list">
@@ -293,12 +289,12 @@ body_class: page-home
       {% assign p_words = post.content | number_of_words %}
       {% assign p_time = p_words | divided_by: 200 %}{% if p_time < 1 %}{% assign p_time = 1 %}{% endif %}
       <a href="{{ post.url | prepend: site.baseurl }}" class="writing-row">
-        <time class="writing-date num" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <time class="writing-date fig" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
         <div class="writing-main">
           <h3>{{ post.title }}</h3>
           <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 22 }}</p>
         </div>
-        <span class="writing-read num">{{ p_time }} min</span>
+        <span class="writing-read fig">{{ p_time }} min</span>
       </a>
       {% endfor %}
     </div>
@@ -310,11 +306,11 @@ body_class: page-home
   <div class="container office-close">
     <div>
       <h2>Straight answers before we start.</h2>
-      <div class="faq-list" style="margin-top: var(--space-lg);">
+      <div class="faq-list">
         <div class="faq-item is-open">
           <button type="button" class="faq-trigger" aria-expanded="true">
             <span>Does our data leave our AWS account?</span>
-            <span class="faq-state" aria-hidden="true">+</span>
+            <span class="faq-state" aria-hidden="true">-</span>
           </button>
           <div class="faq-answer">
             <p>No. We deploy Amazon Bedrock inside your VPC over PrivateLink with KMS encryption, IAM least-privilege roles, and zero third-party data retention.</p>
@@ -343,16 +339,16 @@ body_class: page-home
       </div>
     </div>
 
-    <aside class="office-plate" aria-label="Salt Lake City office contact">
+    <aside class="stock office-sheet" aria-label="Salt Lake City office contact">
       <h3>Salt Lake City office</h3>
       <div class="office-row"><span>Location</span><strong>Salt Lake City, Utah</strong></div>
       <div class="office-row"><span>Email</span><a href="mailto:info@anchormind.com">info@anchormind.com</a></div>
       <div class="office-row"><span>Reply time</span><strong>Within 1 business day</strong></div>
       <div class="office-row"><span>Code ownership</span><strong>100% client-owned</strong></div>
-      <div class="ws-actions" style="margin-top: var(--space-sm);">
-        <a href="{{ site.baseurl }}/contact/" class="btn btn--primary">Start your project</a>
+      <div class="ws-actions">
+        <a href="{{ site.baseurl }}/contact/" class="btn btn--ink">Start your project</a>
         {% if site.booking_url and site.booking_url != "" %}
-        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn">Book a call</a>
+        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--card">Book a call</a>
         {% endif %}
       </div>
     </aside>

@@ -7,7 +7,7 @@ permalink: /contact/
 body_class: page-contact
 ---
 
-<section class="sub-hero">
+<section class="sub-hero desk">
   <div class="container sub-hero-inner">
     <h1>Start a conversation.</h1>
     <p class="lead">Drop a note; a senior Salt Lake City engineer replies within one business day.</p>
@@ -55,7 +55,7 @@ body_class: page-contact
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn--primary" id="contactSubmitBtn">
+          <button type="submit" class="btn btn--ink" id="contactSubmitBtn">
             <span class="btn-label">Send message</span>
           </button>
           <span class="form-reassure">We reply within one business day.</span>
@@ -64,7 +64,7 @@ body_class: page-contact
         <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
       </form>
 
-      <div class="form-transit-panel" id="formTransitPanel" hidden aria-live="polite">
+      <div class="stock form-transit-panel" id="formTransitPanel" hidden aria-live="polite">
         <div class="info-label">Sending message</div>
         <div class="transit-viewport">
           <canvas id="transitCanvas" class="transit-canvas" aria-hidden="true"></canvas>
@@ -73,20 +73,20 @@ body_class: page-contact
         </div>
       </div>
 
-      <div class="form-success-panel" id="formSuccessPanel" hidden aria-live="polite">
+      <div class="stock form-success-panel" id="formSuccessPanel" hidden aria-live="polite">
         <h2 class="success-title">Message received.</h2>
         <p class="success-desc" id="successDesc">Thanks for reaching out. A senior Anchormind engineer will follow up within one business day.</p>
-        <button type="button" class="btn" id="sendAnotherBtn">Send another message</button>
+        <button type="button" class="btn btn--card" id="sendAnotherBtn">Send another message</button>
       </div>
     </div>
 
-    <aside class="contact-info-col">
+    <aside class="stock contact-info-col">
       {% if site.booking_url and site.booking_url != "" %}
       <div class="info-block">
         <div class="info-label">Book directly</div>
         <div class="info-value">20-minute architecture call</div>
         <div class="info-sub">Grab a time directly with a senior engineer.</div>
-        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="margin-top: var(--space-sm);">Schedule a call</a>
+        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--ink" style="margin-top: var(--space-sm);">Schedule a call</a>
       </div>
       {% endif %}
 

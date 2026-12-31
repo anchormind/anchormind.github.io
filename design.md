@@ -1,18 +1,16 @@
-# Anchormind Design System (Hallmark · Wayfind)
+# Anchormind Design System (Hallmark · Coral)
 
 Locked multi-page design specification for `www.anchormind.com` (`anchormind.github.io`).
 
-- **Theme:** Wayfind (dealt 1/3, seed `salt-lake-city-software-47fe·9433a82c·2026-12-31·r0`, colourway `platform`)
+- **Theme:** Coral (by request)
 - **Genre:** `modern-minimal`
-- **Draw:** `b4664b` (`Workbench` · `Poster` hero · `slab` nav · `mast` footer · job `hire`)
+- **Draw:** `0aad8b` (`Workbench` · `Poster` hero · `masthead` nav · `statement` footer · job `hire`)
 - **Palette (OKLCH, `css/tokens.css`):**
-  - Paper: `--color-paper` (`oklch(95.5% 0.006 250)`), `--color-paper-2` (`oklch(91% 0.009 250)`), `--color-paper-3` (`oklch(99.5% 0.005 250)`)
-  - Ink: `--color-ink` (`oklch(16% 0.014 262)`), `--color-ink-2` (`oklch(29% 0.014 262)`), `--color-muted` (`oklch(47% 0.016 260)`)
-  - Rules: `--color-rule` (`oklch(80% 0.011 250)`), `--color-ink-rule` (`oklch(34% 0.014 262)`), `--rule-bar: 2px`, `--rule-hair: 1px`
-  - Accents: `--color-accent` cobalt (`oklch(51% 0.22 264)`) for live actions and primary buttons; `--color-accent-2` amber (`oklch(81% 0.16 82)`) strictly for figures on `--color-ink` plates or fills under ink text (never amber text on paper)
-- **Typography:** `Chivo Mono` everywhere (`400`, `500`, `800`, `tabular-nums`, `font-synthesis: none`). Sentence case and untracked on all headings, labels, nav links, tags, table heads, and buttons. Uppercase reserved exclusively for the `ANCHORMIND` wordmark.
-- **Surfaces & Geometry:** Square `0` radius everywhere (`--radius-card: 0`), 2px solid ink borders, zero soft card shadows, zero decorative gradients, zero eyebrows, zero italic single words in headings, zero arrows glued to link labels, zero middle dots, zero em-dashes.
-- **Motion:** Departure-board stiff (`steps(1)` over `--dur-micro`), zero scroll-hide reveal animations (`opacity: 1` at rest with or without JavaScript).
+  - Paper & Desk: `--color-paper` (`oklch(97% 0.006 55)`), `--color-desk` (`oklch(94.3% 0.008 64)`), `--color-cotton` (`oklch(98.8% 0.0045 80)`), `--color-paper-2` (`oklch(94.5% 0.007 55)`)
+  - Ink & Board: `--color-ink` (`oklch(21% 0.012 38)`), `--color-print` (`oklch(23% 0.012 38)`), `--color-muted` (`oklch(47% 0.013 45)`), `--color-board` (`oklch(22% 0.011 40)`), `--color-board-type` (`oklch(96.5% 0.006 70)`)
+  - Coral Signal: `--color-paid` (`oklch(55.5% 0.15 33)`) for the pressed settled stamp only; `--color-accent-2` (`oklch(54% 0.165 29)`) for link underlines; `--color-focus` (`oklch(54% 0.17 30)`) for instant focus rings
+- **Typography:** `General Sans` (`400`, `500`, `600`, sentence case, roman) across display, headings, labels, and body; `Geist Mono` (`400`, `tabular-nums`) strictly for columnar figures.
+- **Surfaces & Lighting:** One daylight from the left on a felt desk (`css/felt.svg`) and cotton stationery sheets (`css/cotton.svg`), with lit top-left edges and rightward cast shadows (`--edge-stock`, `--cast-stock`). Letterpress card buttons (`8px` radius, `48px` height), groove switchers (`12px` radius, `--press-groove`), and one `--color-board` dark band per page.
 - **Shared Chrome:**
-  - `slab` nav (`--color-ink` background, `--color-paper` text, wordmark left, sentence-case links, square action button right)
-  - `mast` footer (large `ANCHORMIND` wordmark over structured navigation and Salt Lake City office contact details)
+  - `masthead` nav (warm desk bar, wordmark left, plain sentence-case links, cotton letterpress card button right)
+  - `statement` footer (plain studio statement, direct Salt Lake City office email, links)

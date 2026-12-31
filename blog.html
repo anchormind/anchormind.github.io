@@ -7,7 +7,7 @@ permalink: /blog/
 body_class: page-blog
 ---
 
-<section class="sub-hero">
+<section class="sub-hero desk">
   <div class="container sub-hero-inner">
     <h1>Engineering notes.</h1>
     <p class="lead">Architecture notes from shipping AWS apps, MCP servers, and production AI workflows.</p>
@@ -23,12 +23,12 @@ body_class: page-blog
       {% assign read_time = words | divided_by: 200 %}
       {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
       <a href="{{ post.url | prepend: site.baseurl }}" class="writing-row">
-        <time class="writing-date num" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <time class="writing-date fig" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
         <div class="writing-main">
           <h2>{{ post.title }}</h2>
           <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 32 }}</p>
         </div>
-        <span class="writing-read num">{{ read_time }} min</span>
+        <span class="writing-read fig">{{ read_time }} min</span>
       </a>
       {% endfor %}
     </div>
