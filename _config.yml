@@ -17,12 +17,15 @@ keep_files:
 
 # Site settings
 title: Anchormind
-subtitle: "AI Agents, Modular Skills, Workflows & Custom Software | Salt Lake City"
-description: "Anchormind is a Salt Lake City software engineering company led by CEO Smitha Shetty. We build production AI agents, modular agent skills & MCP servers, durable agentic workflows, and custom websites."
-keywords: "Anchormind, AI agent development Salt Lake City, modular agent skills, MCP server engineering, agentic workflows, workflow automation Utah, custom web design Utah, AI SEO, GEO"
+subtitle: "AWS Apps, AI Agents & Production Workflows | Salt Lake City"
+description: "Anchormind is a Salt Lake City software engineering studio led by CEO Smitha Shetty. We build cloud apps on AWS, private AI agents, modular agent skills & MCP servers, and durable workflows."
+keywords: "Anchormind, AWS app development Salt Lake City, AWS Bedrock AI agents, AI agent setup, modular agent skills, MCP server engineering, agentic workflows, workflow automation Utah, custom software Utah"
 url: "https://www.anchormind.com"
 baseurl: ""
 email: "info@anchormind.com"
+linkedin_url: "https://www.linkedin.com/company/anchormind-llc"
+# Paste your Cal.com or Calendly link below (e.g. "https://cal.com/anchormind/20min") to activate direct call booking buttons across the site:
+booking_url: ""
 form_endpoint: "https://anchormind-contact.anchormind.workers.dev"
 cover: "/img/og-card.png"
 logo: "/img/logo.png"

@@ -10,17 +10,17 @@
           <span class="brand-name">ANCHORMIND</span>
         </a>
         <p class="footer-desc">
-          Senior software engineers, designers, and AI architects in Salt Lake City. Production AI agents, modular skills, durable workflows, and custom websites built in-house.
+          Senior software engineers and AI architects in Salt Lake City. Custom apps on AWS, private AI agents, modular skills, and durable workflows built in-house.
         </p>
       </div>
 
       <div class="footer-col">
-        <div class="footer-label mono">Agents &amp; AI</div>
+        <div class="footer-label mono">AWS &amp; AI Agents</div>
         <ul>
+          <li><a href="{{ site.baseurl }}/services/aws-and-private-ai/">AWS Apps &amp; Private AI</a></li>
           <li><a href="{{ site.baseurl }}/services/ai-agents-and-skills/">AI Agents &amp; Modular Skills</a></li>
           <li><a href="{{ site.baseurl }}/services/workflow-automation/">Agentic Workflows &amp; Automation</a></li>
-          <li><a href="{{ site.baseurl }}/#ai-integration">Full-Stack AI Architecture</a></li>
-          <li><a href="{{ site.baseurl }}/work/">Production Systems</a></li>
+          <li><a href="{{ site.baseurl }}/#sprints">Fixed-Scope Starter Sprints</a></li>
         </ul>
       </div>
 
@@ -41,6 +41,9 @@
           <li><a href="{{ site.baseurl }}/work/">Selected Work</a></li>
           <li><a href="{{ site.baseurl }}/blog/">Writing</a></li>
           <li><a href="{{ site.baseurl }}/contact/">Contact Us</a></li>
+          {% if site.linkedin_url and site.linkedin_url != "" %}
+          <li><a href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          {% endif %}
           <li><a href="mailto:info@anchormind.com">info@anchormind.com</a></li>
         </ul>
       </div>

@@ -50,7 +50,10 @@
   "logo": "{{ site.url }}{{ site.logo }}",
   "image": "{{ site.url }}{{ site.cover }}",
   "description": "{{ site.description }}",
-  "email": "{{ site.email }}",
+  "email": "{{ site.email }}",{% if site.linkedin_url and site.linkedin_url != "" %}
+  "sameAs": [
+    "{{ site.linkedin_url }}"
+  ],{% endif %}
   "founder": {
     "@type": "Person",
     "name": "Smitha Shetty",
@@ -74,6 +77,8 @@
     { "@type": "Country", "name": "United States" }
   ],
   "knowsAbout": [
+    "AWS Cloud Architecture and Application Development",
+    "Amazon Bedrock and Private AI Infrastructure",
     "AI Agent Development",
     "Modular Agent Skills",
     "Model Context Protocol (MCP)",
@@ -87,6 +92,14 @@
     "@type": "OfferCatalog",
     "name": "Anchormind Engineering Services",
     "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "AWS Cloud Apps & Private AI Infrastructure",
+          "url": "{{ site.url }}/services/aws-and-private-ai/"
+        }
+      },
       {
         "@type": "Offer",
         "itemOffered": {

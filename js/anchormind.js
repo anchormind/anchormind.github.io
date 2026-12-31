@@ -797,15 +797,59 @@
   function initContactPage() {
     const scopeWrap = document.getElementById('scopeChips');
     const focusInput = document.getElementById('focusAreasInput');
+    const offerBanner = document.getElementById('offerBanner');
+    const offerBannerLabel = document.getElementById('offerBannerLabel');
+    const offerBannerText = document.getElementById('offerBannerText');
+    const messageInput = document.getElementById('messageInput');
+
+    function syncFocusInput() {
+      if (!scopeWrap || !focusInput) return;
+      const vals = Array.from(scopeWrap.querySelectorAll('.scope-btn.is-selected'))
+        .map((b) => b.dataset.value);
+      focusInput.value = vals.join(', ') || 'General Inquiry';
+    }
+
     if (scopeWrap && focusInput) {
       scopeWrap.querySelectorAll('.scope-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           btn.classList.toggle('is-selected');
-          const vals = Array.from(scopeWrap.querySelectorAll('.scope-btn.is-selected'))
-            .map((b) => b.dataset.value);
-          focusInput.value = vals.join(', ') || 'General Inquiry';
+          syncFocusInput();
         });
       });
+
+      const params = new URLSearchParams(window.location.search);
+      const offer = params.get('offer');
+      const offerPresets = {
+        'agent-sprint': {
+          chip: '2-Week AI Agent Sprint',
+          label: 'SPRINT 01 · 2-WEEK AI AGENT SETUP',
+          text: 'Share the workflow or tools you want your first agent connected to (e.g. Slack, Jira, HubSpot, email, or internal docs).',
+          placeholder: 'Example: We want an agent that triages incoming support/ops emails and drafts structured updates in Jira + Slack...',
+        },
+        'aws-sprint': {
+          chip: 'AWS & Private AI',
+          label: 'SPRINT 02 · AWS & PRIVATE AI FOUNDATION',
+          text: 'Tell us a bit about your AWS setup and whether you need a private Bedrock agent stack, a custom cloud app MVP, or both.',
+          placeholder: 'Example: We already run on AWS and want a private Bedrock + RAG agent inside our VPC (or a new AWS app MVP)...',
+        },
+      };
+
+      if (offer && offerPresets[offer]) {
+        const preset = offerPresets[offer];
+        const matchBtn = scopeWrap.querySelector(`.scope-btn[data-value="${preset.chip}"]`);
+        if (matchBtn) {
+          matchBtn.classList.add('is-selected');
+          syncFocusInput();
+        }
+        if (offerBanner && offerBannerLabel && offerBannerText) {
+          offerBannerLabel.textContent = preset.label;
+          offerBannerText.textContent = preset.text;
+          offerBanner.hidden = false;
+        }
+        if (messageInput) {
+          messageInput.placeholder = preset.placeholder;
+        }
+      }
     }
 
     document.querySelectorAll('.copy-tag').forEach((btn) => {

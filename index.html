@@ -1,8 +1,8 @@
 ---
 layout: default
-title: AI Agents, Modular Skills, Workflows & Custom Software | Salt Lake City
-description: "Anchormind is a Salt Lake City software engineering company led by CEO Smitha Shetty. We build production AI agents, modular agent skills & MCP servers, durable agentic workflows, and custom websites."
-keywords: "Anchormind, AI agent development Salt Lake City, modular agent skills, MCP server engineering, agentic workflows, workflow automation Utah, custom web design Utah, AI SEO"
+title: AWS Apps, AI Agents & Production Workflows | Salt Lake City
+description: "Anchormind is a Salt Lake City software engineering studio led by CEO Smitha Shetty. We build cloud apps on AWS, private AI agents, modular agent skills & MCP servers, and durable workflows."
+keywords: "Anchormind, AWS app development Salt Lake City, AWS Bedrock AI agents, AI agent setup, modular agent skills, MCP server engineering, agentic workflows, workflow automation Utah"
 permalink: /
 body_class: page-home
 ---
@@ -61,25 +61,32 @@ body_class: page-home
   <div class="container">
     <div class="hero-kicker mono reveal-up" style="--d:0s">
       <i class="accent-dot" aria-hidden="true"></i>
-      <span>SALT LAKE CITY, UTAH · AI AGENTS, SKILLS, WORKFLOWS &amp; SOFTWARE</span>
+      <span>SALT LAKE CITY, UTAH · AWS APPS, AI AGENTS &amp; WORKFLOWS</span>
     </div>
 
     <h1 class="hero-headline">
-      <span class="line-mask"><span class="line-inner" style="--d:0s">Software &amp; AI built for</span></span>
-      <span class="line-mask"><span class="line-inner" style="--d:0.06s"><span class="kinetic-slot" id="kineticSlot" aria-live="polite"><em class="serif-italic is-active">AI agents &amp; skills.</em><em class="serif-italic">agentic workflows.</em><em class="serif-italic">custom web platforms.</em><em class="serif-italic">production AI systems.</em></span></span></span>
+      <span class="line-mask"><span class="line-inner" style="--d:0s">Production software &amp;</span></span>
+      <span class="line-mask"><span class="line-inner" style="--d:0.06s"><span class="kinetic-slot" id="kineticSlot" aria-live="polite"><em class="serif-italic is-active">AI agents on AWS.</em><em class="serif-italic">modular agent skills.</em><em class="serif-italic">custom cloud apps.</em><em class="serif-italic">durable workflows.</em></span></span></span>
     </h1>
 
     <div class="hero-meta-row">
       <p class="hero-lead">
-        We specialize in engineering production AI agents, modular domain skills, and durable agentic workflows—alongside custom websites, software platforms, and integrations built by one senior in-house team.
+        We build custom cloud applications on AWS and help teams set up reliable AI agents, modular skills, and durable workflows—deployed privately inside your own stack with 100% client-owned code.
       </p>
       <div class="hero-actions">
-        <a href="{{ site.baseurl }}/contact/" class="btn btn-dark btn-lg">
-          <span>Start your project</span>
+        {% if site.booking_url and site.booking_url != "" %}
+        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">
+          <span>Book a 20-min call</span>
           <span class="arrow" aria-hidden="true">&#8594;</span>
         </a>
-        <a href="{{ site.baseurl }}/work/" class="btn btn-outline btn-lg">
-          <span>See our work</span>
+        {% else %}
+        <a href="{{ site.baseurl }}/#sprints" class="btn btn-dark btn-lg">
+          <span>See starter sprints</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
+        {% endif %}
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-outline btn-lg">
+          <span>Start a conversation</span>
         </a>
       </div>
     </div>
@@ -124,15 +131,29 @@ body_class: page-home
     </div>
 
     <div class="services-grid reveal">
+      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="service-cell">
+        <div class="service-top mono">
+          <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> AWS &amp; PRIVATE AI</span>
+          <span class="service-arrow" aria-hidden="true">&#8599;</span>
+        </div>
+        <h3>AWS Cloud Apps &amp; Private AI</h3>
+        <p>Full-stack apps and VPC/IAM-isolated AI agents deployed directly inside your own AWS account using Bedrock, ECS, Lambda, Step Functions, and Terraform/CDK—so your data never leaves your cloud.</p>
+        <ul class="service-list mono">
+          <li>Amazon Bedrock &amp; VPC</li>
+          <li>Serverless &amp; ECS Apps</li>
+          <li>Terraform &amp; Cost Control</li>
+        </ul>
+      </a>
+
       <a href="{{ site.baseurl }}/services/ai-agents-and-skills/" class="service-cell">
         <div class="service-top mono">
           <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> AI AGENTS &amp; SKILLS</span>
           <span class="service-arrow" aria-hidden="true">&#8599;</span>
         </div>
-        <h3>AI Agents &amp; Modular Skills</h3>
-        <p>Production-grade autonomous agents, multi-agent coordinators, and reusable domain skill packs (structured instructions, MCP tool servers, and verified actions) built to operate reliably inside your real tools.</p>
+        <h3>AI Agent Setup &amp; Modular Skills</h3>
+        <p>Hands-on setup of production autonomous agents, multi-agent coordinators, and reusable domain skill packs (structured SOPs, typed MCP tool servers, and CI evals) wired into your team's real tools.</p>
         <ul class="service-list mono">
-          <li>Multi-Agent Systems</li>
+          <li>Agent Setup &amp; Guardrails</li>
           <li>Custom Agent Skills</li>
           <li>MCP Tool Servers</li>
         </ul>
@@ -144,7 +165,7 @@ body_class: page-home
           <span class="service-arrow" aria-hidden="true">&#8599;</span>
         </div>
         <h3>Workflow Orchestration &amp; Automation</h3>
-        <p>End-to-end automated pipelines combining deterministic software, LLM reasoning, human approval gates, and full trace replay—connecting cleanly into your CRM, ERP, repos, and operations.</p>
+        <p>End-to-end automated pipelines combining deterministic software, LLM reasoning, human approval gates, and full trace replay—connecting cleanly into your CRM, ERP, Slack, Jira, and operations.</p>
         <ul class="service-list mono">
           <li>Durable Execution</li>
           <li>Human-in-the-Loop Gates</li>
@@ -157,28 +178,79 @@ body_class: page-home
           <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> WEB &amp; SOFTWARE</span>
           <span class="service-arrow" aria-hidden="true">&#8599;</span>
         </div>
-        <h3>Custom Websites, Apps &amp; eCommerce</h3>
-        <p>Custom websites, SEO-safe redesigns, headless eCommerce storefronts, and AI-integrated full-stack web applications engineered in-house—never built from bloated templates.</p>
+        <h3>Custom Apps, Websites &amp; Portals</h3>
+        <p>Custom web applications, customer portals, headless eCommerce storefronts, and high-converting websites engineered in-house—paired with technical SEO, AI search (GEO), and direct post-launch care.</p>
         <ul class="service-list mono">
-          <li>Custom Web Design</li>
-          <li>Full-Stack &amp; Headless</li>
-          <li>eCommerce &amp; Portals</li>
+          <li>Full-Stack Web Apps</li>
+          <li>Customer Portals &amp; MVPs</li>
+          <li>SEO, GEO &amp; Ongoing Care</li>
         </ul>
       </a>
+    </div>
+  </div>
+</section>
 
-      <a href="{{ site.baseurl }}/services/ai-seo-and-geo/" class="service-cell">
-        <div class="service-top mono">
-          <span class="service-cat"><i class="accent-dot" aria-hidden="true"></i> BRAND, SEARCH &amp; CARE</span>
-          <span class="service-arrow" aria-hidden="true">&#8599;</span>
+<!-- 02B. FIXED-SCOPE STARTER SPRINTS (WARM SAND — LOW-FRICTION ENTRY OFFERS) -->
+<section class="band-sand section-pad" id="sprints">
+  <div class="container">
+    <div class="section-head-split reveal">
+      <div>
+        <div class="section-tag mono">START SMALL · PROVE VALUE FAST</div>
+        <h2 class="section-title">Fixed-scope <em class="serif-italic">starter sprints.</em></h2>
+      </div>
+      <p class="section-intro">
+        Not ready for a multi-month build? Start with a tightly scoped sprint that ships working code inside your environment in weeks—with zero vendor lock-in and full repo ownership from day one.
+      </p>
+    </div>
+
+    <div class="sprints-grid reveal">
+      <article class="sprint-card">
+        <div class="sprint-top mono">
+          <span class="sprint-badge"><i class="accent-dot" aria-hidden="true"></i> SPRINT 01 · AI AGENT SETUP</span>
+          <span class="sprint-timeline">2 WEEKS · FIXED SCOPE</span>
         </div>
-        <h3>Brand, AI Search (GEO) &amp; Ongoing Care</h3>
-        <p>Cohesive brand systems, conversion copywriting, technical SEO, AI search visibility, and direct post-launch hosting, security, and continuous iteration from the engineers who built your stack.</p>
-        <ul class="service-list mono">
-          <li>Brand &amp; Design Systems</li>
-          <li>SEO &amp; AI Search (GEO)</li>
-          <li>Direct Engineer Care</li>
+        <h3>AI Agent Setup &amp; Workflow Pilot</h3>
+        <p class="sprint-desc">
+          Pick one high-friction workflow—support or ticket triage, PDF/invoice intake, CRM enrichment, or internal docs Q&amp;A. We wire a production-ready agent directly into your existing tools with clear guardrails and human approval gates.
+        </p>
+        <div class="sprint-deliverables-label mono">WHAT YOU WALK AWAY WITH</div>
+        <ul class="sprint-list">
+          <li>Working AI agent connected to your tools (Slack, Jira, HubSpot, email, or DB)</li>
+          <li>Typed MCP tool server &amp; reusable domain skill pack in your own Git repo</li>
+          <li>Evaluation harness, cost guardrails &amp; 1-hour handoff with your team</li>
         </ul>
-      </a>
+        <div class="sprint-footer">
+          <div class="sprint-fit mono">BEST FOR: OPS &amp; ENG TEAMS READY TO SHIP AGENT #1</div>
+          <a href="{{ site.baseurl }}/contact/?offer=agent-sprint" class="btn btn-dark">
+            <span>Scope a 2-week agent sprint</span>
+            <span class="arrow" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="sprint-card sprint-card-dark">
+        <div class="sprint-top mono">
+          <span class="sprint-badge"><i class="accent-dot" aria-hidden="true"></i> SPRINT 02 · AWS &amp; PRIVATE AI</span>
+          <span class="sprint-timeline">2–4 WEEKS · FIXED SCOPE</span>
+        </div>
+        <h3>Private AI &amp; App Foundation on Your AWS</h3>
+        <p class="sprint-desc">
+          Deploy private AI agents or ship a production cloud app MVP directly inside your own AWS account—locked down with VPCs, IAM roles, Amazon Bedrock, and Infrastructure as Code so sensitive business data never leaves your cloud.
+        </p>
+        <div class="sprint-deliverables-label mono">WHAT YOU WALK AWAY WITH</div>
+        <ul class="sprint-list">
+          <li>VPC &amp; IAM-isolated Amazon Bedrock + RAG/agent runtime inside your AWS</li>
+          <li>Production app MVP or API backend (ECS/Lambda, Postgres, S3, CloudFront)</li>
+          <li>Terraform/CDK templates, observability traces &amp; cloud cost guardrails</li>
+        </ul>
+        <div class="sprint-footer">
+          <div class="sprint-fit mono">BEST FOR: AWS SHOPS, HEALTHCARE, FINANCE &amp; B2B SAAS</div>
+          <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn-light">
+            <span>Scope an AWS &amp; AI sprint</span>
+            <span class="arrow" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -375,6 +447,13 @@ body_class: page-home
     </div>
 
     <div class="work-rows reveal">
+      <a href="{{ site.baseurl }}/work/#aws-private-bedrock-agent" class="work-row">
+        <span class="work-name">Private AI Document &amp; Ops Agent on AWS</span>
+        <span class="work-summary">VPC-isolated Amazon Bedrock triage with deterministic fraud/policy guardrails, Step Functions Slack gates, and Terraform IaC.</span>
+        <span class="mono work-cat">AWS / BEDROCK</span>
+        <span class="work-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+
       <a href="{{ site.baseurl }}/work/#agent-skills-platform" class="work-row">
         <span class="work-name">Enterprise Agent Skills &amp; MCP Platform</span>
         <span class="work-summary">Versioned library of modular domain skills, typed MCP tool servers, and eval suites powering internal agents.</span>
@@ -585,13 +664,20 @@ body_class: page-home
         Let's build something <em class="serif-italic">extraordinary.</em>
       </h2>
       <p class="cta-sub">
-        Whether you need a custom website, a flagship software platform, or private AI wired into your operations—talk directly with our team in Salt Lake City.
+        Whether you want to deploy your first AI agent in two weeks, build a private AI stack inside your AWS account, or ship a flagship web application—talk directly with our senior engineers in Salt Lake City.
       </p>
       <div class="cta-actions">
+        {% if site.booking_url and site.booking_url != "" %}
+        <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-lg">
+          <span>Book a 20-min call</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
+        {% else %}
         <a href="{{ site.baseurl }}/contact/" class="btn btn-light btn-lg">
           <span>Start your project</span>
           <span class="arrow" aria-hidden="true">&#8594;</span>
         </a>
+        {% endif %}
         <a href="mailto:info@anchormind.com" class="btn btn-outline-light btn-lg mono">
           info@anchormind.com
         </a>

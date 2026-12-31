@@ -26,13 +26,19 @@ body_class: page-contact
         <form id="contactForm" name="contact" method="POST" action="{{ site.form_endpoint }}">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
+          <div class="offer-banner" id="offerBanner" hidden>
+            <span class="mono offer-banner-tag"><i class="accent-dot" aria-hidden="true"></i> <span id="offerBannerLabel">SELECTED SPRINT</span></span>
+            <p id="offerBannerText"></p>
+          </div>
+
           <div class="form-field">
             <label class="field-label">What can we help with? <span class="field-opt">(optional)</span></label>
             <div class="scope-row" id="scopeChips">
+              <button type="button" class="scope-btn" data-value="2-Week AI Agent Sprint">2-Week Agent Sprint</button>
+              <button type="button" class="scope-btn" data-value="AWS & Private AI">AWS &amp; Private AI</button>
               <button type="button" class="scope-btn" data-value="AI Agents & Skills">AI Agents &amp; Skills</button>
               <button type="button" class="scope-btn" data-value="Workflow Automation">Workflows</button>
-              <button type="button" class="scope-btn" data-value="Website Design & Build">Website</button>
-              <button type="button" class="scope-btn" data-value="Custom Software">Custom Software</button>
+              <button type="button" class="scope-btn" data-value="Custom App / Website">Custom App / Web</button>
               <button type="button" class="scope-btn" data-value="Just Exploring">Just exploring</button>
             </div>
             <input type="hidden" name="focus_areas" id="focusAreasInput" value="General Inquiry">
@@ -102,6 +108,18 @@ body_class: page-contact
       </div>
 
       <aside class="contact-info-col reveal">
+        {% if site.booking_url and site.booking_url != "" %}
+        <div class="info-block">
+          <div class="mono info-label">BOOK DIRECTLY</div>
+          <div class="info-value">20-Min Architecture Call</div>
+          <div class="info-sub">Skip the email back-and-forth and grab a slot directly with a senior engineer.</div>
+          <a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm" style="margin-top: 16px;">
+            <span>Schedule a call</span>
+            <span class="arrow" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+        {% endif %}
+
         <div class="info-block">
           <div class="mono info-label">PREFER EMAIL?</div>
           <div class="info-email-row">
@@ -111,10 +129,27 @@ body_class: page-contact
         </div>
 
         <div class="info-block">
+          <div class="mono info-label">POPULAR STARTING POINTS</div>
+          <div class="info-sub" style="margin-top: 0;">
+            <strong>2-Week Agent Sprint</strong> — Ship one production agent wired into your tools.<br>
+            <strong>AWS &amp; Private AI Sprint</strong> — Bedrock, VPC/IAM &amp; cloud app MVP inside your AWS.
+          </div>
+        </div>
+
+        <div class="info-block">
           <div class="mono info-label">BASED IN</div>
           <div class="info-value">Salt Lake City, Utah</div>
           <div class="info-sub">Working with teams across Utah and worldwide</div>
         </div>
+
+        {% if site.linkedin_url and site.linkedin_url != "" %}
+        <div class="info-block">
+          <div class="mono info-label">CONNECT</div>
+          <div class="info-links">
+            <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+          </div>
+        </div>
+        {% endif %}
       </aside>
     </div>
   </div>

@@ -1374,6 +1374,161 @@ p {
 }
 
 /* ==========================================================================
+   FIXED-SCOPE STARTER SPRINTS
+   ========================================================================== */
+.sprints-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sprint-card {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 36px;
+  border-radius: 20px;
+  border: 1px solid var(--line-light-strong);
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+.sprint-card-dark {
+  background: var(--obsidian);
+  border-color: var(--line-dark-strong);
+  color: var(--chalk);
+}
+
+.sprint-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.sprint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+}
+
+.sprint-card-dark .sprint-badge {
+  color: var(--chalk-muted);
+}
+
+.sprint-timeline {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-light-strong);
+  color: var(--ink);
+}
+
+.sprint-card-dark .sprint-timeline {
+  border-color: rgba(232, 69, 44, 0.5);
+  background: rgba(232, 69, 44, 0.12);
+  color: var(--chalk);
+}
+
+.sprint-card h3 {
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  margin-bottom: 14px;
+}
+
+.sprint-desc {
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  margin-bottom: 26px;
+}
+
+.sprint-card-dark .sprint-desc {
+  color: var(--chalk-muted);
+}
+
+.sprint-deliverables-label {
+  color: var(--accent);
+  font-size: 0.69rem;
+  margin-bottom: 12px;
+}
+
+.sprint-list {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sprint-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.sprint-card-dark .sprint-list li {
+  color: var(--chalk);
+}
+
+.sprint-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.sprint-footer {
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sprint-card-dark .sprint-footer {
+  border-top-color: var(--line-dark);
+}
+
+.sprint-fit {
+  color: var(--ink-dim);
+  font-size: 0.68rem;
+}
+
+.sprint-card-dark .sprint-fit {
+  color: var(--chalk-dim);
+}
+
+/* Selected Sprint Banner on Contact Page */
+.offer-banner {
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 69, 44, 0.4);
+  background: rgba(232, 69, 44, 0.06);
+}
+
+.offer-banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.offer-banner p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
    SELECTED WORK ROWS
    ========================================================================== */
 .work-rows {
@@ -2587,6 +2742,7 @@ p {
    ========================================================================== */
 @media (max-width: 1024px) {
   .section-head-split,
+  .sprints-grid,
   .iso-explorer,
   .about-grid,
   .service-pillars,
@@ -2667,6 +2823,7 @@ p {
   }
 
   .service-cell { padding: 30px 22px; }
+  .sprint-card { padding: 28px 22px; }
 
   .process-col + .process-col {
     padding-left: 0;

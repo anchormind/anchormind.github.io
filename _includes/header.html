@@ -11,8 +11,9 @@
     </a>
 
     <nav class="site-nav" aria-label="Primary">
+      <a href="{{ site.baseurl }}/#sprints" class="nav-link">Starter Sprints</a>
       <a href="{{ site.baseurl }}/#services" class="nav-link {% if page.url contains '/services' %}is-active{% endif %}">Services</a>
-      <a href="{{ site.baseurl }}/#ai-integration" class="nav-link">Agents &amp; AI</a>
+      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="nav-link {% if page.url contains '/aws-and-private-ai' %}is-active{% endif %}">AWS &amp; AI</a>
       <a href="{{ site.baseurl }}/work/" class="nav-link {% if page.url contains '/work' %}is-active{% endif %}">Work</a>
       <a href="{{ site.baseurl }}/blog/" class="nav-link {% if page.url contains '/blog' or page.layout == 'post' %}is-active{% endif %}">Writing</a>
       <a href="{{ site.baseurl }}/contact/" class="nav-link {% if page.url contains '/contact' %}is-active{% endif %}">Contact</a>
@@ -35,8 +36,9 @@
   <div class="mobile-drawer-inner">
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="{{ site.baseurl }}/" class="mobile-link {% if page.url == '/' %}is-active{% endif %}">Home</a>
+      <a href="{{ site.baseurl }}/#sprints" class="mobile-link">Starter Sprints</a>
       <a href="{{ site.baseurl }}/#services" class="mobile-link">Services</a>
-      <a href="{{ site.baseurl }}/#ai-integration" class="mobile-link">Agents &amp; AI</a>
+      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="mobile-link {% if page.url contains '/aws-and-private-ai' %}is-active{% endif %}">AWS &amp; AI</a>
       <a href="{{ site.baseurl }}/work/" class="mobile-link {% if page.url contains '/work' %}is-active{% endif %}">Work</a>
       <a href="{{ site.baseurl }}/blog/" class="mobile-link {% if page.url contains '/blog' or page.layout == 'post' %}is-active{% endif %}">Writing</a>
       <a href="{{ site.baseurl }}/contact/" class="mobile-link {% if page.url contains '/contact' %}is-active{% endif %}">Contact</a>
