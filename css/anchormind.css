@@ -1529,6 +1529,401 @@ p {
 }
 
 /* ==========================================================================
+   WORKSHOP PORTFOLIO PAGE (BUILDER'S WORKSHOP)
+   ========================================================================== */
+.workshop-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.case-entry.is-hidden {
+  display: none !important;
+}
+
+.ws-feature {
+  border-radius: 24px;
+  padding: 40px 42px 44px;
+  border: 1px solid var(--line-light-strong);
+  background: var(--paper-card);
+}
+
+.ws-dark {
+  background: var(--obsidian);
+  border-color: var(--line-dark-strong);
+  color: var(--chalk);
+}
+
+.ws-warm {
+  background: linear-gradient(155deg, #f9f6ee 0%, #efe9dc 100%);
+  border-color: var(--line-light-strong);
+}
+
+.ws-feature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.ws-dark .ws-feature-head {
+  border-bottom-color: var(--line-dark);
+}
+
+.ws-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-muted);
+}
+
+.ws-dark .ws-kicker {
+  color: var(--chalk-muted);
+}
+
+.ws-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.ws-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ws-facts span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-light-strong);
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+}
+
+.ws-dark .ws-facts span {
+  border-color: var(--line-dark-strong);
+  color: var(--chalk-muted);
+}
+
+.ws-feature-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.18fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ws-split-mobile {
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.ws-copy h2 {
+  font-size: clamp(1.9rem, 3vw, 2.55rem);
+  margin-bottom: 18px;
+}
+
+.ws-story {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.ws-dark .ws-story {
+  color: var(--chalk-muted);
+}
+
+.ws-story code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--paper-sand);
+  color: var(--ink);
+}
+
+.ws-tradeoff {
+  margin: 22px 0 26px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border-left: 3px solid var(--accent);
+  background: rgba(17, 18, 21, 0.045);
+}
+
+.ws-tradeoff-dark {
+  background: rgba(245, 243, 236, 0.045);
+}
+
+.ws-tradeoff-label {
+  color: var(--accent);
+  font-size: 0.66rem;
+  margin-bottom: 6px;
+}
+
+.ws-tradeoff p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.ws-tradeoff-dark p {
+  color: var(--chalk);
+}
+
+.ws-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Browser Frame for Real AWS Screenshot */
+.ws-browser-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark-strong);
+  background: #0e1118;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+
+.ws-browser-bar,
+.ws-artifact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  background: #141821;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--chalk-dim);
+}
+
+.ws-url {
+  font-size: 0.64rem;
+  color: var(--chalk-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.ws-dots i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(245, 243, 236, 0.22);
+}
+
+.ws-dots i:first-child { background: #e8452c; }
+
+.ws-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 2-Column Builder Pair */
+.ws-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.ws-card {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 34px 32px;
+  border-radius: 22px;
+  border: 1px solid var(--line-light-strong);
+  background: var(--paper-card);
+}
+
+.ws-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 22px;
+}
+
+.ws-card h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  margin: 24px 0 14px;
+}
+
+/* Real Technical Artifacts inside Cards (macOS Swift + Split Runtime) */
+.ws-artifact {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: var(--obsidian);
+  color: var(--chalk);
+}
+
+.ws-mac-body {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  min-height: 186px;
+}
+
+.ws-file-tree {
+  padding: 16px;
+  border-right: 1px solid var(--line-dark);
+  background: #0e1118;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.68rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--chalk-dim);
+}
+
+.ws-file-tree .tree-head {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.ws-file-tree .is-hi {
+  color: var(--chalk);
+  font-weight: 500;
+}
+
+.ws-md-preview {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.md-pill {
+  font-size: 0.6rem;
+  color: #86efac;
+}
+
+.md-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--chalk);
+}
+
+.ws-md-preview p {
+  font-size: 0.82rem;
+  color: var(--chalk-muted);
+  line-height: 1.5;
+}
+
+.md-foot {
+  font-size: 0.6rem;
+  color: var(--chalk-dim);
+  padding-top: 8px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.ws-code-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px;
+  min-height: 186px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.code-col {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-dark);
+  background: #121620;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--chalk-muted);
+}
+
+.code-col.is-aws {
+  border-color: rgba(232, 69, 44, 0.55);
+  background: rgba(232, 69, 44, 0.09);
+  color: var(--chalk);
+}
+
+.code-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.code-arrow {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.ws-card-foot {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Staggered Real Mobile Phone Frames */
+.ws-phones {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 6px;
+}
+
+.ws-phone {
+  margin: 0;
+  width: 220px;
+  border-radius: 28px;
+  padding: 8px;
+  background: #15171c;
+  box-shadow: 0 24px 50px rgba(17, 18, 21, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ws-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 21px;
+}
+
+.ws-phone-back {
+  margin-top: 34px;
+}
+
+/* ==========================================================================
    SELECTED WORK ROWS
    ========================================================================== */
 .work-rows {
@@ -2111,7 +2506,7 @@ p {
   border-top: 1px solid var(--line-light-strong);
 }
 
-.case-entry {
+.case-index .case-entry {
   display: grid;
   grid-template-columns: 240px 1fr 165px;
   gap: 32px;
@@ -2186,7 +2581,7 @@ p {
   padding-top: 6px;
 }
 
-.btn-inspect {
+.btn-inspect:not(.btn) {
   padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid var(--line-light-strong);
@@ -2194,7 +2589,7 @@ p {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-.btn-inspect:hover {
+.btn-inspect:not(.btn):hover {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
@@ -2743,6 +3138,8 @@ p {
 @media (max-width: 1024px) {
   .section-head-split,
   .sprints-grid,
+  .ws-feature-split,
+  .ws-pair,
   .iso-explorer,
   .about-grid,
   .service-pillars,
@@ -2752,7 +3149,7 @@ p {
     gap: 36px;
   }
 
-  .case-entry {
+  .case-index .case-entry {
     grid-template-columns: 1fr;
     gap: 20px;
   }
@@ -2824,6 +3221,15 @@ p {
 
   .service-cell { padding: 30px 22px; }
   .sprint-card { padding: 28px 22px; }
+  .ws-feature { padding: 28px 20px; }
+  .ws-card { padding: 26px 20px; }
+  .ws-mac-body,
+  .ws-code-body { grid-template-columns: 1fr; }
+  .ws-file-tree { border-right: none; border-bottom: 1px solid var(--line-dark); }
+  .code-arrow { display: none; }
+  .ws-phones { gap: 12px; }
+  .ws-phone { width: 47%; max-width: 190px; }
+  .ws-phone-back { margin-top: 18px; }
 
   .process-col + .process-col {
     padding-left: 0;
@@ -2849,7 +3255,7 @@ p {
   }
 
   .writing-row,
-  .case-entry {
+  .case-index .case-entry {
     grid-template-columns: 1fr;
     gap: 14px;
   }

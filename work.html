@@ -1,263 +1,312 @@
 ---
 layout: default
-title: Selected Work & Reference Architectures
-description: "Production AI agent skill platforms, autonomous research agents, durable workflows, headless eCommerce storefronts, and custom web architectures engineered by Anchormind."
-keywords: "Anchormind work, AI agent architectures, MCP servers, workflow automation case studies, headless eCommerce, Utah software engineering"
+title: Work — Builder's Workshop
+description: "Real software built in Anchormind's Salt Lake City workshop: a private AWS Bedrock triage agent, a zero-bot macOS meeting transcriber, a Next.js + AWS Lambda SaaS platform, and an offline-first mobile app."
+keywords: "Anchormind portfolio, AWS Bedrock agent demo, native macOS Swift app, Next.js AWS Lambda SaaS, Expo React Native app, Salt Lake City software studio"
 permalink: /work/
 body_class: page-work
 ---
 
 <section class="sub-hero">
   <div class="container">
-    <div class="section-tag mono">SELECTED WORK &amp; ARCHITECTURES</div>
+    <div class="section-tag mono">SHIPPED SYSTEMS &amp; LAB BUILDS</div>
     <h1 class="sub-title">
-      Websites, software &amp; AI<br>built to <em class="serif-italic">last.</em>
+      Real software we built—<br>and <em class="serif-italic">why</em> we built it that way.
     </h1>
     <p class="sub-lead">
-      Representative platforms, custom storefronts, and production AI architectures designed and shipped by our team. Select any system to inspect its full technical specification.
+      No mystery enterprise logos, no stock wireframes, no buzzword case studies. Here are four actual systems built in our Salt Lake City workshop—what we kept simple, what we refused to hand to an LLM, and the engineering trade-offs behind each one.
     </p>
 
     <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
-      <button type="button" class="filter-tab is-active" data-filter="all">All</button>
-      <button type="button" class="filter-tab" data-filter="ai">Agents &amp; Skills</button>
-      <button type="button" class="filter-tab" data-filter="web">Web &amp; eCommerce</button>
-      <button type="button" class="filter-tab" data-filter="automation">Workflows &amp; Infra</button>
+      <button type="button" class="filter-tab is-active" data-filter="all">All builds (4)</button>
+      <button type="button" class="filter-tab" data-filter="aws-ai">AWS &amp; AI</button>
+      <button type="button" class="filter-tab" data-filter="apps">Desktop &amp; Mobile</button>
+      <button type="button" class="filter-tab" data-filter="saas">Web &amp; SaaS</button>
     </div>
   </div>
 </section>
 
 <section class="section-pad section-tight-top">
   <div class="container">
-    <div class="case-index" id="caseGrid">
+    <div class="workshop-feed" id="caseGrid">
 
-      <article class="case-entry reveal" id="aws-private-bedrock-agent" data-category="ai"
+      <!-- ================================================================
+           01. FLAGSHIP WIDE FEATURE — PRIVATE AWS BEDROCK AGENT (REAL SCREENSHOT)
+           ================================================================ -->
+      <article class="case-entry ws-feature ws-dark reveal" id="aws-private-bedrock-agent" data-category="aws-ai"
         data-title="Private AI Document & Ops Triage Agent on AWS"
-        data-tag="AWS / PRIVATE BEDROCK"
-        data-challenge="Mid-market finance and operations teams wanted automated invoice, PO, and vendor email triage—but security and compliance policies blocked sending sensitive documents to third-party AI SaaS platforms."
-        data-architecture="Engineered a zero-leak intake pipeline deployed completely inside the client's own AWS VPC: KMS-encrypted S3 intake, VPC PrivateLink routing to Amazon Bedrock Converse API, deterministic Lambda policy guardrails (spend ceilings, PO matching, ACH/wire change fraud detection, duplicate checks), Step Functions WaitForTaskToken Slack approval gates, and a SHA-256 hash-chained DynamoDB audit ledger provisioned via Terraform."
-        data-outcomes="100% VPC-isolated execution inside the client's AWS account with zero third-party data retention|6 deterministic policy guardrails catching wire-fraud changes, missing POs, and spend limits before any ERP write|Sub-$0.003 per-document Bedrock inference cost with tamper-evident audit logging"
-        data-stack="Amazon Bedrock,AWS VPC PrivateLink,Step Functions,Lambda,S3 KMS,DynamoDB,Terraform">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <rect x="18" y="20" width="224" height="110" rx="10" stroke="rgba(232,69,44,0.45)" stroke-dasharray="4 4" stroke-width="1.2"/>
-            <text x="30" y="36" fill="rgba(245,243,236,0.55)" font-family="IBM Plex Mono,monospace" font-size="8">CLIENT AWS VPC · PRIVATELINK</text>
-            <rect x="28" y="58" width="44" height="34" rx="6" stroke="rgba(245,243,236,0.34)" stroke-width="1.2"/>
-            <text x="50" y="78" text-anchor="middle" fill="#f5f3ec" font-family="IBM Plex Mono,monospace" font-size="8">S3 KMS</text>
-            <rect x="92" y="54" width="60" height="42" rx="7" stroke="#e8452c" stroke-width="1.6" fill="rgba(232,69,44,0.12)"/>
-            <text x="122" y="73" text-anchor="middle" fill="#f5f3ec" font-family="IBM Plex Mono,monospace" font-size="8">BEDROCK</text>
-            <text x="122" y="85" text-anchor="middle" fill="#e8452c" font-family="IBM Plex Mono,monospace" font-size="7">+ GUARD</text>
-            <rect x="172" y="58" width="58" height="34" rx="6" stroke="rgba(245,243,236,0.42)" stroke-width="1.2"/>
-            <text x="201" y="78" text-anchor="middle" fill="#f5f3ec" font-family="IBM Plex Mono,monospace" font-size="8">SFN GATE</text>
-            <path d="M72 75 H92 M152 75 H172" stroke="rgba(245,243,236,0.45)" stroke-width="1.4"/>
-          </svg>
+        data-tag="BUILD 01 · AWS BEDROCK & STEP FUNCTIONS"
+        data-challenge="Finance and operations teams want AI triaging messy invoices, POs, and vendor emails—until Legal asks where those PDFs go and what happens if a prompt hallucinates a payment approval."
+        data-architecture="Everything stays inside the client's AWS VPC: KMS-encrypted S3 intake, VPC PrivateLink to Amazon Bedrock Converse API (~$0.002/doc, zero data retention), six deterministic policy validators in Lambda (spend limits, PO match, vendor allowlist, ACH/wire change fraud guard, confidence floor, duplicate check), Step Functions WaitForTaskToken pausing execution until Finance clicks Approve or Reject in Slack, and a SHA-256 hash-chained DynamoDB audit ledger provisioned via Terraform."
+        data-outcomes="Traffic never leaves the client AWS VPC — zero third-party AI SaaS retention|Catches wire-routing fraud changes, missing POs, and >$10k spend limits in plain code before any ERP write|Routine clean invoices under $5k auto-sync end-to-end; risky ones pause safely for a Slack click|Delivered with deployable Terraform IaC (KMS, PrivateLink VPCE, least-privilege IAM, Step Functions)"
+        data-stack="Amazon Bedrock,VPC PrivateLink,Step Functions,AWS Lambda,S3 + KMS,DynamoDB,Terraform">
+
+        <div class="ws-feature-head">
+          <div class="ws-kicker mono">
+            <span class="ws-index">01</span>
+            <span>AWS &amp; PRIVATE AI · LIVE REFERENCE SYSTEM</span>
+          </div>
+          <div class="ws-facts mono">
+            <span>~$0.002 / DOC</span>
+            <span>VPC PRIVATELINK</span>
+            <span>TERRAFORM IAC</span>
+          </div>
         </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> AWS / PRIVATE BEDROCK</div>
-          <h2>Private AI Document &amp; Ops Triage Agent on AWS</h2>
-          <p>Zero-leak S3 + Amazon Bedrock VPC PrivateLink agent with deterministic policy guardrails, Step Functions Slack approval gates, and Terraform IaC.</p>
-          <div class="case-stack mono"><span>AWS Bedrock</span><span>VPC PrivateLink</span><span>Step Functions</span><span>Terraform</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
+
+        <div class="ws-feature-split">
+          <div class="ws-copy">
+            <h2>Private AWS Document &amp; Ops Triage Agent</h2>
+            <p class="ws-story">
+              Most teams don't skip AI agents because the models aren't smart enough. They skip them because Legal won't let customer invoices touch a third-party SaaS wrapper—and nobody sane wants an LLM holding write access to their ERP.
+            </p>
+            <p class="ws-story">
+              We built a zero-leak pipeline that runs completely inside a client's own AWS account. When a $18,450 machining invoice shows up with a missing PO and a "we switched banks" note, Bedrock extracts the fields, boring code flags all three violations, and Step Functions freezes the run until Finance clicks Approve or Reject in Slack.
+            </p>
+
+            <div class="ws-tradeoff ws-tradeoff-dark">
+              <div class="mono ws-tradeoff-label">THE TRADE-OFF WE MADE</div>
+              <p>We kept financial policy completely out of the prompt. LLMs parse messy documents; deterministic code enforces money and fraud rules; humans own the final click.</p>
+            </div>
+
+            <div class="ws-actions">
+              <button type="button" class="btn btn-light btn-inspect">
+                <span>Inspect architecture &amp; Terraform</span>
+                <span class="arrow" aria-hidden="true">&#8599;</span>
+              </button>
+              <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn-outline-light">
+                <span>Deploy this in 2–4 weeks</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ws-browser-frame">
+            <div class="ws-browser-bar">
+              <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono ws-url">aws-private-agent · us-west-2 · paused at human gate</span>
+            </div>
+            <img src="{{ site.baseurl }}/img/work/aws-agent-demo.png"
+                 alt="Live interface of Anchormind's Private AWS Document Triage Agent showing 6-stage Step Functions execution paused at the Slack human approval gate on a flagged $18,450 invoice"
+                 class="ws-shot"
+                 width="1440" height="940" loading="eager">
+          </div>
         </div>
       </article>
 
-      <article class="case-entry reveal" id="agent-skills-platform" data-category="ai"
-        data-title="Enterprise Agent Skills & MCP Platform"
-        data-tag="AGENTS / SKILLS"
-        data-challenge="Engineering and operations teams were rewriting fragmented prompts across tools, causing inconsistent outputs, duplicated logic, and unvalidated tool calls across internal APIs."
-        data-architecture="Architected a version-controlled repository of modular domain skills (structured instruction specs, typed MCP tool servers, deterministic validators, and automated regression evals) consumable across Claude, OpenAI, Gemini, and custom internal agents."
-        data-outcomes="Single versioned skill catalog shared across engineering and ops agents|Strict JSON schema & RBAC validation on every MCP tool invocation|Automated CI eval suite verifying skill accuracy before every release"
-        data-stack="Agent Skills,MCP Servers,TypeScript,Python,Eval Harness,OpenTelemetry">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <rect x="20" y="24" width="64" height="30" rx="6" stroke="rgba(245,243,236,0.28)" stroke-width="1.2"/>
-            <rect x="20" y="62" width="64" height="30" rx="6" stroke="rgba(245,243,236,0.28)" stroke-width="1.2"/>
-            <rect x="20" y="100" width="64" height="30" rx="6" stroke="rgba(245,243,236,0.28)" stroke-width="1.2"/>
-            <rect x="108" y="48" width="64" height="54" rx="8" stroke="#e8452c" stroke-width="1.6" fill="rgba(232,69,44,0.1)"/>
-            <circle cx="220" cy="48" r="14" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-            <circle cx="220" cy="102" r="14" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-            <path d="M84 39 H96 V75 H108 M84 77 H108 M84 115 H96 V75 M172 64 L206 48 M172 86 L206 102" stroke="rgba(245,243,236,0.35)" stroke-width="1.2"/>
-            <text x="140" y="79" text-anchor="middle" fill="#f5f3ec" font-family="IBM Plex Mono,monospace" font-size="9">MCP</text>
-          </svg>
+      <!-- ================================================================
+           02 & 03. TWO-COLUMN BUILDER'S WORKBENCH (MACOS SWIFT + SAAS AWS)
+           ================================================================ -->
+      <div class="ws-pair">
+
+        <!-- 02. NOTETAKER (NATIVE MACOS SWIFT APP) -->
+        <article class="case-entry ws-card reveal" id="notetaker-macos" data-category="apps"
+          data-title="Notetaker — Zero-Bot Native macOS Meeting Transcriber"
+          data-tag="BUILD 02 · NATIVE MACOS & LOCAL AI"
+          data-challenge="Every commercial meeting notetaker drops an awkward 'AI Bot has joined the call' participant into client Zoom and Teams meetings—and uploads private call recordings to third-party servers."
+          data-architecture="Built a small native Apple Silicon macOS app in Swift (macOS 15+) that captures microphone and system audio directly via ScreenCaptureKit, filters speaker bleed with a custom Swift EchoFilter, runs 100% local on-device transcription with Parakeet TDT v3 (~470 MB model downloaded once), detects active speakers and automatically captures shared presentation slides from Zoom/Teams, and synthesizes rough notes + transcript + slides into clean local Markdown files in ~/Documents/Notetaker using Claude, Gemini, or Kiro (keys stored in macOS Keychain)."
+          data-outcomes="Zero bots ever join your Zoom or Microsoft Teams calls|100% on-device speech transcription on Apple Silicon via Parakeet TDT v3|Automatic slide capture + Zoom speaker detection written in native Swift|Plain Markdown files on your Mac — no proprietary cloud vault or subscription"
+          data-stack="Swift,macOS 15+,Apple Silicon,Parakeet TDT v3,Claude / Gemini,macOS Keychain">
+
+          <div class="ws-card-top mono">
+            <span class="ws-index">02</span>
+            <span>NATIVE MACOS · LOCAL AI</span>
+          </div>
+
+          <!-- Real Swift Artifact Preview -->
+          <div class="ws-artifact ws-artifact-mac">
+            <div class="ws-artifact-bar">
+              <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">Notetaker.app · ~/Documents/Notetaker</span>
+            </div>
+            <div class="ws-mac-body">
+              <div class="ws-file-tree mono">
+                <div class="tree-head">SOURCES/NOTETAKER/</div>
+                <div>Recorder.swift</div>
+                <div>EchoFilter.swift</div>
+                <div class="is-hi">ZoomSpeakerDetector.swift</div>
+                <div class="is-hi">SlideCapture.swift</div>
+                <div>Services.swift</div>
+              </div>
+              <div class="ws-md-preview">
+                <div class="mono md-pill">NO BOT IN CALL · LOCAL PARAKEET TDT V3</div>
+                <div class="md-title">2026-12-18 · Architecture Sync.md</div>
+                <p>Mic + system audio transcribed on-device. 4 Zoom slides captured automatically and folded into clean Markdown notes via Claude.</p>
+                <div class="mono md-foot">KEYCHAIN API KEYS · 0 CLOUD RECORDINGS</div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Notetaker: A Meeting App With Zero Bots in the Call</h3>
+          <p class="ws-story">
+            Nothing kills a candid client conversation faster than <em>"Recording Bot has joined."</em> We built a tiny native Apple Silicon macOS app in Swift that records your mic and system audio quietly, strips speaker echo, transcribes locally with Parakeet TDT v3, snaps shared Zoom/Teams slides automatically, and drops clean Markdown straight into <code>~/Documents/Notetaker</code>.
+          </p>
+
+          <div class="ws-tradeoff">
+            <div class="mono ws-tradeoff-label">WHY WE BUILT IT THIS WAY</div>
+            <p>Local on-device transcription + plain Markdown files on disk means sensitive client calls never sit in somebody else's SaaS database.</p>
+          </div>
+
+          <div class="ws-card-foot">
+            <div class="case-stack mono"><span>Swift</span><span>macOS 15</span><span>Parakeet TDT v3</span><span>Claude / Gemini</span></div>
+            <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
+          </div>
+        </article>
+
+        <!-- 03. PUBLISHING & LITERARY AGENT SAAS (ANONYMIZED LITARC) -->
+        <article class="case-entry ws-card reveal" id="publishing-saas-aws" data-category="saas"
+          data-title="Publishing & Literary Agent SaaS on Next.js + AWS Bedrock Lambdas"
+          data-tag="BUILD 03 · FULL-STACK SAAS & AWS LAMBDA"
+          data-challenge="A two-sided publishing platform for authors and literary agents needed fast interactive discovery, manuscript queries, messaging, and Stripe billing—alongside heavy Python AI manuscript-to-agent match scoring that didn't belong inside the web runtime."
+          data-architecture="Engineered a Next.js App Router application backed by Neon PostgreSQL with linear Drizzle SQL migrations, Clerk authentication, Stripe billing, Resend transactional email, and PostHog environment-aware feature flags—paired with isolated Python AWS Lambdas (scoreSubmissionAgentMatch, suggestCompTitles) running Amazon Bedrock under least-privilege IAM roles, with suffixed staging Lambda clones so prompt changes are tested in isolation before touching production."
+          data-outcomes="Clean runtime split: fast Next.js web deploys decoupled from Python AWS Bedrock Lambdas|Suffixed staging Lambda deploys let the team test new AI scoring prompts safely without touching prod|Linear, reviewable Drizzle SQL migrations with zero schema drift across Neon branches|Full SaaS plumbing: Clerk auth, Stripe subscriptions, S3 manuscript storage, and PostHog flags"
+          data-stack="Next.js,TypeScript,Drizzle + Neon Postgres,Python AWS Lambda,Amazon Bedrock,Stripe,Clerk">
+
+          <div class="ws-card-top mono">
+            <span class="ws-index">03</span>
+            <span>FULL-STACK SAAS · AWS LAMBDA</span>
+          </div>
+
+          <!-- Real Split-Runtime System Notebook Preview -->
+          <div class="ws-artifact ws-artifact-code">
+            <div class="ws-artifact-bar">
+              <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mono">split-runtime · web vs aws-lambdas</span>
+            </div>
+            <div class="ws-code-body mono">
+              <div class="code-col">
+                <span class="code-label">WEB PRODUCT (NEXT.JS)</span>
+                <div>app/api/* · Clerk · Stripe</div>
+                <div>Drizzle SQL → Neon Postgres</div>
+                <div>PostHog env feature flags</div>
+              </div>
+              <div class="code-arrow" aria-hidden="true">&#8644;</div>
+              <div class="code-col is-aws">
+                <span class="code-label">ISOLATED PYTHON AWS LAMBDAS</span>
+                <div>scoreSubmissionAgentMatch</div>
+                <div>suggestCompTitles (Bedrock)</div>
+                <div>deploy -- &lt;id&gt; staging-suffix</div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Publishing &amp; Literary Agent SaaS</h3>
+          <p class="ws-story">
+            When a SaaS app mixes fast web workflows (discovery, manuscript queries, messaging, Stripe billing) with heavy Python AI scoring, cramming both into one runtime turns every deploy into a headache. We kept the product in Next.js + Drizzle/Neon and isolated Bedrock scoring in dedicated Python AWS Lambdas.
+          </p>
+
+          <div class="ws-tradeoff">
+            <div class="mono ws-tradeoff-label">THE TRADE-OFF WE MADE</div>
+            <p>Deploying Lambdas separately via AWS CLI with suffixed staging clones keeps web builds fast and lets AI prompt experiments run under isolated Bedrock IAM roles.</p>
+          </div>
+
+          <div class="ws-card-foot">
+            <div class="case-stack mono"><span>Next.js</span><span>Drizzle</span><span>AWS Lambda</span><span>Bedrock</span><span>Stripe</span></div>
+            <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================================================================
+           04. WARM TACTILE MOBILE SHOWCASE — REAL APP SCREENS!
+           ================================================================ -->
+      <article class="case-entry ws-feature ws-warm reveal" id="kids-lunch-planner" data-category="apps"
+        data-title="Kids Lunch Box Planner — Offline-First iOS, Android & Web App"
+        data-tag="BUILD 04 · CROSS-PLATFORM MOBILE & LOCAL MEMORY"
+        data-challenge="Busy weekday mornings don't want another cloud login, subscription wall, or hallucinating recipe chatbot—just a fast, tactile weekly lunch grid shared across iPhone and Android that builds a real grocery checklist."
+        data-architecture="Engineered a single Expo / React Native codebase targeting iOS, Android, and Web with zero backend dependencies. Data persists locally via AsyncStorage, paired with a learned dish-to-ingredients memory: enter a dish like 'Avocado Pasta' or 'Chicken Kati Roll' and the app recognizes it, checks what's already on your grocery list, and offers to add only the missing ingredients—updating its local library whenever you tweak a home recipe."
+        data-outcomes="One clean React Native / Expo codebase shipping to iOS, Android APK (EAS Build), and Web|Works 100% offline with zero accounts, zero tracking, and instant load at 7:00 AM|Local dish-to-grocery memory learns your family's actual recipes instead of guessing from web scrapes|Purposeful 'Tomorrow's Lunch' spotlight that rolls over automatically after 7:30 AM"
+        data-stack="Expo,React Native,TypeScript,EAS Build,Offline-First Storage">
+
+        <div class="ws-feature-head">
+          <div class="ws-kicker mono">
+            <span class="ws-index">04</span>
+            <span>IOS · ANDROID · WEB · ZERO-CLOUD CRAFT</span>
+          </div>
+          <div class="ws-facts mono">
+            <span>ONE EXPO CODEBASE</span>
+            <span>100% OFFLINE</span>
+            <span>ZERO ACCOUNTS</span>
+          </div>
         </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> AGENTS / SKILLS</div>
-          <h2>Enterprise Agent Skills &amp; MCP Platform</h2>
-          <p>Modular library of reusable domain skills, typed MCP tool servers, and CI-backed evaluation harnesses powering reliable internal agents.</p>
-          <div class="case-stack mono"><span>Agent Skills</span><span>MCP</span><span>TypeScript</span><span>Evals</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
+
+        <div class="ws-feature-split ws-split-mobile">
+          <div class="ws-copy">
+            <h2>Kids Lunch Box Planner</h2>
+            <p class="ws-story">
+              Not every piece of software needs a cloud cluster and an LLM. We turned a paper weekly lunch template into a single Expo app that runs identically on iPhone, Android, and Web—completely offline, with zero logins.
+            </p>
+            <p class="ws-story">
+              Type a main dish like <em>Avocado Pasta</em> or <em>Chicken Kati Roll</em>, and a tiny local memory checks which ingredients are missing from your two-column grocery checklist. Tweak a dish once, and it remembers your family's exact version forever.
+            </p>
+
+            <div class="ws-tradeoff">
+              <div class="mono ws-tradeoff-label">WHY WE SKIPPED AN AI / RECIPE API</div>
+              <p>Shipping an API key inside a client-only app is sloppy security—and generic web recipes are almost always wrong for how real families cook at home.</p>
+            </div>
+
+            <div class="ws-actions">
+              <button type="button" class="btn btn-dark btn-inspect">
+                <span>Inspect architecture notes</span>
+                <span class="arrow" aria-hidden="true">&#8599;</span>
+              </button>
+              <a href="{{ site.baseurl }}/contact/" class="btn btn-outline">
+                <span>Build a custom app</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ws-phones">
+            <figure class="ws-phone ws-phone-front">
+              <img src="{{ site.baseurl }}/img/work/lunch-planner-tomorrow.png"
+                   alt="Kids Lunch Box Planner mobile app showing Tomorrow's Lunch spotlight with snacks checklist and weekly menu peek"
+                   width="390" height="760" loading="lazy">
+            </figure>
+            <figure class="ws-phone ws-phone-back">
+              <img src="{{ site.baseurl }}/img/work/lunch-planner-week.png"
+                   alt="Kids Lunch Box Planner weekly lunch grid showing Monday Avocado Pasta and Tuesday Chicken Kati Roll"
+                   width="390" height="760" loading="lazy">
+            </figure>
+          </div>
         </div>
       </article>
 
-      <article class="case-entry reveal" id="research-swarm" data-category="ai"
-        data-title="Autonomous Research & Knowledge Agents"
-        data-tag="MULTI-AGENT / RAG"
-        data-challenge="Teams spent hours manually reconciling internal documents, live market feeds, and legacy databases—with inconsistent citation accuracy and strict confidentiality requirements."
-        data-architecture="Engineered a private multi-agent research system combining hybrid lexical + vector retrieval, document-level RBAC access controls enforced prior to scoring, and strict claim-to-source provenance verification."
-        data-outcomes="Zero-data-retention private deployment grounded in company data|Document-level access permissions enforced before retrieval|Verifiable inline citations linked directly to source passages"
-        data-stack="Claude,MCP,Python,pgvector,Hybrid BM25,OpenTelemetry">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <path d="M36 75 H86 M86 75 C112 75 112 38 140 38 H186 M86 75 C112 75 112 112 140 112 H186 M186 38 C206 38 206 75 224 75 M186 112 C206 112 206 75 224 75" stroke="rgba(245,243,236,0.34)" stroke-width="1.3"/>
-            <circle cx="36" cy="75" r="7" fill="#e8452c"/>
-            <circle cx="86" cy="75" r="5" fill="#f5f3ec"/>
-            <circle cx="140" cy="38" r="6" stroke="#e8452c" stroke-width="1.5" fill="#0b0d11"/>
-            <circle cx="140" cy="112" r="6" stroke="#f5f3ec" stroke-width="1.4" fill="#0b0d11"/>
-            <circle cx="224" cy="75" r="8" stroke="#e8452c" stroke-width="1.6" fill="rgba(232,69,44,0.18)"/>
-          </svg>
-        </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> MULTI-AGENT / RAG</div>
-          <h2>Autonomous Research &amp; Knowledge Agents</h2>
-          <p>Permission-aware multi-agent system synthesizing internal documents, knowledge bases, and live feeds with verifiable source citations.</p>
-          <div class="case-stack mono"><span>MCP</span><span>pgvector</span><span>BM25</span><span>Python</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
-        </div>
-      </article>
+    </div>
+  </div>
+</section>
 
-      <article class="case-entry reveal" id="commerce-platform" data-category="web"
-        data-title="Headless eCommerce & Fitment Storefront"
-        data-tag="WEB / ECOMMERCE"
-        data-challenge="A growing specialty manufacturer outgrew a sluggish template store that couldn't handle complex compatibility filtering, live warehouse inventory, or fast mobile checkout."
-        data-architecture="Designed and engineered a custom headless storefront paired with structured catalog search, real-time ERP inventory synchronization, interactive fitment navigation, and SEO-preserved URL migration."
-        data-outcomes="Sub-second page transitions and mobile-first checkout flow|Live two-way catalog and inventory sync with ERP|Zero search ranking loss across thousands of product URLs"
-        data-stack="TypeScript,Next.js,Headless Commerce,PostgreSQL,Technical SEO">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <rect x="26" y="22" width="142" height="106" rx="8" stroke="rgba(245,243,236,0.3)" stroke-width="1.2"/>
-            <line x1="26" y1="42" x2="168" y2="42" stroke="rgba(245,243,236,0.18)"/>
-            <rect x="38" y="54" width="54" height="60" rx="5" stroke="#e8452c" stroke-width="1.3" fill="rgba(232,69,44,0.08)"/>
-            <rect x="102" y="54" width="54" height="26" rx="4" stroke="rgba(245,243,236,0.25)"/>
-            <rect x="102" y="88" width="54" height="26" rx="4" stroke="rgba(245,243,236,0.25)"/>
-            <rect x="192" y="44" width="44" height="62" rx="6" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-            <path d="M168 75 H192" stroke="#e8452c" stroke-width="1.5" stroke-dasharray="3 3"/>
-          </svg>
-        </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> WEB / ECOMMERCE</div>
-          <h2>Headless eCommerce &amp; Fitment Storefront</h2>
-          <p>Custom high-speed online store featuring interactive product compatibility search, live ERP inventory sync, and seamless SEO-safe migration.</p>
-          <div class="case-stack mono"><span>TypeScript</span><span>Headless</span><span>ERP Sync</span><span>SEO</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
-        </div>
-      </article>
+<!-- STUDIO OPINIONS / WORKSHOP PRINCIPLES (WARM SAND) -->
+<section class="band-sand section-pad">
+  <div class="container">
+    <div class="section-head-split reveal">
+      <div>
+        <div class="section-tag mono">HOW WE THINK</div>
+        <h2 class="section-title">Four opinions <em class="serif-italic">we build by.</em></h2>
+      </div>
+      <p class="section-intro">
+        Every tool above reflects the same engineering bias: keep the critical path boring, keep your data under your control, and ship working software fast.
+      </p>
+    </div>
 
-      <article class="case-entry reveal" id="workflow-orchestrator" data-category="automation"
-        data-title="Operations Workflow Orchestrator"
-        data-tag="WORKFLOW AUTOMATION"
-        data-challenge="High-volume intake pipelines stalled on unstructured PDFs, invoice discrepancies, and disconnected CRM/ERP APIs that broke rigid rule-based scripts."
-        data-architecture="Built a durable Temporal orchestration layer pairing structured-output LLMs with deterministic validation schemas, automated ERP reconciliation, and human review queues for exceptions."
-        data-outcomes="End-to-end unstructured document triage with deterministic validation|Zero silent drops via durable retry and state recovery|Clean escalation workflows for edge cases requiring human approval"
-        data-stack="Temporal,TypeScript,Structured Outputs,PostgreSQL,REST & Webhooks">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <rect x="20" y="57" width="48" height="36" rx="6" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-            <rect x="104" y="24" width="52" height="34" rx="6" stroke="#e8452c" stroke-width="1.4" fill="rgba(232,69,44,0.1)"/>
-            <rect x="104" y="92" width="52" height="34" rx="6" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-            <rect x="192" y="57" width="48" height="36" rx="6" stroke="rgba(245,243,236,0.45)" stroke-width="1.3"/>
-            <path d="M68 75 H86 V41 H104 M86 75 V109 H104 M156 41 H174 V75 H192 M156 109 H174 V75" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-          </svg>
-        </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> WORKFLOW AUTOMATION</div>
-          <h2>Operations Workflow Orchestrator</h2>
-          <p>Durable event-driven AI pipeline automating unstructured intake, policy verification, and cross-system reconciliation across CRM and ERP tools.</p>
-          <div class="case-stack mono"><span>Temporal</span><span>TypeScript</span><span>PostgreSQL</span><span>APIs</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
-        </div>
-      </article>
-
-      <article class="case-entry reveal" id="web-redesign" data-category="web"
-        data-title="AI-Integrated Brand & Web Platform"
-        data-tag="WEB DESIGN / AI SEO"
-        data-challenge="An established B2B company's outdated website hid its strongest capabilities, underperformed on mobile, and wasn't structured for modern search or AI answer engines."
-        data-architecture="Led full brand refresh, conversion copywriting, custom responsive design, structured schema engineering for both Google and AI search engines, and an interactive AI solution finder embedded directly in the site."
-        data-outcomes="Complete custom design system with effortless CMS editing|Structured entity & FAQ architecture built for AI Search (GEO)|Interactive on-site solution advisor tied directly into CRM lead routing"
-        data-stack="Custom Design System,Headless CMS,AI SEO / GEO,CRM Integration">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <rect x="30" y="24" width="200" height="102" rx="8" stroke="rgba(245,243,236,0.28)" stroke-width="1.2"/>
-            <line x1="48" y1="52" x2="146" y2="52" stroke="#f5f3ec" stroke-width="3" stroke-linecap="round"/>
-            <line x1="48" y1="68" x2="112" y2="68" stroke="#e8452c" stroke-width="3" stroke-linecap="round"/>
-            <rect x="48" y="88" width="52" height="18" rx="9" fill="#e8452c"/>
-            <circle cx="192" cy="76" r="24" stroke="rgba(245,243,236,0.28)" stroke-dasharray="3 3"/>
-            <circle cx="192" cy="76" r="8" fill="#f5f3ec"/>
-          </svg>
-        </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> WEB DESIGN / AI SEO</div>
-          <h2>AI-Integrated Brand &amp; Web Platform</h2>
-          <p>Custom website redesign, cohesive visual system, AI Search (GEO) architecture, and an embedded interactive advisor connected to CRM routing.</p>
-          <div class="case-stack mono"><span>Design System</span><span>AI SEO</span><span>Headless CMS</span><span>CRM</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
-        </div>
-      </article>
-
-      <article class="case-entry reveal" id="llm-gateway" data-category="automation"
-        data-title="Multi-Model Inference Gateway"
-        data-tag="AI INFRASTRUCTURE"
-        data-challenge="Growing inference spend and upstream provider outages exposed production software to latency spikes and single-vendor dependency."
-        data-architecture="Engineered a low-overhead Rust API gateway handling complexity-based model routing, Redis semantic caching, streaming normalization, and automatic failover across Claude, OpenAI, Gemini, and self-hosted clusters."
-        data-outcomes="Single unified API across frontier and self-hosted models|Semantic caching and tiered routing reducing redundant token spend|Sub-second automatic failover during upstream provider slowdowns"
-        data-stack="Rust,Axum,Redis,vLLM,Anthropic,OpenAI,Gemini">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <circle cx="130" cy="75" r="24" stroke="#e8452c" stroke-width="1.6" fill="rgba(232,69,44,0.1)"/>
-            <circle cx="130" cy="75" r="46" stroke="rgba(245,243,236,0.16)" stroke-dasharray="4 4"/>
-            <path d="M32 45 L106 68 M32 105 L106 82 M154 68 L228 42 M154 75 L228 75 M154 82 L228 108" stroke="rgba(245,243,236,0.32)" stroke-width="1.2"/>
-            <circle cx="228" cy="42" r="5" fill="#f5f3ec"/><circle cx="228" cy="75" r="5" fill="#e8452c"/><circle cx="228" cy="108" r="5" fill="#f5f3ec"/>
-          </svg>
-        </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> AI INFRASTRUCTURE</div>
-          <h2>Multi-Model Inference Gateway</h2>
-          <p>High-speed Rust routing plane unifying frontier APIs and self-hosted models with semantic caching, cost controls, and automatic failover.</p>
-          <div class="case-stack mono"><span>Rust</span><span>Axum</span><span>vLLM</span><span>Redis</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
-        </div>
-      </article>
-
-      <article class="case-entry reveal" id="multi-agent-reasoning" data-category="ai"
-        data-title="Multi-Agent Verification & Audit Engine"
-        data-tag="PRIVATE AI / SECURITY"
-        data-challenge="High-stakes compliance and risk reviews required deeper cross-checking and deterministic auditability than single-pass generations could guarantee."
-        data-architecture="Constructed a structured deliberation protocol pairing Proposer, Critic, and Policy Auditor agents against explicit deterministic policy rules, emitting signed, traceable audit records."
-        data-outcomes="Adversarial self-critique catching edge-case policy conflicts|Deterministic schema validation paired with frontier reasoning|Complete auditable decision history built for regulated workflows"
-        data-stack="Multi-Model Consensus,JSON Schema,Temporal,OpenTelemetry">
-        <div class="case-thumb" aria-hidden="true">
-          <svg viewBox="0 0 260 150" fill="none">
-            <polygon points="130,24 196,118 64,118" stroke="rgba(245,243,236,0.34)" stroke-width="1.3"/>
-            <circle cx="130" cy="24" r="6" fill="#f5f3ec"/>
-            <circle cx="196" cy="118" r="6" fill="#f5f3ec"/>
-            <circle cx="64" cy="118" r="6" fill="#f5f3ec"/>
-            <circle cx="130" cy="84" r="14" stroke="#e8452c" stroke-width="1.6" fill="rgba(232,69,44,0.14)"/>
-            <path d="M124 84 L128.5 88.5 L136.5 79.5" stroke="#f5f3ec" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="case-col-main">
-          <div class="mono case-meta"><i class="accent-dot" aria-hidden="true"></i> PRIVATE AI / SECURITY</div>
-          <h2>Multi-Agent Verification &amp; Audit Engine</h2>
-          <p>Structured Proposer, Critic, and Policy Auditor agents combining frontier reasoning with deterministic checks for high-stakes decisions.</p>
-          <div class="case-stack mono"><span>Consensus</span><span>Policy Guard</span><span>Evals</span><span>Audit Trail</span></div>
-        </div>
-        <div class="case-col-action">
-          <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
-        </div>
-      </article>
-
+    <div class="process-grid reveal">
+      <div class="process-col">
+        <div class="mono process-step-num">01 · RIGHT TOOL</div>
+        <h3>No LLM where 10 lines of code will do</h3>
+        <p>Use frontier models for messy emails, PDFs, and synthesis. Use deterministic code for money, permissions, and state transitions.</p>
+      </div>
+      <div class="process-col">
+        <div class="mono process-step-num">02 · PRIVACY FIRST</div>
+        <h3>Your data belongs in your own cloud</h3>
+        <p>If you run on AWS, your AI agents should run inside your VPC via Bedrock PrivateLink—never piped through mystery SaaS wrappers.</p>
+      </div>
+      <div class="process-col">
+        <div class="mono process-step-num">03 · SHIP EARLY</div>
+        <h3>Working software beats a 60-page deck</h3>
+        <p>A real 2-week sprint running against your own data reveals ten times more than a quarter of architecture slides.</p>
+      </div>
+      <div class="process-col">
+        <div class="mono process-step-num">04 · ZERO LOCK-IN</div>
+        <h3>Clean Git &amp; Terraform from Day 1</h3>
+        <p>You own every commit, every Terraform file, and every skill spec—ready for your internal engineers to run whenever you want.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -272,15 +321,15 @@ body_class: page-work
     <div class="spec-body">
       <h2 id="modalTitle">System</h2>
       <div class="spec-block">
-        <div class="mono spec-label">CHALLENGE</div>
+        <div class="mono spec-label">THE PROBLEM</div>
         <p id="modalChallenge"></p>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">ARCHITECTURE</div>
+        <div class="mono spec-label">HOW WE BUILT IT</div>
         <p id="modalArchitecture"></p>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">KEY PROPERTIES</div>
+        <div class="mono spec-label">WHAT MATTERS IN PRODUCTION</div>
         <ul class="spec-list" id="modalMetrics"></ul>
       </div>
       <div class="spec-block">
@@ -289,7 +338,7 @@ body_class: page-work
       </div>
       <div class="spec-footer">
         <a href="{{ site.baseurl }}/contact/" class="btn btn-light">
-          <span>Discuss a similar build</span>
+          <span>Talk to the engineers who built this</span>
           <span class="arrow" aria-hidden="true">&#8594;</span>
         </a>
       </div>
@@ -300,12 +349,18 @@ body_class: page-work
 <section class="band-obsidian cta-band">
   <div class="container">
     <div class="cta-layout reveal">
-      <div class="mono cta-kicker"><i class="accent-dot"></i> NEXT BUILD</div>
-      <h2 class="cta-headline">Bring us your <em class="serif-italic">next challenge.</em></h2>
+      <div class="mono cta-kicker"><i class="accent-dot"></i> YOUR TURN</div>
+      <h2 class="cta-headline">Got a messy workflow or <em class="serif-italic">an app to ship?</em></h2>
+      <p class="cta-sub">
+        Start with a fixed-scope 2-week sprint—working code in your own AWS account and Git repo, built directly with our Salt Lake City team.
+      </p>
       <div class="cta-actions">
-        <a href="{{ site.baseurl }}/contact/" class="btn btn-light btn-lg">
-          <span>Start a conversation</span>
+        <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn-light btn-lg">
+          <span>Scope a starter sprint</span>
           <span class="arrow" aria-hidden="true">&#8594;</span>
+        </a>
+        <a href="{{ site.baseurl }}/#sprints" class="btn btn-outline-light btn-lg">
+          <span>See sprint options</span>
         </a>
       </div>
     </div>
