@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Work and Shipped Builds
-description: "Real software built in Anchormind's Salt Lake City workshop: a private AWS Bedrock triage agent, a zero-bot macOS meeting transcriber, a Next.js and AWS Lambda SaaS platform, and an offline-first mobile app."
-keywords: "Anchormind portfolio, AWS Bedrock agent demo, native macOS Swift app, Next.js AWS Lambda SaaS, Expo React Native app, Salt Lake City software studio"
+description: "Real software built in Anchormind's Salt Lake City workshop: a private AWS Bedrock triage agent, a zero-bot macOS meeting transcriber, and a Next.js and AWS Lambda SaaS platform."
+keywords: "Anchormind portfolio, AWS Bedrock agent demo, native macOS Swift app, Next.js AWS Lambda SaaS, Salt Lake City software studio"
 permalink: /work/
 body_class: page-work
 ---
@@ -10,12 +10,12 @@ body_class: page-work
 <section class="sub-hero desk">
   <div class="container sub-hero-inner">
     <h1>Real software we built, and why.</h1>
-    <p class="lead">Four systems from our Salt Lake City workshop, with every trade-off intact.</p>
+    <p class="lead">Three systems from our Salt Lake City workshop, with every trade-off intact.</p>
 
     <div class="groove" role="tablist" aria-label="Filter projects by category">
-      <button type="button" class="filter-tab is-active" data-filter="all">All builds (4)</button>
+      <button type="button" class="filter-tab is-active" data-filter="all">All builds (3)</button>
       <button type="button" class="filter-tab" data-filter="aws-ai">AWS and AI</button>
-      <button type="button" class="filter-tab" data-filter="apps">Desktop and mobile</button>
+      <button type="button" class="filter-tab" data-filter="apps">macOS and local AI</button>
       <button type="button" class="filter-tab" data-filter="saas">Web and SaaS</button>
     </div>
   </div>
@@ -152,60 +152,6 @@ body_class: page-work
           </div>
         </article>
       </div>
-
-      <!-- 04. KIDS LUNCH BOX PLANNER -->
-      <article class="case-entry stock ws-entry" id="kids-lunch-planner" data-category="apps"
-        data-title="Kids Lunch Box Planner (Offline iOS, Android and Web)"
-        data-tag="Build 04, Expo mobile and local memory"
-        data-challenge="Weekday mornings do not need a cloud account, subscription wall, or recipe chatbot: just a fast weekly lunch grid shared across iPhone and Android that builds a real grocery checklist."
-        data-architecture="Single Expo and React Native codebase shipping to iOS, Android APK (EAS Build), and Web with zero backend dependencies. Local AsyncStorage persistence paired with a learned dish-to-ingredients memory: enter Avocado Pasta or Chicken Kati Roll and the app adds only missing ingredients to the grocery list, updating its local library whenever you tweak a home recipe."
-        data-outcomes="One Expo codebase shipping to iOS, installable Android APK, and Web|Works 100% offline with zero accounts, zero tracking, and instant 7:00 AM load|Local dish memory learns your family recipes instead of guessing from web scrapes|Tomorrow spotlight rolls forward automatically after 7:30 AM"
-        data-stack="Expo,React Native,TypeScript,EAS Build,Offline Storage">
-
-        <div class="ws-entry-head">
-          <h2>Kids Lunch Box Planner</h2>
-          <span class="ws-meta-line">Expo, 100% offline, zero accounts</span>
-        </div>
-
-        <div class="ws-split">
-          <div class="ws-copy">
-            <p class="ws-story">Not every app needs a cloud database and an LLM. We turned a paper lunch template into one Expo codebase running identically on iPhone, Android, and Web, completely offline.</p>
-            <p class="ws-story">Type a dish like Avocado Pasta or Chicken Kati Roll, and local memory checks what is missing from your grocery checklist. Edit a dish once and it remembers your family&rsquo;s exact version.</p>
-
-            <div class="ws-tradeoff">
-              <div class="ws-tradeoff-title">Why we skipped a recipe API</div>
-              <p>Shipping an API key inside a client-only app is poor security, and generic web recipes are usually wrong for how families actually cook.</p>
-            </div>
-
-            <ul class="stack-list">
-              <li>Expo</li>
-              <li>React Native</li>
-              <li>TypeScript</li>
-              <li>EAS Build</li>
-            </ul>
-
-            <div class="ws-actions">
-              <button type="button" class="btn btn--ink btn-inspect">Inspect architecture</button>
-              <a href="{{ site.baseurl }}/contact/" class="btn btn--card">Build a custom app</a>
-            </div>
-          </div>
-
-          <div class="ws-phones">
-            <figure class="ws-phone-shot">
-              <img src="{{ site.baseurl }}/img/work/lunch-planner-tomorrow.png"
-                   alt="Kids Lunch Box Planner tomorrow spotlight screen showing Friday snacks checklist and weekly peek"
-                   width="390" height="760" loading="lazy">
-              <figcaption>Tomorrow spotlight</figcaption>
-            </figure>
-            <figure class="ws-phone-shot">
-              <img src="{{ site.baseurl }}/img/work/lunch-planner-week.png"
-                   alt="Kids Lunch Box Planner weekly grid showing Monday Avocado Pasta and Tuesday Chicken Kati Roll"
-                   width="390" height="760" loading="lazy">
-              <figcaption>Weekly menu grid</figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
 
     </div>
   </div>
