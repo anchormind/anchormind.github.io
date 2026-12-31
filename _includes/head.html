@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f3ec">
+<meta name="theme-color" content="#eff1f4">
 
 <title>{% if page.title and page.url != "/" %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}</title>
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="{{ site.cover | absolute_url }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Anchormind — AI Agents, Modular Skills, Workflows &amp; Custom Software">
+<meta property="og:image:alt" content="Anchormind: AWS cloud apps, private AI agents, and custom software in Salt Lake City">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.subtitle }}{% endif %}">
 <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
@@ -28,15 +28,15 @@
 <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/img/favicon.svg">
 <link rel="icon" type="image/x-icon" href="{{ site.baseurl }}/favicon.ico">
 
-<!-- Typography -->
+<!-- Wayfind Typography: Chivo Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
 
 <!-- Stylesheet -->
 <link rel="stylesheet" href="{{ site.baseurl }}/css/anchormind.css?v={{ site.time | date: '%s' }}">
 
-<!-- Motion & Interaction Engine -->
+<!-- Interaction Script -->
 <script src="{{ site.baseurl }}/js/anchormind.js?v={{ site.time | date: '%s' }}" defer></script>
 
 <!-- Structured Data: Organization & ProfessionalService -->

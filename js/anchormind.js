@@ -822,15 +822,15 @@
       const offerPresets = {
         'agent-sprint': {
           chip: '2-Week AI Agent Sprint',
-          label: 'SPRINT 01 · 2-WEEK AI AGENT SETUP',
-          text: 'Share the workflow or tools you want your first agent connected to (e.g. Slack, Jira, HubSpot, email, or internal docs).',
-          placeholder: 'Example: We want an agent that triages incoming support/ops emails and drafts structured updates in Jira + Slack...',
+          label: 'Sprint 01: 2-week AI agent setup',
+          text: 'Share the workflow or tools you want your first agent connected to (Slack, Jira, HubSpot, email, or your database).',
+          placeholder: 'Example: We want an agent that triages incoming support or ops emails and posts structured updates in Jira and Slack.',
         },
         'aws-sprint': {
           chip: 'AWS & Private AI',
-          label: 'SPRINT 02 · AWS & PRIVATE AI FOUNDATION',
-          text: 'Tell us a bit about your AWS setup and whether you need a private Bedrock agent stack, a custom cloud app MVP, or both.',
-          placeholder: 'Example: We already run on AWS and want a private Bedrock + RAG agent inside our VPC (or a new AWS app MVP)...',
+          label: 'Sprint 02: AWS and private AI foundation',
+          text: 'Tell us about your AWS setup and whether you need a private Bedrock agent stack, a custom cloud app MVP, or both.',
+          placeholder: 'Example: We run on AWS and want a private Bedrock and RAG agent inside our VPC (or a new AWS app MVP).',
         },
       };
 
@@ -1214,6 +1214,13 @@
   function initFaq() {
     const items = document.querySelectorAll('.faq-item');
     if (!items.length) return;
+    function syncIcons() {
+      items.forEach((el) => {
+        const icon = el.querySelector('.faq-state');
+        if (icon) icon.textContent = el.classList.contains('is-open') ? '-' : '+';
+      });
+    }
+    syncIcons();
     items.forEach((item) => {
       const btn = item.querySelector('.faq-trigger');
       if (!btn) return;
@@ -1228,6 +1235,7 @@
           item.classList.add('is-open');
           btn.setAttribute('aria-expanded', 'true');
         }
+        syncIcons();
       });
     });
   }

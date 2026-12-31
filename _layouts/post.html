@@ -50,12 +50,10 @@ body_class: page-post
 <article class="post-article">
   <header class="post-header">
     <div class="container container-editorial">
-      <a href="{{ site.baseurl }}/blog/" class="back-link mono">&#8592; All writing</a>
-      <div class="post-kicker mono">
-        <span>{{ page.date | date: "%B %-d, %Y" }}</span>
-        <span>/</span>
-        <span>{{ read_time }} min read</span>
-        <span>/</span>
+      <a href="{{ site.baseurl }}/blog/" class="back-link">All writing</a>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="num">{{ read_time }} min read</span>
         <span>{{ page.author | default: "Anchormind Engineering" }}</span>
       </div>
       <h1 class="post-title">{{ page.title }}</h1>
@@ -73,13 +71,9 @@ body_class: page-post
 
       <div class="post-end">
         <div>
-          <div class="mono kicker">READY TO BUILD</div>
-          <h3>Have an AI agent, workflow, or custom platform in mind?</h3>
+          <h3>Have an AWS app, AI agent, or workflow to ship?</h3>
         </div>
-        <a href="{{ site.baseurl }}/contact/" class="btn btn-dark">
-          <span>Talk to our team</span>
-          <span class="arrow" aria-hidden="true">&#8594;</span>
-        </a>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn--primary">Talk to our team</a>
       </div>
     </div>
   </section>

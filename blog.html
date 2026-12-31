@@ -1,25 +1,20 @@
 ---
 layout: default
 title: Writing
-description: "Engineering notes, architecture guides, and practical lessons from Anchormind on web platforms, software engineering, and production AI."
-keywords: "Anchormind writing, software engineering blog, AI agents, web architecture"
+description: "Engineering notes, architecture guides, and practical lessons from Anchormind on AWS software, MCP servers, and production AI."
+keywords: "Anchormind writing, software engineering blog, AI agents, AWS architecture"
 permalink: /blog/
 body_class: page-blog
 ---
 
 <section class="sub-hero">
-  <div class="container">
-    <div class="section-tag mono">WRITING / NOTES</div>
-    <h1 class="sub-title">
-      Notes from <em class="serif-italic">the build.</em>
-    </h1>
-    <p class="sub-lead">
-      Practical guides, architectural patterns, and lessons learned shipping custom software, web platforms, and production AI systems.
-    </p>
+  <div class="container sub-hero-inner">
+    <h1>Engineering notes.</h1>
+    <p class="lead">Architecture notes from shipping AWS apps, MCP servers, and production AI workflows.</p>
   </div>
 </section>
 
-<section class="section-pad section-tight-top">
+<section class="section">
   <div class="container">
     {% if site.posts.size > 0 %}
     <div class="writing-list">
@@ -27,21 +22,18 @@ body_class: page-blog
       {% assign words = post.content | number_of_words %}
       {% assign read_time = words | divided_by: 200 %}
       {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
-      <a href="{{ post.url | prepend: site.baseurl }}" class="writing-row reveal">
-        <span class="mono writing-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+      <a href="{{ post.url | prepend: site.baseurl }}" class="writing-row">
+        <time class="writing-date num" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
         <div class="writing-main">
           <h2>{{ post.title }}</h2>
-          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 36 }}</p>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 32 }}</p>
         </div>
-        <span class="mono writing-read">{{ read_time }} MIN &#8599;</span>
+        <span class="writing-read num">{{ read_time }} min</span>
       </a>
       {% endfor %}
     </div>
     {% else %}
-    <div class="empty-note">
-      <div class="mono">FORTHCOMING</div>
-      <p>New engineering notes are currently being prepared for publication.</p>
-    </div>
+    <p class="lead">New engineering notes are being prepared.</p>
     {% endif %}
   </div>
 </section>

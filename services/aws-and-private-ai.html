@@ -1,8 +1,8 @@
 ---
 layout: default
-title: AWS Cloud Apps & Private AI Infrastructure
-description: "Custom applications and private AI agents engineered inside your own AWS account—Bedrock, ECS, Lambda, Step Functions, VPC/IAM isolation, and zero third-party data lock-in."
-keywords: "AWS application development Salt Lake City, AWS Bedrock AI agents, private AI on AWS, AWS software engineering Utah, serverless AWS apps, Anchormind"
+title: AWS Cloud Apps and Private AI Infrastructure
+description: "Custom applications and private AI agents engineered inside your own AWS account: Amazon Bedrock, ECS, Lambda, Step Functions, VPC and IAM isolation, and Terraform."
+keywords: "AWS application development Salt Lake City, AWS Bedrock AI agents, private AI on AWS, AWS software engineering Utah, Anchormind"
 permalink: /services/aws-and-private-ai/
 body_class: page-service
 ---
@@ -11,92 +11,63 @@ body_class: page-service
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "AWS Cloud Apps & Private AI Infrastructure",
-  "serviceType": "AWS Software Engineering & Private AI",
+  "name": "AWS Cloud Apps and Private AI Infrastructure",
+  "serviceType": "AWS Software Engineering and Private AI",
   "provider": { "@id": "{{ site.url }}/#organization" },
   "areaServed": ["Salt Lake City", "Utah", "United States"],
-  "description": "Custom web applications, backend APIs, and VPC-isolated AI agents deployed directly inside your AWS account using Bedrock, ECS, Lambda, Step Functions, and Terraform/CDK."
+  "description": "Custom web applications, backend APIs, and VPC-isolated AI agents deployed directly inside your AWS account using Bedrock, ECS, Lambda, Step Functions, and Terraform or CDK."
 }
 </script>
 
 <section class="sub-hero">
-  <div class="container">
-    <a href="{{ site.baseurl }}/#services" class="back-link mono">&#8592; All services</a>
-    <div class="section-tag mono">SERVICE · AWS &amp; PRIVATE AI</div>
-    <h1 class="sub-title">
-      Apps &amp; private AI built<br>inside <em class="serif-italic">your AWS.</em>
-    </h1>
-    <p class="sub-lead">
-      Most teams want AI agents and custom cloud apps—without handing proprietary data to black-box third-party SaaS. We architect and deploy production software and private AI systems directly inside your own AWS account, locked down with IAM, VPCs, and Infrastructure as Code.
-    </p>
-    <div class="hero-actions" style="margin-top: 32px;">
-      <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn-dark btn-lg">
-        <span>Book an AWS &amp; AI sprint</span>
-        <span class="arrow" aria-hidden="true">&#8594;</span>
-      </a>
-      <a href="{{ site.baseurl }}/#sprints" class="btn btn-outline btn-lg">
-        <span>See starter sprints</span>
-      </a>
+  <div class="container sub-hero-inner">
+    <a href="{{ site.baseurl }}/#services" class="back-link">All services</a>
+    <h1>Apps and private AI inside your AWS.</h1>
+    <p class="lead">Production cloud software and private Amazon Bedrock agents deployed inside your own AWS VPC with IAM least-privilege roles and Terraform.</p>
+    <div class="hero-actions">
+      <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn--primary">Scope Sprint 02</a>
+      <a href="{{ site.baseurl }}/work/#aws-private-bedrock-agent" class="btn">See live AWS build</a>
     </div>
   </div>
 </section>
 
-<section class="band-obsidian section-pad">
+<section class="section band-ink">
   <div class="container">
-    <div class="band-index mono">
-      <span>WHAT WE ENGINEER ON AWS</span>
-      <span>YOUR ACCOUNT · YOUR VPC · 100% OWNED CODE</span>
-    </div>
-
-    <div class="service-pillars">
-      <article class="pillar-card">
-        <div class="mono pillar-kicker"><i class="accent-dot"></i> PRIVATE AI ON BEDROCK</div>
-        <h2>Zero-Leak Agents &amp; Enterprise RAG</h2>
-        <p>Deploy Claude, Nova, and open-weight models through Amazon Bedrock inside your VPC with PrivateLink, IAM least-privilege roles, KMS encryption, and document-level access controls—so sensitive data never leaves your cloud boundary.</p>
+    <div class="pillars-grid">
+      <article class="pillar-cell">
+        <span class="pillar-num num">01</span>
+        <h2>Private Amazon Bedrock and RAG</h2>
+        <p>Invoke Claude, Nova, or open-weight models through Amazon Bedrock over VPC PrivateLink with KMS encryption and document-level access controls, so sensitive data never leaves your cloud.</p>
       </article>
 
-      <article class="pillar-card">
-        <div class="mono pillar-kicker"><i class="accent-dot"></i> PRODUCTION AWS APPS</div>
-        <h2>Full-Stack Cloud &amp; Serverless Apps</h2>
-        <p>End-to-end SaaS platforms, customer portals, and internal tools built on ECS Fargate, Lambda, API Gateway, RDS/Aurora PostgreSQL, S3, and CloudFront—engineered for speed, low ops overhead, and predictable cloud bills.</p>
+      <article class="pillar-cell">
+        <span class="pillar-num num">02</span>
+        <h2>Full-stack cloud and serverless apps</h2>
+        <p>SaaS platforms, customer portals, and internal tools built on ECS Fargate, Lambda, API Gateway, RDS PostgreSQL, S3, and CloudFront with predictable AWS bills.</p>
       </article>
 
-      <article class="pillar-card">
-        <div class="mono pillar-kicker"><i class="accent-dot"></i> DURABLE ORCHESTRATION</div>
-        <h2>Event-Driven Pipelines &amp; Step Functions</h2>
-        <p>Wire AI agents cleanly into SQS, EventBridge, Step Functions, and Temporal for reliable document intake, background jobs, webhook sync, and human approval checkpoints that never silently drop work.</p>
+      <article class="pillar-cell">
+        <span class="pillar-num num">03</span>
+        <h2>Step Functions and durable queues</h2>
+        <p>Wire AI agents into SQS, EventBridge, Step Functions, and Temporal for document triage, background jobs, and human approval checkpoints that never drop state.</p>
       </article>
 
-      <article class="pillar-card">
-        <div class="mono pillar-kicker"><i class="accent-dot"></i> INFRASTRUCTURE AS CODE</div>
-        <h2>Terraform, CDK, Observability &amp; Cost Control</h2>
-        <p>Reproducible AWS environments delivered with Terraform or AWS CDK, CI/CD pipelines, CloudWatch/OpenTelemetry traces, token spend guardrails, and clean handoff documentation for your team.</p>
+      <article class="pillar-cell">
+        <span class="pillar-num num">04</span>
+        <h2>Terraform, observability, and handoff</h2>
+        <p>Reproducible AWS environments delivered in Terraform or CDK with CI/CD pipelines, trace logs, token spend limits, and plain documentation for your team.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section-pad">
-  <div class="container">
-    <div class="section-head-split">
-      <div>
-        <div class="section-tag mono">RELATED CAPABILITIES</div>
-        <h2 class="section-title">Pair AWS with <em class="serif-italic">agents &amp; workflows.</em></h2>
-      </div>
-      <div class="related-links">
-        <a href="{{ site.baseurl }}/services/ai-agents-and-skills/" class="related-row">
-          <span>AI Agents, Modular Skills &amp; MCP Servers</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
-        <a href="{{ site.baseurl }}/services/workflow-automation/" class="related-row">
-          <span>Agentic Workflow Automation</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
-        <a href="{{ site.baseurl }}/services/web-design-and-development/" class="related-row">
-          <span>Custom Web Design &amp; Software Development</span>
-          <span aria-hidden="true">&#8599;</span>
-        </a>
-      </div>
+<section class="section">
+  <div class="container section-head">
+    <h2>Related capabilities.</h2>
+    <div class="related-list">
+      <a href="{{ site.baseurl }}/services/ai-agents-and-skills/" class="related-link">AI agents and MCP tool servers</a>
+      <a href="{{ site.baseurl }}/services/workflow-automation/" class="related-link">Workflow orchestration</a>
+      <a href="{{ site.baseurl }}/services/web-design-and-development/" class="related-link">Custom web and software builds</a>
     </div>
   </div>
 </section>

@@ -1,269 +1,207 @@
 ---
 layout: default
-title: Work — Builder's Workshop
-description: "Real software built in Anchormind's Salt Lake City workshop: a private AWS Bedrock triage agent, a zero-bot macOS meeting transcriber, a Next.js + AWS Lambda SaaS platform, and an offline-first mobile app."
+title: Work and Shipped Builds
+description: "Real software built in Anchormind's Salt Lake City workshop: a private AWS Bedrock triage agent, a zero-bot macOS meeting transcriber, a Next.js and AWS Lambda SaaS platform, and an offline-first mobile app."
 keywords: "Anchormind portfolio, AWS Bedrock agent demo, native macOS Swift app, Next.js AWS Lambda SaaS, Expo React Native app, Salt Lake City software studio"
 permalink: /work/
 body_class: page-work
 ---
 
 <section class="sub-hero">
-  <div class="container">
-    <div class="section-tag mono">SHIPPED SYSTEMS &amp; LAB BUILDS</div>
-    <h1 class="sub-title">
-      Real software we built—<br>and <em class="serif-italic">why</em> we built it that way.
-    </h1>
-    <p class="sub-lead">
-      No mystery enterprise logos, no stock wireframes, no buzzword case studies. Here are four actual systems built in our Salt Lake City workshop—what we kept simple, what we refused to hand to an LLM, and the engineering trade-offs behind each one.
-    </p>
+  <div class="container sub-hero-inner">
+    <h1>Real software we built, and why.</h1>
+    <p class="lead">Four systems from our Salt Lake City workshop, with every trade-off intact.</p>
 
     <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
       <button type="button" class="filter-tab is-active" data-filter="all">All builds (4)</button>
-      <button type="button" class="filter-tab" data-filter="aws-ai">AWS &amp; AI</button>
-      <button type="button" class="filter-tab" data-filter="apps">Desktop &amp; Mobile</button>
-      <button type="button" class="filter-tab" data-filter="saas">Web &amp; SaaS</button>
+      <button type="button" class="filter-tab" data-filter="aws-ai">AWS and AI</button>
+      <button type="button" class="filter-tab" data-filter="apps">Desktop and mobile</button>
+      <button type="button" class="filter-tab" data-filter="saas">Web and SaaS</button>
     </div>
   </div>
 </section>
 
-<section class="section-pad section-tight-top">
+<section class="section">
   <div class="container">
     <div class="workshop-feed" id="caseGrid">
 
-      <!-- ================================================================
-           01. FLAGSHIP WIDE FEATURE — PRIVATE AWS BEDROCK AGENT (REAL SCREENSHOT)
-           ================================================================ -->
-      <article class="case-entry ws-feature ws-dark reveal" id="aws-private-bedrock-agent" data-category="aws-ai"
-        data-title="Private AI Document & Ops Triage Agent on AWS"
-        data-tag="BUILD 01 · AWS BEDROCK & STEP FUNCTIONS"
-        data-challenge="Finance and operations teams want AI triaging messy invoices, POs, and vendor emails—until Legal asks where those PDFs go and what happens if a prompt hallucinates a payment approval."
-        data-architecture="Everything stays inside the client's AWS VPC: KMS-encrypted S3 intake, VPC PrivateLink to Amazon Bedrock Converse API (~$0.002/doc, zero data retention), six deterministic policy validators in Lambda (spend limits, PO match, vendor allowlist, ACH/wire change fraud guard, confidence floor, duplicate check), Step Functions WaitForTaskToken pausing execution until Finance clicks Approve or Reject in Slack, and a SHA-256 hash-chained DynamoDB audit ledger provisioned via Terraform."
-        data-outcomes="Traffic never leaves the client AWS VPC — zero third-party AI SaaS retention|Catches wire-routing fraud changes, missing POs, and >$10k spend limits in plain code before any ERP write|Routine clean invoices under $5k auto-sync end-to-end; risky ones pause safely for a Slack click|Delivered with deployable Terraform IaC (KMS, PrivateLink VPCE, least-privilege IAM, Step Functions)"
-        data-stack="Amazon Bedrock,VPC PrivateLink,Step Functions,AWS Lambda,S3 + KMS,DynamoDB,Terraform">
+      <!-- 01. PRIVATE AWS BEDROCK AGENT (INK PLATE + REAL SCREENSHOT) -->
+      <article class="case-entry ws-entry ws-entry--ink" id="aws-private-bedrock-agent" data-category="aws-ai"
+        data-title="Private AWS Document and Ops Triage Agent"
+        data-tag="Build 01, AWS Bedrock and Step Functions"
+        data-challenge="Finance and operations teams want AI triaging invoices, POs, and vendor emails, until Legal asks where the PDFs go and what happens if a prompt approves a fraudulent payment."
+        data-architecture="Everything stays inside the client AWS VPC: KMS-encrypted S3 intake, VPC PrivateLink to Amazon Bedrock Converse API (~$0.002 per document, zero data retention), six deterministic policy validators in Lambda (spend limits, PO match, vendor allowlist, wire change fraud guard, confidence floor, duplicate check), Step Functions WaitForTaskToken pausing until Finance clicks Approve or Reject in Slack, and a SHA-256 hash-chained DynamoDB audit ledger provisioned via Terraform."
+        data-outcomes="Traffic never leaves the client AWS VPC, with zero third-party AI SaaS retention|Catches wire-routing fraud changes, missing POs, and spend limits in plain code before any ERP write|Routine clean invoices under $5,000 auto-sync end to end; risky ones pause safely for a Slack click|Delivered with deployable Terraform IaC (KMS, PrivateLink VPCE, least-privilege IAM, Step Functions)"
+        data-stack="Amazon Bedrock,VPC PrivateLink,Step Functions,AWS Lambda,S3 KMS,DynamoDB,Terraform">
 
-        <div class="ws-feature-head">
-          <div class="ws-kicker mono">
-            <span class="ws-index">01</span>
-            <span>AWS &amp; PRIVATE AI · LIVE REFERENCE SYSTEM</span>
-          </div>
-          <div class="ws-facts mono">
-            <span>~$0.002 / DOC</span>
-            <span>VPC PRIVATELINK</span>
-            <span>TERRAFORM IAC</span>
-          </div>
+        <div class="ws-entry-head">
+          <h2>01 Private AWS Document Triage Agent</h2>
+          <span class="ws-meta-line num">$0.002/doc, VPC PrivateLink, Terraform</span>
         </div>
 
-        <div class="ws-feature-split">
+        <div class="ws-split">
           <div class="ws-copy">
-            <h2>Private AWS Document &amp; Ops Triage Agent</h2>
-            <p class="ws-story">
-              Most teams don't skip AI agents because the models aren't smart enough. They skip them because Legal won't let customer invoices touch a third-party SaaS wrapper—and nobody sane wants an LLM holding write access to their ERP.
-            </p>
-            <p class="ws-story">
-              We built a zero-leak pipeline that runs completely inside a client's own AWS account. When a $18,450 machining invoice shows up with a missing PO and a "we switched banks" note, Bedrock extracts the fields, boring code flags all three violations, and Step Functions freezes the run until Finance clicks Approve or Reject in Slack.
-            </p>
+            <p class="ws-story">Legal blocks third-party AI wrappers from touching invoices, and nobody sane gives an LLM direct write access to an ERP. We built a zero-leak pipeline inside the client&rsquo;s own AWS account.</p>
+            <p class="ws-story">When an $18,450 machining invoice arrives with a missing PO and a &ldquo;we switched banks&rdquo; note, Bedrock parses the fields, plain code flags all three violations, and Step Functions freezes the run until Finance clicks Approve or Reject in Slack.</p>
 
-            <div class="ws-tradeoff ws-tradeoff-dark">
-              <div class="mono ws-tradeoff-label">THE TRADE-OFF WE MADE</div>
-              <p>We kept financial policy completely out of the prompt. LLMs parse messy documents; deterministic code enforces money and fraud rules; humans own the final click.</p>
+            <div class="ws-tradeoff">
+              <div class="ws-tradeoff-title">The trade-off we made</div>
+              <p>We kept financial policy completely out of the prompt. Bedrock parses messy text; deterministic code enforces money and fraud rules; humans own the final click.</p>
             </div>
+
+            <ul class="stack-list">
+              <li>Amazon Bedrock</li>
+              <li>VPC PrivateLink</li>
+              <li>Step Functions</li>
+              <li>AWS Lambda</li>
+              <li>Terraform</li>
+            </ul>
 
             <div class="ws-actions">
-              <button type="button" class="btn btn-light btn-inspect">
-                <span>Inspect architecture &amp; Terraform</span>
-                <span class="arrow" aria-hidden="true">&#8599;</span>
-              </button>
-              <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn-outline-light">
-                <span>Deploy this in 2–4 weeks</span>
-              </a>
+              <button type="button" class="btn btn--primary btn-inspect">Inspect architecture</button>
+              <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn--on-ink">Deploy in 2 to 4 weeks</a>
             </div>
           </div>
 
-          <div class="ws-browser-frame">
-            <div class="ws-browser-bar">
-              <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono ws-url">aws-private-agent · us-west-2 · paused at human gate</span>
-            </div>
+          <figure class="ws-frame">
             <img src="{{ site.baseurl }}/img/work/aws-agent-demo.png"
-                 alt="Live interface of Anchormind's Private AWS Document Triage Agent showing 6-stage Step Functions execution paused at the Slack human approval gate on a flagged $18,450 invoice"
-                 class="ws-shot"
+                 alt="Live interface of Anchormind private AWS document triage agent paused at the Slack human approval gate on a flagged $18,450 invoice"
                  width="1440" height="940" loading="eager">
-          </div>
+            <figcaption>Live run paused at Step Functions WaitForTaskToken on a flagged $18,450 wire-change invoice.</figcaption>
+          </figure>
         </div>
       </article>
 
-      <!-- ================================================================
-           02 & 03. TWO-COLUMN BUILDER'S WORKBENCH (MACOS SWIFT + SAAS AWS)
-           ================================================================ -->
+      <!-- 02 & 03. TWO-COLUMN BUILDER PAIR -->
       <div class="ws-pair">
+        <article class="case-entry ws-entry" id="notetaker-macos" data-category="apps"
+          data-title="Notetaker for macOS (Zero-Bot Meeting Transcriber)"
+          data-tag="Build 02, Native macOS and local AI"
+          data-challenge="Commercial meeting tools drop an awkward AI bot into client Zoom and Teams calls and upload private call audio to third-party servers."
+          data-architecture="Native Apple Silicon macOS app in Swift (macOS 15+) capturing mic and system audio via ScreenCaptureKit, stripping speaker echo in EchoFilter.swift, transcribing locally with Parakeet TDT v3 (~470 MB model downloaded once), detecting Zoom speakers and capturing shared presentation slides automatically, and writing clean Markdown files to ~/Documents/Notetaker via Claude, Gemini, or Kiro with keys stored in macOS Keychain."
+          data-outcomes="Zero bots ever join client Zoom or Microsoft Teams calls|100% on-device transcription on Apple Silicon via Parakeet TDT v3|Automatic slide capture and speaker detection written in native Swift|Plain local Markdown files on disk with zero proprietary cloud vault"
+          data-stack="Swift,macOS 15+,Apple Silicon,Parakeet TDT v3,Claude or Gemini,macOS Keychain">
 
-        <!-- 02. NOTETAKER (NATIVE MACOS SWIFT APP) -->
-        <article class="case-entry ws-card reveal" id="notetaker-macos" data-category="apps"
-          data-title="Notetaker — Zero-Bot Native macOS Meeting Transcriber"
-          data-tag="BUILD 02 · NATIVE MACOS & LOCAL AI"
-          data-challenge="Every commercial meeting notetaker drops an awkward 'AI Bot has joined the call' participant into client Zoom and Teams meetings—and uploads private call recordings to third-party servers."
-          data-architecture="Built a small native Apple Silicon macOS app in Swift (macOS 15+) that captures microphone and system audio directly via ScreenCaptureKit, filters speaker bleed with a custom Swift EchoFilter, runs 100% local on-device transcription with Parakeet TDT v3 (~470 MB model downloaded once), detects active speakers and automatically captures shared presentation slides from Zoom/Teams, and synthesizes rough notes + transcript + slides into clean local Markdown files in ~/Documents/Notetaker using Claude, Gemini, or Kiro (keys stored in macOS Keychain)."
-          data-outcomes="Zero bots ever join your Zoom or Microsoft Teams calls|100% on-device speech transcription on Apple Silicon via Parakeet TDT v3|Automatic slide capture + Zoom speaker detection written in native Swift|Plain Markdown files on your Mac — no proprietary cloud vault or subscription"
-          data-stack="Swift,macOS 15+,Apple Silicon,Parakeet TDT v3,Claude / Gemini,macOS Keychain">
-
-          <div class="ws-card-top mono">
-            <span class="ws-index">02</span>
-            <span>NATIVE MACOS · LOCAL AI</span>
+          <div class="ws-entry-head">
+            <h3>02 Notetaker for macOS</h3>
+            <span class="ws-meta-line">Swift, local AI</span>
           </div>
 
-          <!-- Real Swift Artifact Preview -->
-          <div class="ws-artifact ws-artifact-mac">
-            <div class="ws-artifact-bar">
-              <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono">Notetaker.app · ~/Documents/Notetaker</span>
+          <table class="ws-spec-table">
+            <thead>
+              <tr><th scope="col">Swift module</th><th scope="col">Responsibility</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Recorder.swift</td><td>Mic and system audio capture</td></tr>
+              <tr><td>EchoFilter.swift</td><td>On-device speaker bleed cancellation</td></tr>
+              <tr><td>ZoomSpeakerDetector.swift</td><td>Active speaker tracking without a bot</td></tr>
+              <tr><td>SlideCapture.swift</td><td>Automatic Zoom and Teams slide snap</td></tr>
+            </tbody>
+          </table>
+
+          <div class="ws-copy">
+            <p class="ws-story">Nothing kills a candid call faster than &ldquo;Recording Bot has joined.&rdquo; We wrote a tiny Apple Silicon Swift app that records silently, transcribes on-device with Parakeet TDT v3, captures shared slides, and saves Markdown straight to disk.</p>
+
+            <div class="ws-tradeoff">
+              <div class="ws-tradeoff-title">Why we built it this way</div>
+              <p>On-device transcription plus plain Markdown files means sensitive client calls never sit in a third-party SaaS vault.</p>
             </div>
-            <div class="ws-mac-body">
-              <div class="ws-file-tree mono">
-                <div class="tree-head">SOURCES/NOTETAKER/</div>
-                <div>Recorder.swift</div>
-                <div>EchoFilter.swift</div>
-                <div class="is-hi">ZoomSpeakerDetector.swift</div>
-                <div class="is-hi">SlideCapture.swift</div>
-                <div>Services.swift</div>
-              </div>
-              <div class="ws-md-preview">
-                <div class="mono md-pill">NO BOT IN CALL · LOCAL PARAKEET TDT V3</div>
-                <div class="md-title">2026-12-18 · Architecture Sync.md</div>
-                <p>Mic + system audio transcribed on-device. 4 Zoom slides captured automatically and folded into clean Markdown notes via Claude.</p>
-                <div class="mono md-foot">KEYCHAIN API KEYS · 0 CLOUD RECORDINGS</div>
-              </div>
+
+            <div class="ws-actions">
+              <button type="button" class="btn btn-inspect">Inspect spec</button>
             </div>
-          </div>
-
-          <h3>Notetaker: A Meeting App With Zero Bots in the Call</h3>
-          <p class="ws-story">
-            Nothing kills a candid client conversation faster than <em>"Recording Bot has joined."</em> We built a tiny native Apple Silicon macOS app in Swift that records your mic and system audio quietly, strips speaker echo, transcribes locally with Parakeet TDT v3, snaps shared Zoom/Teams slides automatically, and drops clean Markdown straight into <code>~/Documents/Notetaker</code>.
-          </p>
-
-          <div class="ws-tradeoff">
-            <div class="mono ws-tradeoff-label">WHY WE BUILT IT THIS WAY</div>
-            <p>Local on-device transcription + plain Markdown files on disk means sensitive client calls never sit in somebody else's SaaS database.</p>
-          </div>
-
-          <div class="ws-card-foot">
-            <div class="case-stack mono"><span>Swift</span><span>macOS 15</span><span>Parakeet TDT v3</span><span>Claude / Gemini</span></div>
-            <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
           </div>
         </article>
 
-        <!-- 03. PUBLISHING & LITERARY AGENT SAAS (ANONYMIZED LITARC) -->
-        <article class="case-entry ws-card reveal" id="publishing-saas-aws" data-category="saas"
-          data-title="Publishing & Literary Agent SaaS on Next.js + AWS Bedrock Lambdas"
-          data-tag="BUILD 03 · FULL-STACK SAAS & AWS LAMBDA"
-          data-challenge="A two-sided publishing platform for authors and literary agents needed fast interactive discovery, manuscript queries, messaging, and Stripe billing—alongside heavy Python AI manuscript-to-agent match scoring that didn't belong inside the web runtime."
-          data-architecture="Engineered a Next.js App Router application backed by Neon PostgreSQL with linear Drizzle SQL migrations, Clerk authentication, Stripe billing, Resend transactional email, and PostHog environment-aware feature flags—paired with isolated Python AWS Lambdas (scoreSubmissionAgentMatch, suggestCompTitles) running Amazon Bedrock under least-privilege IAM roles, with suffixed staging Lambda clones so prompt changes are tested in isolation before touching production."
-          data-outcomes="Clean runtime split: fast Next.js web deploys decoupled from Python AWS Bedrock Lambdas|Suffixed staging Lambda deploys let the team test new AI scoring prompts safely without touching prod|Linear, reviewable Drizzle SQL migrations with zero schema drift across Neon branches|Full SaaS plumbing: Clerk auth, Stripe subscriptions, S3 manuscript storage, and PostHog flags"
-          data-stack="Next.js,TypeScript,Drizzle + Neon Postgres,Python AWS Lambda,Amazon Bedrock,Stripe,Clerk">
+        <article class="case-entry ws-entry" id="publishing-saas-aws" data-category="saas"
+          data-title="Publishing and Literary Agent SaaS on Next.js and AWS Lambdas"
+          data-tag="Build 03, Full-stack SaaS and AWS Lambda"
+          data-challenge="A two-sided publishing platform needed fast interactive discovery, manuscript queries, messaging, and Stripe billing alongside heavy Python AI scoring that did not belong inside the web runtime."
+          data-architecture="Next.js App Router backed by Neon PostgreSQL with linear Drizzle SQL migrations, Clerk auth, Stripe billing, Resend email, and PostHog environment-aware flags, paired with isolated Python AWS Lambdas (scoreSubmissionAgentMatch and suggestCompTitles) invoking Amazon Bedrock under least-privilege IAM roles, with suffixed staging Lambda clones for safe prompt experiments."
+          data-outcomes="Fast Next.js web deploys completely decoupled from Python AWS Bedrock Lambdas|Suffixed staging Lambda deploys test new AI prompts in isolation before prod|Linear Drizzle SQL migrations across Neon branches with zero schema drift|Complete SaaS foundation: Clerk auth, Stripe subscriptions, S3 storage, PostHog flags"
+          data-stack="Next.js,TypeScript,Drizzle Postgres,Python AWS Lambda,Amazon Bedrock,Stripe,Clerk">
 
-          <div class="ws-card-top mono">
-            <span class="ws-index">03</span>
-            <span>FULL-STACK SAAS · AWS LAMBDA</span>
+          <div class="ws-entry-head">
+            <h3>03 Publishing and Agent SaaS</h3>
+            <span class="ws-meta-line">Next.js, AWS Lambda</span>
           </div>
 
-          <!-- Real Split-Runtime System Notebook Preview -->
-          <div class="ws-artifact ws-artifact-code">
-            <div class="ws-artifact-bar">
-              <span class="ws-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="mono">split-runtime · web vs aws-lambdas</span>
+          <table class="ws-spec-table">
+            <thead>
+              <tr><th scope="col">Runtime</th><th scope="col">Owned workload</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Next.js App Router</td><td>Discovery, queries, Clerk auth, Stripe</td></tr>
+              <tr><td>Neon + Drizzle SQL</td><td>Linear committed schema migrations</td></tr>
+              <tr><td>scoreSubmissionAgentMatch</td><td>Isolated Python AWS Bedrock Lambda</td></tr>
+              <tr><td>suggestCompTitles</td><td>Suffixed staging Lambda deploys</td></tr>
+            </tbody>
+          </table>
+
+          <div class="ws-copy">
+            <p class="ws-story">Cramming Python AI manuscript scoring into a Next.js web build slows deploys and muddies IAM boundaries. We kept the product in Next.js and Drizzle, and isolated Bedrock scoring inside dedicated Python AWS Lambdas.</p>
+
+            <div class="ws-tradeoff">
+              <div class="ws-tradeoff-title">The trade-off we made</div>
+              <p>Separate AWS CLI Lambda deploys with suffixed staging clones keep web builds fast and isolate AI prompt experiments under least-privilege Bedrock roles.</p>
             </div>
-            <div class="ws-code-body mono">
-              <div class="code-col">
-                <span class="code-label">WEB PRODUCT (NEXT.JS)</span>
-                <div>app/api/* · Clerk · Stripe</div>
-                <div>Drizzle SQL → Neon Postgres</div>
-                <div>PostHog env feature flags</div>
-              </div>
-              <div class="code-arrow" aria-hidden="true">&#8644;</div>
-              <div class="code-col is-aws">
-                <span class="code-label">ISOLATED PYTHON AWS LAMBDAS</span>
-                <div>scoreSubmissionAgentMatch</div>
-                <div>suggestCompTitles (Bedrock)</div>
-                <div>deploy -- &lt;id&gt; staging-suffix</div>
-              </div>
+
+            <div class="ws-actions">
+              <button type="button" class="btn btn-inspect">Inspect spec</button>
             </div>
-          </div>
-
-          <h3>Publishing &amp; Literary Agent SaaS</h3>
-          <p class="ws-story">
-            When a SaaS app mixes fast web workflows (discovery, manuscript queries, messaging, Stripe billing) with heavy Python AI scoring, cramming both into one runtime turns every deploy into a headache. We kept the product in Next.js + Drizzle/Neon and isolated Bedrock scoring in dedicated Python AWS Lambdas.
-          </p>
-
-          <div class="ws-tradeoff">
-            <div class="mono ws-tradeoff-label">THE TRADE-OFF WE MADE</div>
-            <p>Deploying Lambdas separately via AWS CLI with suffixed staging clones keeps web builds fast and lets AI prompt experiments run under isolated Bedrock IAM roles.</p>
-          </div>
-
-          <div class="ws-card-foot">
-            <div class="case-stack mono"><span>Next.js</span><span>Drizzle</span><span>AWS Lambda</span><span>Bedrock</span><span>Stripe</span></div>
-            <button type="button" class="btn-inspect mono">INSPECT SPEC &#8599;</button>
           </div>
         </article>
       </div>
 
-      <!-- ================================================================
-           04. WARM TACTILE MOBILE SHOWCASE — REAL APP SCREENS!
-           ================================================================ -->
-      <article class="case-entry ws-feature ws-warm reveal" id="kids-lunch-planner" data-category="apps"
-        data-title="Kids Lunch Box Planner — Offline-First iOS, Android & Web App"
-        data-tag="BUILD 04 · CROSS-PLATFORM MOBILE & LOCAL MEMORY"
-        data-challenge="Busy weekday mornings don't want another cloud login, subscription wall, or hallucinating recipe chatbot—just a fast, tactile weekly lunch grid shared across iPhone and Android that builds a real grocery checklist."
-        data-architecture="Engineered a single Expo / React Native codebase targeting iOS, Android, and Web with zero backend dependencies. Data persists locally via AsyncStorage, paired with a learned dish-to-ingredients memory: enter a dish like 'Avocado Pasta' or 'Chicken Kati Roll' and the app recognizes it, checks what's already on your grocery list, and offers to add only the missing ingredients—updating its local library whenever you tweak a home recipe."
-        data-outcomes="One clean React Native / Expo codebase shipping to iOS, Android APK (EAS Build), and Web|Works 100% offline with zero accounts, zero tracking, and instant load at 7:00 AM|Local dish-to-grocery memory learns your family's actual recipes instead of guessing from web scrapes|Purposeful 'Tomorrow's Lunch' spotlight that rolls over automatically after 7:30 AM"
-        data-stack="Expo,React Native,TypeScript,EAS Build,Offline-First Storage">
+      <!-- 04. KIDS LUNCH BOX PLANNER (REAL MOBILE SCREENS IN SQUARE 2PX BORDERS) -->
+      <article class="case-entry ws-entry" id="kids-lunch-planner" data-category="apps"
+        data-title="Kids Lunch Box Planner (Offline iOS, Android and Web)"
+        data-tag="Build 04, Expo mobile and local memory"
+        data-challenge="Weekday mornings do not need a cloud account, subscription wall, or recipe chatbot: just a fast weekly lunch grid shared across iPhone and Android that builds a real grocery checklist."
+        data-architecture="Single Expo and React Native codebase shipping to iOS, Android APK (EAS Build), and Web with zero backend dependencies. Local AsyncStorage persistence paired with a learned dish-to-ingredients memory: enter Avocado Pasta or Chicken Kati Roll and the app adds only missing ingredients to the grocery list, updating its local library whenever you tweak a home recipe."
+        data-outcomes="One Expo codebase shipping to iOS, installable Android APK, and Web|Works 100% offline with zero accounts, zero tracking, and instant 7:00 AM load|Local dish memory learns your family recipes instead of guessing from web scrapes|Tomorrow spotlight rolls forward automatically after 7:30 AM"
+        data-stack="Expo,React Native,TypeScript,EAS Build,Offline Storage">
 
-        <div class="ws-feature-head">
-          <div class="ws-kicker mono">
-            <span class="ws-index">04</span>
-            <span>IOS · ANDROID · WEB · ZERO-CLOUD CRAFT</span>
-          </div>
-          <div class="ws-facts mono">
-            <span>ONE EXPO CODEBASE</span>
-            <span>100% OFFLINE</span>
-            <span>ZERO ACCOUNTS</span>
-          </div>
+        <div class="ws-entry-head">
+          <h2>04 Kids Lunch Box Planner</h2>
+          <span class="ws-meta-line">Expo, 100% offline, zero accounts</span>
         </div>
 
-        <div class="ws-feature-split ws-split-mobile">
+        <div class="ws-split">
           <div class="ws-copy">
-            <h2>Kids Lunch Box Planner</h2>
-            <p class="ws-story">
-              Not every piece of software needs a cloud cluster and an LLM. We turned a paper weekly lunch template into a single Expo app that runs identically on iPhone, Android, and Web—completely offline, with zero logins.
-            </p>
-            <p class="ws-story">
-              Type a main dish like <em>Avocado Pasta</em> or <em>Chicken Kati Roll</em>, and a tiny local memory checks which ingredients are missing from your two-column grocery checklist. Tweak a dish once, and it remembers your family's exact version forever.
-            </p>
+            <p class="ws-story">Not every app needs a cloud database and an LLM. We turned a paper lunch template into one Expo codebase running identically on iPhone, Android, and Web, completely offline.</p>
+            <p class="ws-story">Type a dish like Avocado Pasta or Chicken Kati Roll, and local memory checks what is missing from your grocery checklist. Edit a dish once and it remembers your family&rsquo;s exact version.</p>
 
             <div class="ws-tradeoff">
-              <div class="mono ws-tradeoff-label">WHY WE SKIPPED AN AI / RECIPE API</div>
-              <p>Shipping an API key inside a client-only app is sloppy security—and generic web recipes are almost always wrong for how real families cook at home.</p>
+              <div class="ws-tradeoff-title">Why we skipped a recipe API</div>
+              <p>Shipping an API key inside a client-only app is poor security, and generic web recipes are usually wrong for how families actually cook.</p>
             </div>
 
+            <ul class="stack-list">
+              <li>Expo</li>
+              <li>React Native</li>
+              <li>TypeScript</li>
+              <li>EAS Build</li>
+            </ul>
+
             <div class="ws-actions">
-              <button type="button" class="btn btn-dark btn-inspect">
-                <span>Inspect architecture notes</span>
-                <span class="arrow" aria-hidden="true">&#8599;</span>
-              </button>
-              <a href="{{ site.baseurl }}/contact/" class="btn btn-outline">
-                <span>Build a custom app</span>
-              </a>
+              <button type="button" class="btn btn--primary btn-inspect">Inspect architecture</button>
+              <a href="{{ site.baseurl }}/contact/" class="btn">Build a custom app</a>
             </div>
           </div>
 
           <div class="ws-phones">
-            <figure class="ws-phone ws-phone-front">
+            <figure class="ws-phone-shot">
               <img src="{{ site.baseurl }}/img/work/lunch-planner-tomorrow.png"
-                   alt="Kids Lunch Box Planner mobile app showing Tomorrow's Lunch spotlight with snacks checklist and weekly menu peek"
+                   alt="Kids Lunch Box Planner tomorrow spotlight screen showing Friday snacks checklist and weekly peek"
                    width="390" height="760" loading="lazy">
+              <figcaption>Tomorrow spotlight</figcaption>
             </figure>
-            <figure class="ws-phone ws-phone-back">
+            <figure class="ws-phone-shot">
               <img src="{{ site.baseurl }}/img/work/lunch-planner-week.png"
-                   alt="Kids Lunch Box Planner weekly lunch grid showing Monday Avocado Pasta and Tuesday Chicken Kati Roll"
+                   alt="Kids Lunch Box Planner weekly grid showing Monday Avocado Pasta and Tuesday Chicken Kati Roll"
                    width="390" height="760" loading="lazy">
+              <figcaption>Weekly menu grid</figcaption>
             </figure>
           </div>
         </div>
@@ -273,39 +211,34 @@ body_class: page-work
   </div>
 </section>
 
-<!-- STUDIO OPINIONS / WORKSHOP PRINCIPLES (WARM SAND) -->
-<section class="band-sand section-pad">
+<!-- FOUR OPINIONS WE BUILD BY -->
+<section class="section band-paper-2">
   <div class="container">
-    <div class="section-head-split reveal">
-      <div>
-        <div class="section-tag mono">HOW WE THINK</div>
-        <h2 class="section-title">Four opinions <em class="serif-italic">we build by.</em></h2>
-      </div>
-      <p class="section-intro">
-        Every tool above reflects the same engineering bias: keep the critical path boring, keep your data under your control, and ship working software fast.
-      </p>
+    <div class="section-head">
+      <h2>Four opinions we build by.</h2>
+      <p class="section-copy">Keep the critical path boring, keep sensitive data inside your own cloud, and ship working software fast.</p>
     </div>
 
-    <div class="process-grid reveal">
-      <div class="process-col">
-        <div class="mono process-step-num">01 · RIGHT TOOL</div>
-        <h3>No LLM where 10 lines of code will do</h3>
-        <p>Use frontier models for messy emails, PDFs, and synthesis. Use deterministic code for money, permissions, and state transitions.</p>
+    <div class="steps-grid">
+      <div class="step-plate">
+        <span class="step-num num">01</span>
+        <h3>No LLM where 10 lines of code work</h3>
+        <p>Use models for messy emails and PDFs. Use deterministic code for money, permissions, and state.</p>
       </div>
-      <div class="process-col">
-        <div class="mono process-step-num">02 · PRIVACY FIRST</div>
-        <h3>Your data belongs in your own cloud</h3>
-        <p>If you run on AWS, your AI agents should run inside your VPC via Bedrock PrivateLink—never piped through mystery SaaS wrappers.</p>
+      <div class="step-plate">
+        <span class="step-num num">02</span>
+        <h3>Keep private data in your cloud</h3>
+        <p>If you run on AWS, your AI agents belong inside your VPC over Bedrock PrivateLink.</p>
       </div>
-      <div class="process-col">
-        <div class="mono process-step-num">03 · SHIP EARLY</div>
-        <h3>Working software beats a 60-page deck</h3>
-        <p>A real 2-week sprint running against your own data reveals ten times more than a quarter of architecture slides.</p>
+      <div class="step-plate">
+        <span class="step-num num">03</span>
+        <h3>Working software beats slide decks</h3>
+        <p>A real two-week sprint against your own data teaches ten times more than architecture slides.</p>
       </div>
-      <div class="process-col">
-        <div class="mono process-step-num">04 · ZERO LOCK-IN</div>
-        <h3>Clean Git &amp; Terraform from Day 1</h3>
-        <p>You own every commit, every Terraform file, and every skill spec—ready for your internal engineers to run whenever you want.</p>
+      <div class="step-plate">
+        <span class="step-num num">04</span>
+        <h3>Full repo ownership on day one</h3>
+        <p>Clean Git history, Terraform templates, and plain documentation with zero lock-in to our studio.</p>
       </div>
     </div>
   </div>
@@ -315,54 +248,30 @@ body_class: page-work
 <div class="spec-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="spec-panel">
     <div class="spec-header">
-      <span class="mono" id="modalTag">ARCHITECTURE SPEC</span>
-      <button type="button" class="spec-close mono" id="modalClose" aria-label="Close specification">CLOSE [ESC]</button>
+      <span id="modalTag">Architecture spec</span>
+      <button type="button" class="spec-close" id="modalClose" aria-label="Close specification">Close</button>
     </div>
     <div class="spec-body">
       <h2 id="modalTitle">System</h2>
       <div class="spec-block">
-        <div class="mono spec-label">THE PROBLEM</div>
+        <div class="spec-label">The problem</div>
         <p id="modalChallenge"></p>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">HOW WE BUILT IT</div>
+        <div class="spec-label">How we built it</div>
         <p id="modalArchitecture"></p>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">WHAT MATTERS IN PRODUCTION</div>
+        <div class="spec-label">Production properties</div>
         <ul class="spec-list" id="modalMetrics"></ul>
       </div>
       <div class="spec-block">
-        <div class="mono spec-label">STACK</div>
-        <div class="case-stack mono" id="modalStack"></div>
+        <div class="spec-label">Stack</div>
+        <div class="case-stack" id="modalStack"></div>
       </div>
       <div class="spec-footer">
-        <a href="{{ site.baseurl }}/contact/" class="btn btn-light">
-          <span>Talk to the engineers who built this</span>
-          <span class="arrow" aria-hidden="true">&#8594;</span>
-        </a>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn--primary">Talk to the engineers</a>
       </div>
     </div>
   </div>
 </div>
-
-<section class="band-obsidian cta-band">
-  <div class="container">
-    <div class="cta-layout reveal">
-      <div class="mono cta-kicker"><i class="accent-dot"></i> YOUR TURN</div>
-      <h2 class="cta-headline">Got a messy workflow or <em class="serif-italic">an app to ship?</em></h2>
-      <p class="cta-sub">
-        Start with a fixed-scope 2-week sprint—working code in your own AWS account and Git repo, built directly with our Salt Lake City team.
-      </p>
-      <div class="cta-actions">
-        <a href="{{ site.baseurl }}/contact/?offer=aws-sprint" class="btn btn-light btn-lg">
-          <span>Scope a starter sprint</span>
-          <span class="arrow" aria-hidden="true">&#8594;</span>
-        </a>
-        <a href="{{ site.baseurl }}/#sprints" class="btn btn-outline-light btn-lg">
-          <span>See sprint options</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>

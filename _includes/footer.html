@@ -1,57 +1,50 @@
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-top">
-      <div class="footer-col-brand">
-        <a class="brand brand-light" href="{{ site.baseurl }}/" aria-label="Anchormind Home">
-          <svg class="brand-mark" width="22" height="20" viewBox="0 0 42 38" fill="none" aria-hidden="true">
-            <path d="M2 36 L11.5 21 L18 36 Z" fill="#e8452c"/>
-            <path d="M18.5 2 L24 2 L40 36 L31.2 36 L20.8 13.8 L16.2 22.8 L12 15.2 Z" fill="currentColor"/>
-          </svg>
-          <span class="brand-name">ANCHORMIND</span>
-        </a>
-        <p class="footer-desc">
-          Senior software engineers and AI architects in Salt Lake City. Custom apps on AWS, private AI agents, modular skills, and durable workflows built in-house.
-        </p>
-      </div>
+    <div class="footer-mast">
+      <a class="footer-wordmark" href="{{ site.baseurl }}/" aria-label="Anchormind home">ANCHORMIND</a>
+      <p class="footer-office">Salt Lake City, Utah. Senior software engineers building cloud apps on AWS and private AI agents.</p>
+    </div>
 
+    <div class="footer-grid">
       <div class="footer-col">
-        <div class="footer-label mono">AWS &amp; AI Agents</div>
+        <div class="footer-label">Engineering</div>
         <ul>
-          <li><a href="{{ site.baseurl }}/services/aws-and-private-ai/">AWS Apps &amp; Private AI</a></li>
-          <li><a href="{{ site.baseurl }}/services/ai-agents-and-skills/">AI Agents &amp; Modular Skills</a></li>
-          <li><a href="{{ site.baseurl }}/services/workflow-automation/">Agentic Workflows &amp; Automation</a></li>
-          <li><a href="{{ site.baseurl }}/#sprints">Fixed-Scope Starter Sprints</a></li>
+          <li><a href="{{ site.baseurl }}/services/aws-and-private-ai/">AWS apps and private AI</a></li>
+          <li><a href="{{ site.baseurl }}/services/ai-agents-and-skills/">AI agents and MCP skills</a></li>
+          <li><a href="{{ site.baseurl }}/services/workflow-automation/">Workflow orchestration</a></li>
+          <li><a href="{{ site.baseurl }}/services/web-design-and-development/">Web and software builds</a></li>
+          <li><a href="{{ site.baseurl }}/services/ai-seo-and-geo/">Search visibility and care</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <div class="footer-label mono">Web &amp; Growth</div>
+        <div class="footer-label">Workshop</div>
         <ul>
-          <li><a href="{{ site.baseurl }}/services/web-design-and-development/">Custom Web Design &amp; Dev</a></li>
-          <li><a href="{{ site.baseurl }}/services/web-design-and-development/">Headless &amp; eCommerce</a></li>
-          <li><a href="{{ site.baseurl }}/services/ai-seo-and-geo/">Technical SEO &amp; AI Search (GEO)</a></li>
-          <li><a href="{{ site.baseurl }}/services/ai-seo-and-geo/">Hosting, Security &amp; Care</a></li>
+          <li><a href="{{ site.baseurl }}/work/">Shipped builds</a></li>
+          <li><a href="{{ site.baseurl }}/#sprints">Starter sprints</a></li>
+          <li><a href="{{ site.baseurl }}/#about">Studio and leadership</a></li>
+          <li><a href="{{ site.baseurl }}/blog/">Engineering notes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <div class="footer-label mono">Company</div>
+        <div class="footer-label">Salt Lake City office</div>
         <ul>
-          <li><a href="{{ site.baseurl }}/#about">About &amp; Leadership</a></li>
-          <li><a href="{{ site.baseurl }}/work/">Selected Work</a></li>
-          <li><a href="{{ site.baseurl }}/blog/">Writing</a></li>
-          <li><a href="{{ site.baseurl }}/contact/">Contact Us</a></li>
+          <li><a href="{{ site.baseurl }}/contact/">Start a conversation</a></li>
+          <li><a href="mailto:info@anchormind.com">info@anchormind.com</a></li>
           {% if site.linkedin_url and site.linkedin_url != "" %}
           <li><a href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           {% endif %}
-          <li><a href="mailto:info@anchormind.com">info@anchormind.com</a></li>
+          {% if site.booking_url and site.booking_url != "" %}
+          <li><a href="{{ site.booking_url }}" target="_blank" rel="noopener noreferrer">Book a 20-minute call</a></li>
+          {% endif %}
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {{ 'now' | date: "%Y" }} Anchormind. Engineered in Salt Lake City, Utah.</span>
-      <span class="mono">40.7608° N, 111.8910° W</span>
+      <span>Anchormind LLC, Salt Lake City, UT</span>
+      <span class="num">40.7608 N, 111.8910 W</span>
     </div>
   </div>
 </footer>

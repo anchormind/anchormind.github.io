@@ -1,30 +1,24 @@
-<div class="scroll-rule" id="scrollProgress" aria-hidden="true"></div>
-
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="{{ site.baseurl }}/" aria-label="Anchormind Home">
-      <svg class="brand-mark" width="24" height="22" viewBox="0 0 42 38" fill="none" aria-hidden="true">
-        <path d="M2 36 L11.5 21 L18 36 Z" fill="#e8452c"/>
+    <a class="brand" href="{{ site.baseurl }}/" aria-label="Anchormind home">
+      <svg class="brand-mark" width="22" height="20" viewBox="0 0 42 38" fill="none" aria-hidden="true">
+        <path d="M2 36 L11.5 21 L18 36 Z" fill="var(--color-accent-2)"/>
         <path d="M18.5 2 L24 2 L40 36 L31.2 36 L20.8 13.8 L16.2 22.8 L12 15.2 Z" fill="currentColor"/>
       </svg>
       <span class="brand-name">ANCHORMIND</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a href="{{ site.baseurl }}/#sprints" class="nav-link">Starter Sprints</a>
-      <a href="{{ site.baseurl }}/#services" class="nav-link {% if page.url contains '/services' %}is-active{% endif %}">Services</a>
-      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="nav-link {% if page.url contains '/aws-and-private-ai' %}is-active{% endif %}">AWS &amp; AI</a>
       <a href="{{ site.baseurl }}/work/" class="nav-link {% if page.url contains '/work' %}is-active{% endif %}">Work</a>
+      <a href="{{ site.baseurl }}/#sprints" class="nav-link">Sprints</a>
+      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="nav-link {% if page.url contains '/aws-and-private-ai' %}is-active{% endif %}">AWS</a>
+      <a href="{{ site.baseurl }}/#services" class="nav-link {% if page.url contains '/services' and page.url != '/services/aws-and-private-ai/' %}is-active{% endif %}">Services</a>
       <a href="{{ site.baseurl }}/blog/" class="nav-link {% if page.url contains '/blog' or page.layout == 'post' %}is-active{% endif %}">Writing</a>
-      <a href="{{ site.baseurl }}/contact/" class="nav-link {% if page.url contains '/contact' %}is-active{% endif %}">Contact</a>
     </nav>
 
     <div class="header-right">
-      <a href="{{ site.baseurl }}/contact/" class="btn btn-dark btn-sm">
-        <span>Get in touch</span>
-        <span class="arrow" aria-hidden="true">&#8594;</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <a href="{{ site.baseurl }}/contact/" class="btn btn--nav">Contact</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
         <span></span>
         <span></span>
       </button>
@@ -33,19 +27,19 @@
 </header>
 
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-  <div class="mobile-drawer-inner">
+  <div class="mobile-drawer-inner container">
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="{{ site.baseurl }}/" class="mobile-link {% if page.url == '/' %}is-active{% endif %}">Home</a>
-      <a href="{{ site.baseurl }}/#sprints" class="mobile-link">Starter Sprints</a>
-      <a href="{{ site.baseurl }}/#services" class="mobile-link">Services</a>
-      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="mobile-link {% if page.url contains '/aws-and-private-ai' %}is-active{% endif %}">AWS &amp; AI</a>
       <a href="{{ site.baseurl }}/work/" class="mobile-link {% if page.url contains '/work' %}is-active{% endif %}">Work</a>
+      <a href="{{ site.baseurl }}/#sprints" class="mobile-link">Starter sprints</a>
+      <a href="{{ site.baseurl }}/services/aws-and-private-ai/" class="mobile-link {% if page.url contains '/aws-and-private-ai' %}is-active{% endif %}">AWS and private AI</a>
+      <a href="{{ site.baseurl }}/#services" class="mobile-link">Services</a>
       <a href="{{ site.baseurl }}/blog/" class="mobile-link {% if page.url contains '/blog' or page.layout == 'post' %}is-active{% endif %}">Writing</a>
       <a href="{{ site.baseurl }}/contact/" class="mobile-link {% if page.url contains '/contact' %}is-active{% endif %}">Contact</a>
     </nav>
-    <div class="mobile-meta mono">
+    <div class="mobile-meta">
       <a href="mailto:info@anchormind.com">info@anchormind.com</a>
-      <span>Salt Lake City, UT</span>
+      <span>Salt Lake City, Utah</span>
     </div>
   </div>
 </div>
